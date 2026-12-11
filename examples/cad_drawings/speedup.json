@@ -1,0 +1,130 @@
+[
+ {
+  "id": "piston_face",
+  "epsilon": 1.0,
+  "rings": 280,
+  "seconds": {
+   "1": 236.4818197999848,
+   "4": 107.88758270000108,
+   "8": 106.52567360000103
+  },
+  "pieces": 1349,
+  "identical_1": true,
+  "identical_4": true,
+  "identical_8": true,
+  "speedup_4": 2.191928059576243,
+  "speedup_8": 2.219951414604174
+ },
+ {
+  "id": "piston_face",
+  "epsilon": 2.0,
+  "rings": 280,
+  "seconds": {
+   "1": 90.53264779999154,
+   "4": 27.211394799989648,
+   "8": 27.329135799984215
+  },
+  "pieces": 1031,
+  "identical_1": true,
+  "identical_4": true,
+  "identical_8": true,
+  "speedup_4": 3.3270123955581274,
+  "speedup_8": 3.312678763886995
+ },
+ {
+  "id": "plunger_section",
+  "epsilon": 1.0,
+  "rings": 430,
+  "seconds": {
+   "1": 135.87810819997685,
+   "4": 40.49343289999524,
+   "8": 28.720006600022316
+  },
+  "pieces": 2019,
+  "identical_1": true,
+  "identical_4": true,
+  "identical_8": true,
+  "speedup_4": 3.3555591232669437,
+  "speedup_8": 4.7311308138721415
+ },
+ {
+  "id": "plunger_section",
+  "epsilon": 2.0,
+  "rings": 430,
+  "seconds": {
+   "1": 101.74039449999691,
+   "4": 28.7942897999892,
+   "8": 26.515943300008075
+  },
+  "pieces": 1492,
+  "identical_1": true,
+  "identical_4": true,
+  "identical_8": true,
+  "speedup_4": 3.533353147679825,
+  "speedup_8": 3.836951729338097
+ },
+ {
+  "id": "steam_cylinder_end",
+  "epsilon": 1.0,
+  "rings": 492,
+  "seconds": {
+   "1": 64.81588920002105,
+   "4": 20.803822899993975,
+   "8": 21.56968620000407
+  },
+  "pieces": 1961,
+  "identical_1": true,
+  "identical_4": true,
+  "identical_8": true,
+  "speedup_4": 3.1155758973529726,
+  "speedup_8": 3.0049528119703854
+ },
+ {
+  "id": "steam_cylinder_end",
+  "epsilon": 2.0,
+  "rings": 492,
+  "seconds": {
+   "1": 96.92446760000894,
+   "4": 56.449360899976455,
+   "8": 51.45702900001197
+  },
+  "pieces": 1688,
+  "identical_1": true,
+  "identical_4": true,
+  "identical_8": true,
+  "speedup_4": 1.7170162080621425,
+  "speedup_8": 1.8836001511083431
+ },
+ {
+  "id": "cylinder_head",
+  "epsilon": 1.0,
+  "rings": 82,
+  "seconds": {
+   "1": 107.01404140001978,
+   "4": 43.87320750000072,
+   "8": 46.41403410001658
+  },
+  "pieces": 502,
+  "identical_1": true,
+  "identical_4": true,
+  "identical_8": true,
+  "speedup_4": 2.4391661220579333,
+  "speedup_8": 2.305639737528903
+ },
+ {
+  "id": "cylinder_head",
+  "epsilon": 2.0,
+  "rings": 82,
+  "seconds": {
+   "1": 101.74513900000602,
+   "4": 43.644227799988585,
+   "8": 35.10769539998728
+  },
+  "pieces": 376,
+  "identical_1": true,
+  "identical_4": true,
+  "identical_8": true,
+  "speedup_4": 2.331239298499689,
+  "speedup_8": 2.8980865260680964
+ }
+]

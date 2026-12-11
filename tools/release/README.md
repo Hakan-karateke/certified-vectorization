@@ -23,7 +23,7 @@ from the stored coefficients alone:
 The checker needs only a model and the reference boundary, so it can also be
 attached to the output of other tracers (`examples/certify_svg.py`).
 
-The application name, *Şekilden Denkleme*, is Turkish for "from shape to
+The application name, *Certified Vectorization*, is Turkish for "from shape to
 equation". The user interface and the in-code documentation are in Turkish;
 the manuscript and this file are in English. The original Turkish user guide
 is kept as [`docs/README.tr.md`](docs/README.tr.md).
@@ -37,13 +37,13 @@ python -m venv .venv
 .venv/Scripts/python -m pip install -e ".[dev]"
 ```
 
-On Windows, `kur_windows.cmd` performs the same steps and `baslat_windows.cmd`
+On Windows, `install_windows.cmd` performs the same steps and `start_windows.cmd`
 starts the desktop application.
 
 ## Quick start
 
 ```bash
-sekilden-denkleme input.png --tolerance 2 --family auto --certificate strict
+certified-vectorization input.png --tolerance 2 --family auto --certificate strict
 ```
 
 By default the image is **not resampled**: one working unit is one source
@@ -54,7 +54,7 @@ to a 1000 × 1000 plane and all guarantees referred to the resampled image.
 From Python:
 
 ```python
-from sekilden_denkleme import AnalysisConfig, analyze
+from certified_vectorization import AnalysisConfig, analyze
 
 result = analyze(
     "input.png", AnalysisConfig(tolerance=2, family="linearc", certificate_mode="strict")
@@ -67,11 +67,11 @@ print(selected.metrics["certification"]["status"])  # "proven"
 
 | Path | Content |
 | --- | --- |
-| `src/sekilden_denkleme/` | library, command line and desktop application |
-| `src/sekilden_denkleme/certification.py` | the independent checker |
-| `src/sekilden_denkleme/optimal_polygon.py` | minimal polygons, joint contact-preserving search |
-| `src/sekilden_denkleme/optimal_arcs.py` | minimal line–arc rings, tangent smoothing |
-| `src/sekilden_denkleme/contact_certificate.py` | exact certificate for touching rings |
+| `src/certified_vectorization/` | library, command line and desktop application |
+| `src/certified_vectorization/certification.py` | the independent checker |
+| `src/certified_vectorization/optimal_polygon.py` | minimal polygons, joint contact-preserving search |
+| `src/certified_vectorization/optimal_arcs.py` | minimal line–arc rings, tangent smoothing |
+| `src/certified_vectorization/contact_certificate.py` | exact certificate for touching rings |
 | `tests/` | test suite |
 | `examples/` | experiment scripts and their recorded results |
 | `paper/` | manuscript (LaTeX), figures and the script that draws them |
@@ -89,7 +89,7 @@ bash examples/run_all_experiments.sh 12
 | Script | Result directory | Paper |
 | --- | --- | --- |
 | `examples/optimality_gap.py` | `examples/icon_dataset/optimality_gap` | optimality gap, contact-preserving optimum |
-| `python -m sekilden_denkleme.stress` + `examples/summarize_sweep.py` | `examples/icon_dataset/pipeline_sweep` | full pipeline, cost-model and family ablation |
+| `python -m certified_vectorization.stress` + `examples/summarize_sweep.py` | `examples/icon_dataset/pipeline_sweep` | full pipeline, cost-model and family ablation |
 | `examples/line_arc_optimum.py` | `examples/icon_dataset/line_arc_optimum` | minimal line–arc rings |
 | `examples/line_arc_sensitivity.py` | `examples/icon_dataset/line_arc_sensitivity`, `clearance_*` | parameter sensitivity, tangent smoothing |
 | `examples/compare_potrace.py`, `examples/certify_potrace.py` | `examples/icon_dataset/potrace_*` | measurement and certification of Potrace |

@@ -7,11 +7,11 @@ from threading import Event
 
 import pytest
 
-from sekilden_denkleme.cad import available_formats
-from sekilden_denkleme.cad_compatibility import inspect_cad
-from sekilden_denkleme.fitting import AnalysisCancelled
-from sekilden_denkleme.pilot import PilotStudy, summarize
-from sekilden_denkleme.pilot_pack import asset_path, build_pack, load_pack, task_instructions
+from certified_vectorization.cad import available_formats
+from certified_vectorization.cad_compatibility import inspect_cad
+from certified_vectorization.fitting import AnalysisCancelled
+from certified_vectorization.pilot import PilotStudy, summarize
+from certified_vectorization.pilot_pack import asset_path, build_pack, load_pack, task_instructions
 
 ROOT = Path(__file__).parents[1]
 
@@ -93,7 +93,7 @@ def test_cancelled_or_failed_pack_never_publishes_partial_or_overwrites_old(tmp_
     def failed_export(*a, **k):
         raise RuntimeError("injected CAD kernel failure")
 
-    monkeypatch.setattr("sekilden_denkleme.pilot_pack.export_cad", failed_export)
+    monkeypatch.setattr("certified_vectorization.pilot_pack.export_cad", failed_export)
     with pytest.raises(RuntimeError, match="kernel failure"):
         build_pack(source, tmp_path)
     assert list(tmp_path.iterdir()) == [sentinel.parent]

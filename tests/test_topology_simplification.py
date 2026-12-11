@@ -6,12 +6,12 @@ from threading import Event
 
 import pytest
 
-from sekilden_denkleme import AnalysisConfig, analyze
-from sekilden_denkleme.certification import certify
-from sekilden_denkleme.fitting import AnalysisCancelled, polygon_pieces
-from sekilden_denkleme.models import Boundary, Candidate
-from sekilden_denkleme.project import load_project, save_project
-from sekilden_denkleme.topology_simplification import (
+from certified_vectorization import AnalysisConfig, analyze
+from certified_vectorization.certification import certify
+from certified_vectorization.fitting import AnalysisCancelled, polygon_pieces
+from certified_vectorization.models import Boundary, Candidate
+from certified_vectorization.project import load_project, save_project
+from certified_vectorization.topology_simplification import (
     _intersection_allowed,
     simplify_topology,
     verify_simplification,

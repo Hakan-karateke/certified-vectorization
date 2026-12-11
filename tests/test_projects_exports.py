@@ -10,10 +10,15 @@ import pytest
 from PIL import Image, ImageDraw
 from pypdf import PdfReader
 
-from sekilden_denkleme import AnalysisConfig, analyze
-from sekilden_denkleme.curves import evaluate
-from sekilden_denkleme.export import ExportOptions, export_file, make_figure
-from sekilden_denkleme.project import choose_candidate, load_project, result_from_dict, save_project
+from certified_vectorization import AnalysisConfig, analyze
+from certified_vectorization.curves import evaluate
+from certified_vectorization.export import ExportOptions, export_file, make_figure
+from certified_vectorization.project import (
+    choose_candidate,
+    load_project,
+    result_from_dict,
+    save_project,
+)
 
 
 def square_result(tmp_path):
@@ -29,7 +34,7 @@ def test_project_roundtrip_with_moved_source_and_without_refitting(tmp_path, mon
     target = save_project(result, tmp_path / "project.json")
     source.unlink()
     monkeypatch.setattr(
-        "sekilden_denkleme.pipeline.fit_models", lambda *_: pytest.fail("Yeniden uydurma")
+        "certified_vectorization.pipeline.fit_models", lambda *_: pytest.fail("Yeniden uydurma")
     )
     loaded = load_project(target)
     assert loaded.selected_id == result.selected_id
@@ -208,7 +213,7 @@ def test_failed_export_preserves_existing_target(tmp_path, monkeypatch):
     def broken(*args):
         args[-1].write_text("broken", encoding="utf-8")
 
-    monkeypatch.setattr("sekilden_denkleme.export._svg", broken)
+    monkeypatch.setattr("certified_vectorization.export._svg", broken)
     with pytest.raises(ET.ParseError):
         export_file(result, path, "svg")
     assert path.read_text() == "existing"

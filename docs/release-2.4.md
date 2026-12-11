@@ -1,4 +1,4 @@
-# Şekilden Denkleme 2.4 — araştırma, eğitim ve CAD aktarımı
+# Certified Vectorization 2.4 — araştırma, eğitim ve CAD aktarımı
 
 15 Ekim 2026 tarihli yerel doğrulama: **144 test geçti**, atlanan test yok;
 dokuz örnekten **27 gerçek STEP/IGES/DXF dosyası** üretildi ve yeniden açıldı.

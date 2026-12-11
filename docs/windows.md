@@ -2,9 +2,9 @@
 
 Yerel doğrulama ortamı: Windows 11, CPython **3.12.8**, x64. Python kurulumunda Tcl/Tk ve pip bileşenleri bulunmalıdır. İlk kurulumda paket indirme için internet gerekir. Çalışma sırasında görsel analizi ağ kullanmaz.
 
-1. Proje klasörünü yazma izniniz olan bir yere çıkarın; örnek konum `D:\Dev\Personal\sekilden-denkleme`.
-2. `kur_windows.cmd` dosyasına çift tıklayın. Betik yerel `.venv` oluşturur ve `pip install -e .` çalıştırır. Hata varsa tamamlandı demez. Yönetici olarak çalıştırmak normalde gerekmez.
-3. `baslat_windows.cmd` dosyasına çift tıklayın. Ortamı elle etkinleştirmek veya terminalde komut yazmak gerekmez.
+1. Proje klasörünü yazma izniniz olan bir yere çıkarın; örnek konum `D:\Dev\Personal\certified-vectorization`.
+2. `install_windows.cmd` dosyasına çift tıklayın. Betik yerel `.venv` oluşturur ve `pip install -e .` çalıştırır. Hata varsa tamamlandı demez. Yönetici olarak çalıştırmak normalde gerekmez.
+3. `start_windows.cmd` dosyasına çift tıklayın. Ortamı elle etkinleştirmek veya terminalde komut yazmak gerekmez.
 4. **Görsel aç** ile `examples\square.png` seçin. Eşik 127, boşluk 20, model **Kesin piksel sınırı**, tolerans 0 ile **Modelleri hesapla**: dört doğru parçası beklenir.
 5. Çember/elips denemeleri için `examples\validation\dataset` klasörünü kullanın. Bu veri kümesi 1000×1000'dir; ideal referansla aynı koordinatlar için boşluk **0**, tolerans **3**, aile **Otomatik karma model** seçin.
 6. Sonucu **Projeyi kaydet** ile JSON olarak saklayın. Kaynak görsel başka yere taşınırsa model kullanılmaya devam eder; kaynak önizlemesinde eksik girdi açıklanır. Taşınabilir kaynak da gerekiyorsa analiz öncesi **Kaynak görseli projeye göm** seçin.
@@ -19,10 +19,10 @@ CPU işçisi alanı 1–8'dir; birden çok sınırın uzaklık ölçümü parale
 Teknik kurulum alternatifi, PowerShell:
 
 ```powershell
-Set-Location 'D:\Dev\Personal\sekilden-denkleme'
+Set-Location 'D:\Dev\Personal\certified-vectorization'
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -e .
-.venv/Scripts/python.exe -m sekilden_denkleme.gui
+.venv/Scripts/python.exe -m certified_vectorization.gui
 ```
 
 `python` bulunamazsa python.org kurulumundaki PATH seçeneğini kontrol edin veya `py -3.12` ile ortamı oluşturun. Tk hatasında `python -m tkinter` küçük test penceresini açmalıdır. Sanal ortam başka bilgisayardan kopyalanmamalıdır.
@@ -47,7 +47,7 @@ Sonuçlar JSON ve tek tek `cases` kayıtlarıdır; grafik ve CSV için depo içi
 `examples/summarize_arc_stress.py` yardımcı betiği kullanılabilir.
 
 
-2.4 CAD kurulumu: `kur_cad_windows.cmd` dosyasına çift tıklayın; mevcut `.venv`
+2.4 CAD kurulumu: `install_cad_windows.cmd` dosyasına çift tıklayın; mevcut `.venv`
 içine isteğe bağlı CAD paketlerini kurar. Sonra uygulamayı yeniden açın ve
 **CAD: STEP · IGES · DXF** düğmesini kullanın. Kutuda birim, 1 çalışma
 koordinatının fiziksel karşılığı ve CAD aktarım toleransı seçilir. Örneğin

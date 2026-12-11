@@ -67,8 +67,8 @@ def despeckle(mask: np.ndarray, area: int) -> np.ndarray:
 
 
 def _counts(mask: np.ndarray) -> dict:
-    from sekilden_denkleme.evaluation import reference_topology
-    from sekilden_denkleme.geometry import trace_boundaries
+    from certified_vectorization.evaluation import reference_topology
+    from certified_vectorization.geometry import trace_boundaries
 
     boundaries = trace_boundaries(mask, 8_000_000)
     topology = reference_topology(boundaries)
@@ -85,7 +85,7 @@ def _scan(arguments: tuple[str, str, int]) -> dict:
     identifier, png, speck = arguments
     from native_inputs import analyse_mask
 
-    from sekilden_denkleme.imaging import normalize_image
+    from certified_vectorization.imaging import normalize_image
 
     clean, _ = normalize_image(io.BytesIO(Path(png).read_bytes()), 127, 20)
     scanned = degrade(clean, SEED + zlib.crc32(identifier.encode()))
@@ -113,7 +113,7 @@ def _scan(arguments: tuple[str, str, int]) -> dict:
 
 def _resample_icon(arguments: tuple[str, str]) -> dict:
     identifier, png = arguments
-    from sekilden_denkleme.imaging import normalize_image
+    from certified_vectorization.imaging import normalize_image
 
     with Image.open(png) as source:
         white = Image.new("RGBA", source.size, "white")
@@ -134,7 +134,7 @@ def _resample_large(arguments: tuple[str, int]) -> dict:
     kind, size = arguments
     from native_inputs import drawing_mask, terrain_field
 
-    from sekilden_denkleme.imaging import normalize_image
+    from certified_vectorization.imaging import normalize_image
 
     native = terrain_field(size) >= 0.5 if kind == "terrain" else drawing_mask(size)
     buffer = io.BytesIO()

@@ -5,9 +5,9 @@ from itertools import combinations
 import numpy as np
 import pytest
 
-from sekilden_denkleme.geometry import trace_boundaries
-from sekilden_denkleme.models import Boundary
-from sekilden_denkleme.optimal_polygon import (
+from certified_vectorization.geometry import trace_boundaries
+from certified_vectorization.models import Boundary
+from certified_vectorization.optimal_polygon import (
     _edge_exact,
     min_link_boundary,
     min_link_ring,

@@ -29,7 +29,7 @@ print(len(ids), 'icons with contacts')
 
 stage "3 pipeline sweep"
 IDS=$($PY -c "import json;print(' '.join(json.load(open('$S',encoding='utf-8'))['ids']))")
-$PY -m sekilden_denkleme.stress $M output/icons-3.0 --workers 8 --timeout 2400 --ids $IDS > $LOG/sweep.log 2>&1
+$PY -m certified_vectorization.stress $M output/icons-3.0 --workers 8 --timeout 2400 --ids $IDS > $LOG/sweep.log 2>&1
 $PY examples/summarize_sweep.py output/icons-3.0/cases $D/pipeline_sweep_3.0 > $LOG/sweep_summary.log 2>&1
 
 stage "4 line_arc_optimum"

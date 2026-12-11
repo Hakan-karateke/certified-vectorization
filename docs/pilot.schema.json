@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:sekilden-denkleme:pilot:1.0",
+  "$id": "urn:certified-vectorization:pilot:1.0",
   "title": "Yerel CAD pilot çalışması 1.0 / protokol 1.1",
   "type": "object",
   "additionalProperties": false,

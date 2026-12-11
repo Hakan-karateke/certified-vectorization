@@ -9,11 +9,15 @@ import numpy as np
 import pytest
 from shapely.geometry import Polygon
 
-from sekilden_denkleme.cad import export_cad
-from sekilden_denkleme.cad_compatibility import evaluate_product, inspect_cad, run_freecad_check
-from sekilden_denkleme.cad_geometry import CadOptions
-from sekilden_denkleme.fitting import AnalysisCancelled
-from sekilden_denkleme.project import load_project
+from certified_vectorization.cad import export_cad
+from certified_vectorization.cad_compatibility import (
+    evaluate_product,
+    inspect_cad,
+    run_freecad_check,
+)
+from certified_vectorization.cad_geometry import CadOptions
+from certified_vectorization.fitting import AnalysisCancelled
+from certified_vectorization.project import load_project
 
 ROOT = Path(__file__).parents[1]
 
@@ -136,7 +140,7 @@ def test_cancellation_kills_only_its_product_process_and_does_not_publish_succes
             stopped.append("wait")
 
     monkeypatch.setattr(
-        "sekilden_denkleme.cad_compatibility.subprocess.Popen", lambda *a, **k: Process()
+        "certified_vectorization.cad_compatibility.subprocess.Popen", lambda *a, **k: Process()
     )
     cancel = Event()
     cancel.set()

@@ -8,7 +8,7 @@ from tkinter import ttk
 import pytest
 from PIL import Image
 
-from sekilden_denkleme.gui import VIEWS, AnalysisWindow
+from certified_vectorization.gui import VIEWS, AnalysisWindow
 
 
 def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monkeypatch):
@@ -21,7 +21,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
     app = AnalysisWindow(root)
     errors = []
     monkeypatch.setattr(
-        "sekilden_denkleme.gui.messagebox.showerror", lambda *args, **kwargs: errors.append(args)
+        "certified_vectorization.gui.messagebox.showerror", lambda *args, **kwargs: errors.append(args)
     )
 
     def finish():
@@ -48,7 +48,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         image = tmp_path / "square.png"
         Image.new("L", (100, 100), 0).save(image)
         monkeypatch.setattr(
-            "sekilden_denkleme.gui.filedialog.askopenfilename", lambda **_: str(image)
+            "certified_vectorization.gui.filedialog.askopenfilename", lambda **_: str(image)
         )
         app.choose_image()
         assert finish() > 0
@@ -74,7 +74,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         assert "r(t)" in app.piece_detail.get("1.0", "end")
         project = tmp_path / "saved.json"
         monkeypatch.setattr(
-            "sekilden_denkleme.gui.filedialog.asksaveasfilename", lambda **_: str(project)
+            "certified_vectorization.gui.filedialog.asksaveasfilename", lambda **_: str(project)
         )
         app.save_project_dialog()
         finish()
@@ -85,7 +85,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         finish()
         assert app.result is original
         monkeypatch.setattr(
-            "sekilden_denkleme.gui.filedialog.askopenfilename", lambda **_: str(project)
+            "certified_vectorization.gui.filedialog.askopenfilename", lambda **_: str(project)
         )
         app.open_project()
         finish()
@@ -99,7 +99,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         assert "Kullanıcı" in app.result.provenance["selection_reason"]
         output = tmp_path / "exports"
         monkeypatch.setattr(
-            "sekilden_denkleme.gui.filedialog.askdirectory", lambda **_: str(output)
+            "certified_vectorization.gui.filedialog.askdirectory", lambda **_: str(output)
         )
         app.save()
         dialogs = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)]
@@ -131,7 +131,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         manifest = tmp_path / "manifest.json"
         model_before_stress = app.result
         monkeypatch.setattr(
-            "sekilden_denkleme.gui.filedialog.askopenfilename", lambda **_: str(manifest)
+            "certified_vectorization.gui.filedialog.askopenfilename", lambda **_: str(manifest)
         )
 
         def grid(manifest_path, directory, *, cancel, progress):
@@ -140,7 +140,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
             progress("1/1 test taraması")
             return output / "results.json"
 
-        monkeypatch.setattr("sekilden_denkleme.stress.run_grid", grid)
+        monkeypatch.setattr("certified_vectorization.stress.run_grid", grid)
         app.run_stress()
         assert app.future is not None
         assert finish() > 0
@@ -153,8 +153,8 @@ def test_desktop_cad_dialog_exports_three_real_formats_and_preserves_model(tmp_p
     """Gerçek Tk CAD kutusundan üç dosyayı fiziksel birimle, arayüzü kilitlemeden yazar."""
     import json
 
-    from sekilden_denkleme import analyze
-    from sekilden_denkleme.cad import available_formats
+    from certified_vectorization import analyze
+    from certified_vectorization.cad import available_formats
 
     if not all(available_formats().values()):
         pytest.skip("CAD eklentisi kurulu değil.")
@@ -166,9 +166,9 @@ def test_desktop_cad_dialog_exports_three_real_formats_and_preserves_model(tmp_p
     app = AnalysisWindow(root)
     errors = []
     monkeypatch.setattr(
-        "sekilden_denkleme.gui.messagebox.showerror", lambda *a, **k: errors.append(a)
+        "certified_vectorization.gui.messagebox.showerror", lambda *a, **k: errors.append(a)
     )
-    monkeypatch.setattr("sekilden_denkleme.gui.filedialog.askdirectory", lambda **_: str(tmp_path))
+    monkeypatch.setattr("certified_vectorization.gui.filedialog.askdirectory", lambda **_: str(tmp_path))
 
     def descendants(widget):
         for child in widget.winfo_children():

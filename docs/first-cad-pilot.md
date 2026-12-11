@@ -19,7 +19,7 @@ envanteri değildir. Üç programdaki insan denemesi henüz yapılmadı.
    açılışı tamamlayın. Hakkında ekranından gerçek sürümü öğrenin. FreeCAD için
    proje içindeki `.tmp\freecad\FreeCAD_1.1.4-Windows-x86_64-py311\bin\FreeCAD.exe`
    kullanılabilir. Bu taşınabilir test kurulumu taşınır/silinirse yeni yolu seçin.
-3. `baslat_windows.cmd` → **Araştırma · üç CAD pilotu** → **Hazırlık ve görevler**.
+3. `start_windows.cmd` → **Araştırma · üç CAD pilotu** → **Hazırlık ve görevler**.
    **Programları bul** ile bilinen kökleri tarayın. Bulunmazsa **Dosya seç**
    kullanın: FreeCAD.exe, acad.exe, SLDWORKS.exe. Özel D: klasörünü elle
    gösterebilirsiniz. Sürümü yazın, gerçekten yaptıysanız ilk açılışı onaylayın.

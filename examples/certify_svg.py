@@ -168,11 +168,11 @@ def _reference(ring: np.ndarray, spacing: float = 1.0) -> np.ndarray:
 
 def audit(mask: np.ndarray, rings: list, spacing: float = 0.25, delta: float = 0.005) -> dict:
     """Halkaları referansla eşler ve sertifikayı çalıştırır."""
-    from sekilden_denkleme.certification import certify
-    from sekilden_denkleme.curves import new_piece
-    from sekilden_denkleme.evaluation import reference_topology
-    from sekilden_denkleme.geometry import trace_boundaries
-    from sekilden_denkleme.models import Candidate
+    from certified_vectorization.certification import certify
+    from certified_vectorization.curves import new_piece
+    from certified_vectorization.evaluation import reference_topology
+    from certified_vectorization.geometry import trace_boundaries
+    from certified_vectorization.models import Candidate
 
     boundaries = trace_boundaries(mask)
     topology = reference_topology(boundaries)
@@ -233,7 +233,7 @@ def audit(mask: np.ndarray, rings: list, spacing: float = 0.25, delta: float = 0
 
 
 def main() -> None:
-    from sekilden_denkleme.imaging import normalize_image
+    from certified_vectorization.imaging import normalize_image
 
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     commands = parser.add_subparsers(dest="command", required=True)

@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from sekilden_denkleme.geometry import sample_boundaries, simplify_boundary, trace_boundaries
+from certified_vectorization.geometry import sample_boundaries, simplify_boundary, trace_boundaries
 
 
 def expected_edges(mask):

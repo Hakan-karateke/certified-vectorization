@@ -1,0 +1,26 @@
+{
+ "input": "crank_and_eccentric_2",
+ "epsilon": 2.0,
+ "reference_edges": 2866,
+ "rings": 31,
+ "polygon_edges": 292,
+ "polygon_optimal": true,
+ "polygon_gap": 0,
+ "line_arc_pieces": 220,
+ "g1_pieces": 220,
+ "potrace_pieces": 413,
+ "certificates": {
+  "polygon": [
+   "proven",
+   1.9955058449718868
+  ],
+  "line_arc": [
+   "proven",
+   1.979241782161888
+  ],
+  "g1": [
+   "proven",
+   1.98582574160862
+  ]
+ }
+}

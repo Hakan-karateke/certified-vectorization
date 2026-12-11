@@ -1,0 +1,325 @@
+{
+ "name": "Legacy engineering drawings (1914), single part views",
+ "source": "Wikimedia Commons / Internet Archive Book Images",
+ "book": "Griffin CL, Adams CC. Machine drawing; a practical guide to the standard methods of graphical representation of machines, including complete detail drawings of a duplex pump and of a direct-current generator. Chicago: American School of Correspondence; 1914. Internet Archive identifier machinedrawingpr01grif.",
+ "license": "Public domain (no known copyright restrictions)",
+ "plates": {
+  "plate_c": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Machine_drawing%3B_a_practical_guide_to_the_standard_methods_of_graphical_representation_of_machines%2C_including_complete_detail_drawings_of_a_duplex_pump_and_of_a_direct-current_generator_%281914%29_%2814590877048%29.jpg",
+   "flickr_id": "14590877048",
+   "sha256": "57be0a801fdb2010a5092ff9c0128c9116b2d62acb9ed3b5f9628568ebbb4aad"
+  },
+  "plate_g": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Machine_drawing%3B_a_practical_guide_to_the_standard_methods_of_graphical_representation_of_machines%2C_including_complete_detail_drawings_of_a_duplex_pump_and_of_a_direct-current_generator_%281914%29_%2814591032247%29.jpg",
+   "flickr_id": "14591032247",
+   "sha256": "d65fd43796136f9c3f3020f3e17308198cd79b8e0973de3ae701fb9bd0a5abf7"
+  },
+  "plate_ii": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Machine_drawing%3B_a_practical_guide_to_the_standard_methods_of_graphical_representation_of_machines%2C_including_complete_detail_drawings_of_a_duplex_pump_and_of_a_direct-current_generator_%281914%29_%2814753993496%29.jpg",
+   "flickr_id": "14753993496",
+   "sha256": "11d4fad801b38dacb41159679030f79269a2192825264c231d97c18e050ea391"
+  },
+  "plate_b": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Machine_drawing%3B_a_practical_guide_to_the_standard_methods_of_graphical_representation_of_machines%2C_including_complete_detail_drawings_of_a_duplex_pump_and_of_a_direct-current_generator_%281914%29_%2814754500856%29.jpg",
+   "flickr_id": "14754500856",
+   "sha256": "fc0761f5adc029be72cdcd00fd617c0806dc1341fa36e6f0ddd4e2f86672c06b"
+  },
+  "plate_vi": {
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Machine_drawing%3B_a_practical_guide_to_the_standard_methods_of_graphical_representation_of_machines%2C_including_complete_detail_drawings_of_a_duplex_pump_and_of_a_direct-current_generator_%281914%29_%2814777149672%29.jpg",
+   "flickr_id": "14777149672",
+   "sha256": "8cca062903426dd68e3978cbe546a7823a53d909eae0b8fb06fc4b39995c392e"
+  }
+ },
+ "preparation": {
+  "scale": 0.5,
+  "threshold": "otsu",
+  "min_component_area": 6
+ },
+ "assets": [
+  {
+   "id": "piston_face",
+   "png_path": "png/piston_face.png",
+   "plate": "plate_c",
+   "crop_box": [
+    720,
+    120,
+    1760,
+    1180
+   ],
+   "width": 520,
+   "height": 530,
+   "otsu_threshold": 94,
+   "ink_pixels": 24008
+  },
+  {
+   "id": "packing_ring",
+   "png_path": "png/packing_ring.png",
+   "plate": "plate_c",
+   "crop_box": [
+    1880,
+    110,
+    2960,
+    1170
+   ],
+   "width": 540,
+   "height": 530,
+   "otsu_threshold": 94,
+   "ink_pixels": 13965
+  },
+  {
+   "id": "piston_section",
+   "png_path": "png/piston_section.png",
+   "plate": "plate_c",
+   "crop_box": [
+    180,
+    120,
+    690,
+    1170
+   ],
+   "width": 255,
+   "height": 525,
+   "otsu_threshold": 92,
+   "ink_pixels": 25942
+  },
+  {
+   "id": "spool",
+   "png_path": "png/spool.png",
+   "plate": "plate_c",
+   "crop_box": [
+    1240,
+    1280,
+    1560,
+    1660
+   ],
+   "width": 160,
+   "height": 190,
+   "otsu_threshold": 94,
+   "ink_pixels": 6009
+  },
+  {
+   "id": "valve_stem_head",
+   "png_path": "png/valve_stem_head.png",
+   "plate": "plate_c",
+   "crop_box": [
+    1780,
+    1660,
+    2160,
+    2030
+   ],
+   "width": 190,
+   "height": 185,
+   "otsu_threshold": 95,
+   "ink_pixels": 6108
+  },
+  {
+   "id": "short_rocker_arm",
+   "png_path": "png/short_rocker_arm.png",
+   "plate": "plate_g",
+   "crop_box": [
+    1870,
+    210,
+    2200,
+    640
+   ],
+   "width": 165,
+   "height": 215,
+   "otsu_threshold": 93,
+   "ink_pixels": 5081
+  },
+  {
+   "id": "long_rocker_arm",
+   "png_path": "png/long_rocker_arm.png",
+   "plate": "plate_g",
+   "crop_box": [
+    1870,
+    740,
+    2210,
+    1260
+   ],
+   "width": 170,
+   "height": 260,
+   "otsu_threshold": 92,
+   "ink_pixels": 4106
+  },
+  {
+   "id": "valve_stem_link",
+   "png_path": "png/valve_stem_link.png",
+   "plate": "plate_g",
+   "crop_box": [
+    2180,
+    380,
+    2900,
+    610
+   ],
+   "width": 360,
+   "height": 115,
+   "otsu_threshold": 94,
+   "ink_pixels": 4500
+  },
+  {
+   "id": "plunger_end_view",
+   "png_path": "png/plunger_end_view.png",
+   "plate": "plate_ii",
+   "crop_box": [
+    1900,
+    430,
+    2920,
+    1630
+   ],
+   "width": 510,
+   "height": 600,
+   "otsu_threshold": 87,
+   "ink_pixels": 18219
+  },
+  {
+   "id": "plunger_section",
+   "png_path": "png/plunger_section.png",
+   "plate": "plate_ii",
+   "crop_box": [
+    300,
+    560,
+    1900,
+    1520
+   ],
+   "width": 800,
+   "height": 480,
+   "otsu_threshold": 88,
+   "ink_pixels": 63916
+  },
+  {
+   "id": "cylinder_head",
+   "png_path": "png/cylinder_head.png",
+   "plate": "plate_b",
+   "crop_box": [
+    80,
+    40,
+    800,
+    790
+   ],
+   "width": 360,
+   "height": 375,
+   "otsu_threshold": 94,
+   "ink_pixels": 10934
+  },
+  {
+   "id": "cylinder_head_section",
+   "png_path": "png/cylinder_head_section.png",
+   "plate": "plate_b",
+   "crop_box": [
+    800,
+    60,
+    960,
+    770
+   ],
+   "width": 80,
+   "height": 355,
+   "otsu_threshold": 96,
+   "ink_pixels": 5214
+  },
+  {
+   "id": "valve_port_face",
+   "png_path": "png/valve_port_face.png",
+   "plate": "plate_b",
+   "crop_box": [
+    1160,
+    60,
+    1960,
+    760
+   ],
+   "width": 400,
+   "height": 350,
+   "otsu_threshold": 92,
+   "ink_pixels": 13818
+  },
+  {
+   "id": "bolted_flange",
+   "png_path": "png/bolted_flange.png",
+   "plate": "plate_b",
+   "crop_box": [
+    2080,
+    1000,
+    2740,
+    1660
+   ],
+   "width": 330,
+   "height": 330,
+   "otsu_threshold": 92,
+   "ink_pixels": 6235
+  },
+  {
+   "id": "small_flange",
+   "png_path": "png/small_flange.png",
+   "plate": "plate_b",
+   "crop_box": [
+    20,
+    880,
+    250,
+    1090
+   ],
+   "width": 115,
+   "height": 105,
+   "otsu_threshold": 93,
+   "ink_pixels": 1605
+  },
+  {
+   "id": "gland",
+   "png_path": "png/gland.png",
+   "plate": "plate_b",
+   "crop_box": [
+    440,
+    1780,
+    760,
+    2050
+   ],
+   "width": 160,
+   "height": 135,
+   "otsu_threshold": 83,
+   "ink_pixels": 1869
+  },
+  {
+   "id": "steam_cylinder_end",
+   "png_path": "png/steam_cylinder_end.png",
+   "plate": "plate_b",
+   "crop_box": [
+    180,
+    880,
+    960,
+    1790
+   ],
+   "width": 390,
+   "height": 455,
+   "otsu_threshold": 92,
+   "ink_pixels": 15591
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "png_path": "png/crank_and_eccentric_1.png",
+   "plate": "plate_vi",
+   "crop_box": [
+    560,
+    230,
+    1020,
+    1600
+   ],
+   "width": 230,
+   "height": 685,
+   "otsu_threshold": 89,
+   "ink_pixels": 10939
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "png_path": "png/crank_and_eccentric_2.png",
+   "plate": "plate_vi",
+   "crop_box": [
+    1960,
+    220,
+    2600,
+    1620
+   ],
+   "width": 320,
+   "height": 700,
+   "otsu_threshold": 90,
+   "ink_pixels": 9501
+  }
+ ]
+}

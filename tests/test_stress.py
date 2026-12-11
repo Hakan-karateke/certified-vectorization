@@ -7,8 +7,8 @@ from threading import Event
 import pytest
 from PIL import Image
 
-from sekilden_denkleme.fitting import AnalysisCancelled
-from sekilden_denkleme.stress import run_grid
+from certified_vectorization.fitting import AnalysisCancelled
+from certified_vectorization.stress import run_grid
 
 
 def dataset(tmp_path):
@@ -45,7 +45,7 @@ def test_real_isolated_worker_and_resume_without_refit(tmp_path, monkeypatch):
     assert row["strict_selected"]["metrics"]["certification"]["status"] == "proven"
     assert row["selected"]["complexity"]["piece_count"] == 4
     monkeypatch.setattr(
-        "sekilden_denkleme.stress.subprocess.Popen", lambda *a, **k: pytest.fail("Yeniden analiz")
+        "certified_vectorization.stress.subprocess.Popen", lambda *a, **k: pytest.fail("Yeniden analiz")
     )
     run_grid(manifest, output, tolerances=(2,), workers=1, timeout=60)
     with pytest.raises(ValueError, match="parmak izi"):

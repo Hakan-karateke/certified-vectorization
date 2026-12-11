@@ -3,7 +3,7 @@
 > Güncel değişiklikler için [release-3.0.md](release-3.0.md) dosyasına bakın. 3.0'dan
 > itibaren görsel varsayılan olarak yeniden örneklenmez.
 
-# Şekilden Denkleme 2.6
+# Certified Vectorization 2.6
 
 Siyah çizimlerin **alan sınırını**, oranını koruyarak **1000 × 1000** çalışma düzlemine taşıyan yerel Python masaüstü uygulaması. Türkçe arayüz, ölçülmüş geometrik hata, sınırlı model araması, hata-karmaşıklık Pareto karşılaştırması ve tekrar açılabilen projeler sunar. LLM, bulut analizi veya harici analiz API'si kullanmaz.
 
@@ -37,7 +37,7 @@ CAD programına özgü ölçü/kısıt geçmişi oluşturulmaz. **144 test geçt
 27 gerçek CAD dosyası yeniden açılarak denetlendi.
 [CAD kullanım ve sınırlar](docs/cad.md) · [Örnekler](examples/cad_validation/index.html) ·
 [Eğitim etkinlikleri](docs/education-cad.md) · [Gerçek kullanıcı pilot protokolü](docs/cad-pilot.md).
-CAD desteği için `kur_cad_windows.cmd` dosyasını çalıştırın; mevcut analiz kurulumu korunur.
+CAD desteği için `install_cad_windows.cmd` dosyasını çalıştırın; mevcut analiz kurulumu korunur.
 
 **2.3:** Karma modellerde ortak uçlu rasyonel çember/elips yayları, bağımsız
 hata/topoloji sertifikası ve masaüstünden devam ettirilebilir tolerans taraması
@@ -53,14 +53,14 @@ geometriler sessizce değiştirilmez.
 
 ## Windows'ta başlatma
 
-Python **3.12.8** ile yerel doğrulama yapılmıştır. Proje klasöründeki `kur_windows.cmd` dosyasını ilk kurulumda, ardından `baslat_windows.cmd` dosyasını çift tıklayın. Kurulum internet gerektirir; analiz yerel çalışır. Gerekli ortam `.venv` klasöründe tutulur. Bağımsız EXE dağıtımı henüz yoktur.
+Python **3.12.8** ile yerel doğrulama yapılmıştır. Proje klasöründeki `install_windows.cmd` dosyasını ilk kurulumda, ardından `start_windows.cmd` dosyasını çift tıklayın. Kurulum internet gerektirir; analiz yerel çalışır. Gerekli ortam `.venv` klasöründe tutulur. Bağımsız EXE dağıtımı henüz yoktur.
 
 Elle kurulum:
 
 ```powershell
 python -m venv .venv
 .venv/Scripts/python.exe -m pip install -e .
-.venv/Scripts/python.exe -m sekilden_denkleme.gui
+.venv/Scripts/python.exe -m certified_vectorization.gui
 ```
 
 Python 3.10 ve üstü paket sözleşmesinde desteklenir; bu geliştirmede gerçek çalıştırma Windows / Python 3.12.8 üzerindedir. Linux/macOS ve diğer Python sürümleri yeniden doğrulanmadı. [Windows kılavuzu](docs/windows.md).
@@ -123,16 +123,16 @@ Varsayılan çıktı kümesi: `model.json`, `equations.txt`, `reconstruction.png
 ## CLI ve Python API
 
 ```powershell
-.venv/Scripts/python.exe -m sekilden_denkleme examples/square.png --output output/square
-.venv/Scripts/python.exe -m sekilden_denkleme examples/ring.png --family auto --tolerance 3 --preference balanced --output output/ring
-.venv/Scripts/python.exe -m sekilden_denkleme examples/rabbit.png --tolerance 2 --degree 6 --output output/rabbit
-.venv/Scripts/python.exe -m sekilden_denkleme examples/complex_inputs/png/fa_snowflake.png --family adaptive --tolerance 2 --search annealing --search-budget 8 --seed 20261015 --workers 2 --certificate strict --output output/snowflake
+.venv/Scripts/python.exe -m certified_vectorization examples/square.png --output output/square
+.venv/Scripts/python.exe -m certified_vectorization examples/ring.png --family auto --tolerance 3 --preference balanced --output output/ring
+.venv/Scripts/python.exe -m certified_vectorization examples/rabbit.png --tolerance 2 --degree 6 --output output/rabbit
+.venv/Scripts/python.exe -m certified_vectorization examples/complex_inputs/png/fa_snowflake.png --family adaptive --tolerance 2 --search annealing --search-budget 8 --seed 20261015 --workers 2 --certificate strict --output output/snowflake
 ```
 
 ```python
-from sekilden_denkleme import AnalysisConfig, analyze
-from sekilden_denkleme.project import save_project, load_project
-from sekilden_denkleme.export import export_result
+from certified_vectorization import AnalysisConfig, analyze
+from certified_vectorization.project import save_project, load_project
+from certified_vectorization.export import export_result
 
 result = analyze("examples/ring.png", AnalysisConfig(family="auto", tolerance=3))
 save_project(result, "output/project.json")
@@ -142,6 +142,14 @@ export_result(reopened, "output/reopened")
 
 CLI mevcut aynı adlı dosyaları yeniler. GUI çakışma onayı ister. Sürüm 1.0 kesin projeler açılabilir; eski yaklaşık projeler kesin referansı içermediği için yeniden analiz istenir.
 
+## CAD revizyonu modülleri
+
+- `certified_vectorization.tangent_continuity`: sabit ve minimal parça sayısında, sertifikalı bulge aralıkları içinde köşe olmayan eklemlerde en büyük teğet kırığını küçülten $G^1$ aday üreteci (`g1_smooth`).
+- `certified_vectorization.optimal_arcs.clear_line_arc_rings`: ince çizgili çizimlerde çizgi–yay halkalarının kendine/komşusuna değmesini gideren açıklık onarımı; sertifikalı alt sınır ve boşluk (gap) korunur. `min_piece_boundaries(..., workers=n)` halkaları süreçlere dağıtır.
+- `certified_vectorization.optimal_polygon.constrained_min_link`: her zaman (anytime) bir sertifikalı aday ve optimallik boşluğu döndürür.
+- `certified_vectorization.certified_dxf`: çizgi–yay halkalarını yaklaşık hesap yapmadan kapalı `LWPOLYLINE` (bulge) olarak, Bézier parçalarını `SPLINE` olarak yazar; `roundtrip_deviation` geri okuma denetimi.
+- Deneyler: `examples/cad_drawings/prepare_dataset.py`, `examples/cad_benchmark.py`, `examples/freecad_dxf_check.py`, `examples/parallel_speedup.py`.
+
 ## Doğrulama ve geliştirme
 
 ```powershell
@@ -149,7 +157,7 @@ CLI mevcut aynı adlı dosyaları yeniler. GUI çakışma onayı ister. Sürüm 
 .venv/Scripts/python.exe -m pytest -q
 .venv/Scripts/python.exe -m ruff check .
 .venv/Scripts/python.exe -m ruff format --check .
-.venv/Scripts/python.exe -m sekilden_denkleme.benchmark examples/validation
+.venv/Scripts/python.exe -m certified_vectorization.benchmark examples/validation
 ```
 
 Analitik veri kümesi kare, çokgen, çember, elips, bilinen Bézier, halka, birden fazla bileşen, köşe/eğri birleşimi, iki çizgi kalınlığı, serbest siluet ve tohumlu gürültü içerir. İdeal sürekli referans ve piksel sınırı ayrı ölçülür. 2.0 deneyinin ham sonuçları [CSV](examples/validation/results.csv) ve [JSON](examples/validation/results.json) olarak korunmuştur. [Eski deney kaydı](docs/validation.md) · [2.1 gerçek karşılaştırmaları](docs/improvements.md).
@@ -176,7 +184,7 @@ CAD eklentisinin teknik kurulumu ve doğrudan kullanım:
 
 ```powershell
 .venv/Scripts/python.exe -m pip install -e '.[cad]'
-.venv/Scripts/python.exe -m sekilden_denkleme examples/square.png --formats step iges dxf --cad-unit mm --cad-scale 0.1 --output output/cad
+.venv/Scripts/python.exe -m certified_vectorization examples/square.png --formats step iges dxf --cad-unit mm --cad-scale 0.1 --output output/cad
 ```
 
 27 dosyalık okuyucu denemesi gerçek CAD kullanıcılarında zaman/düzeltme

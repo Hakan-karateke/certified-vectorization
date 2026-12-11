@@ -28,9 +28,9 @@ import numpy as np
 import shapely
 from PIL import Image
 
-from sekilden_denkleme.evaluation import reference_topology
-from sekilden_denkleme.geometry import trace_boundaries
-from sekilden_denkleme.imaging import normalize_image
+from certified_vectorization.evaluation import reference_topology
+from certified_vectorization.geometry import trace_boundaries
+from certified_vectorization.imaging import normalize_image
 
 CONFIGS = {
     "default": [],

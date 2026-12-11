@@ -10,13 +10,13 @@ import pytest
 import shapely
 from shapely.geometry import LineString
 
-from sekilden_denkleme import AnalysisConfig, analyze
-from sekilden_denkleme.certification import _verified_leaves, certify
-from sekilden_denkleme.curves import equation, evaluate, flatten, new_piece, tangent
-from sekilden_denkleme.evaluation import complexity
-from sekilden_denkleme.models import Boundary, Candidate
-from sekilden_denkleme.project import load_project, save_project
-from sekilden_denkleme.rational_arcs import homogeneous_controls
+from certified_vectorization import AnalysisConfig, analyze
+from certified_vectorization.certification import _verified_leaves, certify
+from certified_vectorization.curves import equation, evaluate, flatten, new_piece, tangent
+from certified_vectorization.evaluation import complexity
+from certified_vectorization.models import Boundary, Candidate
+from certified_vectorization.project import load_project, save_project
+from certified_vectorization.rational_arcs import homogeneous_controls
 
 
 def arc(kind="circle"):
@@ -125,7 +125,7 @@ def test_mixed_raster_roundtrip_schema_and_svg(tmp_path, monkeypatch):
 
     import jsonschema
 
-    from sekilden_denkleme.export import ExportOptions, export_file
+    from certified_vectorization.export import ExportOptions, export_file
 
     source = Path(__file__).parents[1] / "examples/validation/dataset/circle.png"
     result = analyze(
@@ -143,7 +143,7 @@ def test_mixed_raster_roundtrip_schema_and_svg(tmp_path, monkeypatch):
     jsonschema.Draft202012Validator(schema).validate(json.loads(json.dumps(result.to_dict())))
     saved = save_project(result, tmp_path / "model.json")
     monkeypatch.setattr(
-        "sekilden_denkleme.fitting.circle_arc", lambda *a: pytest.fail("Yeniden uydurma")
+        "certified_vectorization.fitting.circle_arc", lambda *a: pytest.fail("Yeniden uydurma")
     )
     loaded = load_project(saved)
     assert loaded.selected.pieces == result.selected.pieces
@@ -177,7 +177,7 @@ def test_invalid_parameter_domain_is_never_certified(interval):
 
 def test_rational_arc_cached_endpoint_cannot_drift_by_one_ulp():
     """Yeniden çizimde kullanılan uç önbelleği asıl katsayılarla tam eşleşir."""
-    from sekilden_denkleme.project import _validate_piece
+    from certified_vectorization.project import _validate_piece
 
     p = arc()
     p.end[0] = float(np.nextafter(p.end[0], 1000))

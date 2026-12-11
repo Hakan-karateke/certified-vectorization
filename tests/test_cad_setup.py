@@ -5,7 +5,7 @@ from threading import Event
 
 import pytest
 
-from sekilden_denkleme.cad_setup import (
+from certified_vectorization.cad_setup import (
     ProgramLocation,
     ProgramSettings,
     freecad_command,
@@ -15,7 +15,7 @@ from sekilden_denkleme.cad_setup import (
     save_programs,
     scan_programs,
 )
-from sekilden_denkleme.fitting import AnalysisCancelled
+from certified_vectorization.fitting import AnalysisCancelled
 
 
 def test_programs_roundtrip_moved_path_is_not_ready_and_invalid_save_preserves_old(tmp_path):
@@ -79,7 +79,7 @@ def test_bounded_discovery_cancellation_and_explicit_launch(tmp_path, monkeypatc
     (hidden / "sldworks.exe").write_bytes(b"fixture")
     calls = []
     monkeypatch.setattr(
-        "sekilden_denkleme.cad_setup.subprocess.Popen", lambda *a, **k: calls.append((a, k))
+        "certified_vectorization.cad_setup.subprocess.Popen", lambda *a, **k: calls.append((a, k))
     )
     found = scan_programs([tmp_path])
     assert found["AutoCAD"] == [str(exe.resolve())]

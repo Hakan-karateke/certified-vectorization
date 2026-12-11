@@ -8,14 +8,18 @@ import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
-from sekilden_denkleme import AnalysisConfig, analyze
-from sekilden_denkleme.certification import Interval, certify
-from sekilden_denkleme.curves import evaluate, flatten, new_piece
-from sekilden_denkleme.evaluation import EvaluationContext, evaluate_candidate, reference_topology
-from sekilden_denkleme.export import ExportOptions, export_file
-from sekilden_denkleme.fitting import polygon_pieces
-from sekilden_denkleme.models import Boundary, Candidate
-from sekilden_denkleme.project import load_project, save_project
+from certified_vectorization import AnalysisConfig, analyze
+from certified_vectorization.certification import Interval, certify
+from certified_vectorization.curves import evaluate, flatten, new_piece
+from certified_vectorization.evaluation import (
+    EvaluationContext,
+    evaluate_candidate,
+    reference_topology,
+)
+from certified_vectorization.export import ExportOptions, export_file
+from certified_vectorization.fitting import polygon_pieces
+from certified_vectorization.models import Boundary, Candidate
+from certified_vectorization.project import load_project, save_project
 
 
 def test_outward_intervals_contain_exact_rational_results():
@@ -149,7 +153,7 @@ def test_fourier_evaluation_flattening_and_project_roundtrip(tmp_path):
         ).max()
         <= 0.01
     )
-    from sekilden_denkleme.project import choose_candidate
+    from certified_vectorization.project import choose_candidate
 
     result = choose_candidate(result, candidate.id)
     loaded = load_project(save_project(result, tmp_path / "fourier.json"))

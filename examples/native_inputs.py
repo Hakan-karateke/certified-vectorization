@@ -68,14 +68,14 @@ def drawing_mask(size: int, seed: int = SEED) -> np.ndarray:
 
 def analyse_mask(mask: np.ndarray, epsilon: float, families: tuple[str, ...]) -> tuple[dict, dict]:
     """Bir ikili maskeyi çözer; (kayıt, aile → parçalar) döndürür."""
-    from sekilden_denkleme import certification
-    from sekilden_denkleme.certification import certify
-    from sekilden_denkleme.evaluation import reference_topology
-    from sekilden_denkleme.fitting import polygon_pieces
-    from sekilden_denkleme.geometry import trace_boundaries
-    from sekilden_denkleme.models import Boundary, Candidate
-    from sekilden_denkleme.optimal_arcs import min_piece_boundaries
-    from sekilden_denkleme.optimal_polygon import constrained_min_link, node_sequence
+    from certified_vectorization import certification
+    from certified_vectorization.certification import certify
+    from certified_vectorization.evaluation import reference_topology
+    from certified_vectorization.fitting import polygon_pieces
+    from certified_vectorization.geometry import trace_boundaries
+    from certified_vectorization.models import Boundary, Candidate
+    from certified_vectorization.optimal_arcs import min_piece_boundaries
+    from certified_vectorization.optimal_polygon import constrained_min_link, node_sequence
 
     certification.MAX_SAMPLES = SAMPLE_LIMIT
     started = time.perf_counter()
@@ -140,7 +140,7 @@ def render_layers(shape: tuple[int, int], layers: list[list], delta: float = 0.0
     """
     from matplotlib.path import Path as MplPath
 
-    from sekilden_denkleme.curves import model_rings
+    from certified_vectorization.curves import model_rings
 
     height, width = shape
     label = np.zeros(shape, dtype=np.int16)
@@ -184,7 +184,7 @@ def run_scale(options: argparse.Namespace) -> None:
 def run_color(options: argparse.Namespace) -> None:
     from scipy.spatial import cKDTree
 
-    from sekilden_denkleme.geometry import sample_boundaries, trace_boundaries
+    from certified_vectorization.geometry import sample_boundaries, trace_boundaries
 
     options.output.mkdir(parents=True, exist_ok=True)
     size, levels = options.size, options.levels

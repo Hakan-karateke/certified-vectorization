@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "3.0.0"
+VERSION = "3.1.0"
 AUTHOR = "Hakan KARATEKE"
 YEAR = "2026"
 MARKER = ".release-built-by-tools-build_release"
@@ -23,9 +23,9 @@ MARKER = ".release-built-by-tools-build_release"
 TOP = [
     "pyproject.toml",
     "requirements-cad-tested.txt",
-    "baslat_windows.cmd",
-    "kur_windows.cmd",
-    "kur_cad_windows.cmd",
+    "start_windows.cmd",
+    "install_windows.cmd",
+    "install_cad_windows.cmd",
     "src",
     "tests",
     "docs",
@@ -48,6 +48,12 @@ EXAMPLE_SCRIPTS = [
     "compiled_kernel/ArcKernel.cs",
     "compiled_kernel/run.ps1",
     "compiled_kernel/compare.py",
+    "cad_benchmark.py",
+    "freecad_dxf_check.py",
+    "parallel_speedup.py",
+    "cad_drawings/prepare_dataset.py",
+    "cad_tables.py",
+    "potrace_qa_drawings.py",
 ]
 # Sonuç klasörleri: (kaynak, hedef). Yalnızca 3.0 koşuları ve çözünürlükten bağımsız deneyler.
 RESULTS = [
@@ -69,6 +75,15 @@ RESULTS = [
     ("examples/icon_dataset/potrace_comparison_3.0", "examples/icon_dataset/potrace_comparison"),
     ("examples/icon_dataset/potrace_certified_3.0", "examples/icon_dataset/potrace_certified"),
     ("examples/compiled_kernel/results", "examples/compiled_kernel/results"),
+    ("examples/compiled_kernel/results_drawings", "examples/compiled_kernel/results_drawings"),
+    ("examples/cad_drawings/manifest.json", "examples/cad_drawings/manifest.json"),
+    ("examples/cad_drawings/originals", "examples/cad_drawings/originals"),
+    ("examples/cad_drawings/png", "examples/cad_drawings/png"),
+    ("examples/cad_drawings/results", "examples/cad_drawings/results"),
+    ("examples/cad_drawings/speedup.json", "examples/cad_drawings/speedup.json"),
+    ("examples/cad_drawings/potrace_qa.json", "examples/cad_drawings/potrace_qa.json"),
+    ("examples/icon_dataset/g1_ids.json", "examples/icon_dataset/g1_ids.json"),
+    ("examples/icon_dataset/g1_subset", "examples/icon_dataset/g1_subset"),
     ("examples/native_inputs", "examples/native_inputs"),
     ("examples/real_scans/results", "examples/real_scans/results"),
 ]
@@ -147,6 +162,15 @@ is distributed under the MIT License:
     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
     THE SOFTWARE.
+
+## Machine drawing plates, 1914 (examples/cad_drawings)
+
+The five plates in `examples/cad_drawings/originals` are scans of Griffin and
+Adams, *Machine Drawing* (1914), published by the Internet Archive
+(identifier `machinedrawingpr01grif`) and on Wikimedia Commons / Flickr with
+"No known copyright restrictions". `examples/cad_drawings/manifest.json`
+records the source addresses, the SHA-256 digest of every plate and crop and
+the crop boxes; `prepare_dataset.py` regenerates the 19 crops bit-identically.
 
 ## Font Awesome Free 6.7.2 (examples/complex_inputs/png/fa_snowflake.png)
 
@@ -227,8 +251,16 @@ def main() -> None:
     if target.exists():
         if not (target / MARKER).exists():
             raise SystemExit(f"{target} bu betiğin oluşturduğu bir klasör değil; silinmedi.")
-        shutil.rmtree(target)
-    target.mkdir(parents=True)
+        # A git checkout of the published repository may live in the target:
+        # its history (.git) is kept, everything else is rebuilt.
+        for entry in target.iterdir():
+            if entry.name == ".git":
+                continue
+            if entry.is_dir():
+                shutil.rmtree(entry)
+            else:
+                entry.unlink()
+    target.mkdir(parents=True, exist_ok=True)
     (target / MARKER).write_text("generated; safe to delete and rebuild\n", encoding="utf-8")
     missing: list[str] = []
     for name in TOP:

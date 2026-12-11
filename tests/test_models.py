@@ -9,13 +9,18 @@ import shapely
 from PIL import Image
 from shapely.geometry import LineString
 
-from sekilden_denkleme import AnalysisConfig, analyze
-from sekilden_denkleme.benchmark import _rasterize, analytic_dataset
-from sekilden_denkleme.curves import evaluate, flatten, new_piece
-from sekilden_denkleme.evaluation import complexity, reference_topology, topology_check
-from sekilden_denkleme.fitting import AnalysisCancelled, circle_arc, select_candidate, spline_piece
-from sekilden_denkleme.geometry import sample_boundaries, trace_boundaries
-from sekilden_denkleme.models import Boundary, Candidate
+from certified_vectorization import AnalysisConfig, analyze
+from certified_vectorization.benchmark import _rasterize, analytic_dataset
+from certified_vectorization.curves import evaluate, flatten, new_piece
+from certified_vectorization.evaluation import complexity, reference_topology, topology_check
+from certified_vectorization.fitting import (
+    AnalysisCancelled,
+    circle_arc,
+    select_candidate,
+    spline_piece,
+)
+from certified_vectorization.geometry import sample_boundaries, trace_boundaries
+from certified_vectorization.models import Boundary, Candidate
 
 
 @pytest.mark.parametrize(

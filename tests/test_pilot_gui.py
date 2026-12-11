@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-from sekilden_denkleme.gui import AnalysisWindow
-from sekilden_denkleme.pilot import REQUIRED, load_study, summarize
-from sekilden_denkleme.project import load_project
+from certified_vectorization.gui import AnalysisWindow
+from certified_vectorization.pilot import REQUIRED, load_study, summarize
+from certified_vectorization.project import load_project
 
 ROOT = Path(__file__).parents[1]
 
@@ -24,9 +24,9 @@ def test_pilot_desktop_records_three_products_saves_reopens_and_reports(tmp_path
     app = AnalysisWindow(root)
     errors = []
     monkeypatch.setattr(
-        "sekilden_denkleme.pilot_gui.messagebox.showerror", lambda *a, **k: errors.append(a)
+        "certified_vectorization.pilot_gui.messagebox.showerror", lambda *a, **k: errors.append(a)
     )
-    monkeypatch.setattr("sekilden_denkleme.pilot_gui.messagebox.askyesno", lambda *a, **k: True)
+    monkeypatch.setattr("certified_vectorization.pilot_gui.messagebox.askyesno", lambda *a, **k: True)
     app.set_result(load_project(ROOT / "examples/cad_validation/ring/model.json"))
     original = app.result
     app.open_pilot()
@@ -87,7 +87,7 @@ def test_pilot_desktop_records_three_products_saves_reopens_and_reports(tmp_path
         assert not app.closed and pilot.dirty
         saved = tmp_path / "pilot.json"
         monkeypatch.setattr(
-            "sekilden_denkleme.pilot_gui.filedialog.asksaveasfilename", lambda **k: str(saved)
+            "certified_vectorization.pilot_gui.filedialog.asksaveasfilename", lambda **k: str(saved)
         )
         pilot.save()
         assert finish() > 0 and saved.exists() and not pilot.dirty
@@ -104,12 +104,12 @@ def test_pilot_desktop_records_three_products_saves_reopens_and_reports(tmp_path
         pilot.save()
         finish()
         monkeypatch.setattr(
-            "sekilden_denkleme.pilot_gui.filedialog.askopenfilename", lambda **k: str(saved)
+            "certified_vectorization.pilot_gui.filedialog.askopenfilename", lambda **k: str(saved)
         )
         pilot.open()
         finish()
         monkeypatch.setattr(
-            "sekilden_denkleme.pilot_gui.filedialog.askdirectory",
+            "certified_vectorization.pilot_gui.filedialog.askdirectory",
             lambda **k: str(tmp_path / "report"),
         )
         pilot.export()
@@ -139,13 +139,13 @@ def test_pilot_desktop_freecad_real_background_product_check(tmp_path, monkeypat
     pilot = app.pilot_window
     errors = []
     monkeypatch.setattr(
-        "sekilden_denkleme.pilot_gui.messagebox.showerror", lambda *a, **k: errors.append(a)
+        "certified_vectorization.pilot_gui.messagebox.showerror", lambda *a, **k: errors.append(a)
     )
     try:
         pilot.freecad_path.set(str(commands[0]))
         pilot.cad_path.set(str(ROOT / "examples/cad_validation/ring/reconstruction.step"))
         monkeypatch.setattr(
-            "sekilden_denkleme.pilot_gui.filedialog.askdirectory", lambda **k: str(tmp_path)
+            "certified_vectorization.pilot_gui.filedialog.askdirectory", lambda **k: str(tmp_path)
         )
         pilot.run_compatibility()
         ticks = [0]
@@ -171,8 +171,8 @@ def test_pilot_desktop_freecad_real_background_product_check(tmp_path, monkeypat
 
 def test_program_preparation_persistence_and_two_consecutive_cancellations(tmp_path, monkeypatch):
     """Kaydedilmemiş ayarlar/katılımcı onayı korunur; iptal düğmesi her yeni işte çalışır."""
-    from sekilden_denkleme.cad_setup import load_programs
-    from sekilden_denkleme.fitting import AnalysisCancelled
+    from certified_vectorization.cad_setup import load_programs
+    from certified_vectorization.fitting import AnalysisCancelled
 
     try:
         root = tk.Tk()
@@ -186,9 +186,9 @@ def test_program_preparation_persistence_and_two_consecutive_cancellations(tmp_p
     prep.settings_path = tmp_path / "programs.json"
     errors = []
     monkeypatch.setattr(
-        "sekilden_denkleme.pilot_gui.messagebox.showerror", lambda *a, **k: errors.append(a)
+        "certified_vectorization.pilot_gui.messagebox.showerror", lambda *a, **k: errors.append(a)
     )
-    monkeypatch.setattr("sekilden_denkleme.pilot_gui.messagebox.askyesno", lambda *a, **k: False)
+    monkeypatch.setattr("certified_vectorization.pilot_gui.messagebox.askyesno", lambda *a, **k: False)
 
     def finish():
         deadline = time.monotonic() + 15
@@ -247,8 +247,8 @@ def test_desktop_builds_nine_cad_files_loads_plan_and_applies_unknown_quality_ta
     tmp_path, monkeypatch
 ):
     """Gerçek Tk paket üretimi/yeniden açma/form akışı; sahte insan/süre/başarı oluşturmaz."""
-    from sekilden_denkleme.cad import available_formats
-    from sekilden_denkleme.pilot_pack import load_pack
+    from certified_vectorization.cad import available_formats
+    from certified_vectorization.pilot_pack import load_pack
 
     if not all(available_formats().values()):
         pytest.skip("CAD ekleri kurulu değil.")
@@ -263,11 +263,11 @@ def test_desktop_builds_nine_cad_files_loads_plan_and_applies_unknown_quality_ta
     prep = pilot.preparation
     errors = []
     monkeypatch.setattr(
-        "sekilden_denkleme.pilot_gui.messagebox.showerror", lambda *a, **k: errors.append(a)
+        "certified_vectorization.pilot_gui.messagebox.showerror", lambda *a, **k: errors.append(a)
     )
-    monkeypatch.setattr("sekilden_denkleme.pilot_gui.messagebox.askyesno", lambda *a, **k: True)
+    monkeypatch.setattr("certified_vectorization.pilot_gui.messagebox.askyesno", lambda *a, **k: True)
     monkeypatch.setattr(
-        "sekilden_denkleme.pilot_preparation_gui.filedialog.askdirectory", lambda **k: str(tmp_path)
+        "certified_vectorization.pilot_preparation_gui.filedialog.askdirectory", lambda **k: str(tmp_path)
     )
 
     def finish():
@@ -293,7 +293,7 @@ def test_desktop_builds_nine_cad_files_loads_plan_and_applies_unknown_quality_ta
         assert path and len(prep.tasks.get_children()) == 54
         assert len(load_pack(path)["assets"]) == 34
         monkeypatch.setattr(
-            "sekilden_denkleme.pilot_preparation_gui.filedialog.askopenfilename",
+            "certified_vectorization.pilot_preparation_gui.filedialog.askopenfilename",
             lambda **k: str(path),
         )
         prep.open_plan()

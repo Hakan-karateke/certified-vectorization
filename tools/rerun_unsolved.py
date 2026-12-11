@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "examples"))
 def main() -> None:
     import optimality_gap
 
-    from sekilden_denkleme import optimal_polygon
+    from certified_vectorization import optimal_polygon
 
     folder, limit = Path(sys.argv[1]), int(sys.argv[2])
     results = json.loads((folder / "results.json").read_text(encoding="utf-8"))["results"]

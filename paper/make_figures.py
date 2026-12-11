@@ -4,6 +4,8 @@ Kullanım (depo kökünden):
     python paper/make_figures.py models   # fig_models.pdf
     python paper/make_figures.py scale    # fig_scale.pdf
     python paper/make_figures.py color    # fig_color.pdf
+    python paper/make_figures.py drawing bolted_flange  # fig_drawing_bolted_flange.pdf
+    python paper/make_figures.py dataset  # fig_dataset.pdf
 """
 
 import io
@@ -45,13 +47,13 @@ def _style() -> None:
 def models(icon: str = "bi_wrench", epsilon: float = 2.0) -> None:
     from compare_potrace import UNIT, flatten, parse_paths
 
-    from sekilden_denkleme.curves import flatten as flatten_piece
-    from sekilden_denkleme.evaluation import reference_topology
-    from sekilden_denkleme.fitting import polygon_pieces
-    from sekilden_denkleme.geometry import trace_boundaries
-    from sekilden_denkleme.imaging import normalize_image
-    from sekilden_denkleme.optimal_arcs import min_piece_boundaries
-    from sekilden_denkleme.optimal_polygon import min_link_boundaries
+    from certified_vectorization.curves import flatten as flatten_piece
+    from certified_vectorization.evaluation import reference_topology
+    from certified_vectorization.fitting import polygon_pieces
+    from certified_vectorization.geometry import trace_boundaries
+    from certified_vectorization.imaging import normalize_image
+    from certified_vectorization.optimal_arcs import min_piece_boundaries
+    from certified_vectorization.optimal_polygon import min_link_boundaries
 
     png = ROOT / "examples/icon_dataset/png" / f"{icon}.png"
     mask, _ = normalize_image(io.BytesIO(png.read_bytes()), 127, 20)
@@ -226,5 +228,248 @@ def color() -> None:
     figure.savefig(OUT / "fig_color.pdf")
 
 
+def drawing(
+    name: str = "crank_and_eccentric_2", epsilon: float = 2.0, fx: float = 0.72, fy: float = 0.30
+) -> None:
+    """CAD figure: one legacy drawing at native resolution, five models."""
+    from cad_benchmark import potrace_record  # noqa: F401 - same Potrace call as the benchmark
+    from compare_potrace import UNIT, flatten, parse_paths
+
+    from certified_vectorization.certification import certify
+    from certified_vectorization.curves import flatten as flatten_piece
+    from certified_vectorization.evaluation import reference_topology
+    from certified_vectorization.fitting import polygon_pieces
+    from certified_vectorization.geometry import trace_boundaries
+    from certified_vectorization.models import Boundary, Candidate
+    from certified_vectorization.optimal_arcs import (
+        clear_line_arc_rings,
+        dense_nodes,
+        line_arc_pieces,
+    )
+    from certified_vectorization.optimal_polygon import constrained_min_link, node_sequence
+    from certified_vectorization.tangent_continuity import g1_smooth_rings
+
+    png = ROOT / "examples/cad_drawings/png" / f"{name}.png"
+    mask = np.asarray(Image.open(png).convert("L")) < 128
+    boundaries = trace_boundaries(mask)
+    components = [r["component_id"] for r in reference_topology(boundaries)["rings"]]
+    spacing = min(0.5, max(0.05, epsilon / 4))
+    delta = min(0.025, max(0.0001, epsilon / 32))
+    nodes = [node_sequence(b, 2) for b in boundaries]
+    info = constrained_min_link(nodes, epsilon - spacing / 2 - 1e-6, 0.25, 300)
+    rings = [
+        Boundary([tuple(map(float, n[i])) for i in cycle], b.kind, b.original_vertex_count)
+        for b, n, cycle in zip(boundaries, nodes, info["cycles"], strict=True)
+    ]
+    polygon = [p for i, b in enumerate(rings) for p in polygon_pieces(b, i, components[i])]
+    tolerance = epsilon - spacing / 2 - 2 * delta - 1e-6
+    points = [dense_nodes(b) for b in boundaries]
+    cleared, _ = clear_line_arc_rings(points, tolerance)
+    smooth, _ = g1_smooth_rings(points, cleared, tolerance)
+
+    def assemble(results):
+        return [
+            q
+            for i, (p, r) in enumerate(zip(points, results, strict=True))
+            for q in line_arc_pieces(p, r, i, components[i])
+        ]
+
+    arcs, g1 = assemble(cleared), assemble(smooth)
+    status = {}
+    for label, pieces in (("polygon", polygon), ("line_arc", arcs), ("g1", g1)):
+        proof = certify(Candidate(label, label, pieces), boundaries, epsilon, spacing, delta)
+        status[label] = (proof["status"], proof.get("hausdorff_upper_bound"))
+    with tempfile.TemporaryDirectory() as temporary:
+        bitmap, target = Path(temporary) / "in.pbm", Path(temporary) / "out.svg"
+        Image.fromarray(np.where(mask, 0, 255).astype("uint8")).convert("1").save(bitmap)
+        executable = ROOT / ".tmp/potrace/potrace-1.16.win64/potrace.exe"
+        subprocess.run(
+            [
+                str(executable),
+                "-b",
+                "svg",
+                "-u",
+                str(UNIT),
+                "-r",
+                "72",
+                str(bitmap),
+                "-o",
+                str(target),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        potrace = parse_paths(target.read_text(encoding="utf-8"))
+
+    def draw_pieces(axis, pieces) -> None:
+        for piece in pieces:
+            curve = np.asarray(flatten_piece(piece, 0.01))
+            colour = ACCENT if piece.kind == "circle" else INK
+            axis.plot(curve[:, 0], curve[:, 1], color=colour, lw=0.8, solid_capstyle="round")
+        ends = np.asarray([piece.start for piece in pieces])
+        axis.plot(ends[:, 0], ends[:, 1], "o", ms=1.4, color=BLUE, mew=0)
+
+    def draw_reference(axis) -> None:
+        for boundary in boundaries:
+            ring = np.asarray([*boundary.vertices, boundary.vertices[0]], dtype=float)
+            axis.plot(ring[:, 0], ring[:, 1], color=REF, lw=0.5)
+
+    def draw_potrace(axis) -> None:
+        for ring in potrace:
+            curve = flatten(ring)
+            curve = np.vstack([curve, curve[:1]])
+            axis.plot(curve[:, 0], curve[:, 1], color=INK, lw=0.8)
+            ends = np.asarray([pts[0] for _, pts in ring])
+            axis.plot(ends[:, 0], ends[:, 1], "o", ms=1.4, color=BLUE, mew=0)
+
+    everything = np.concatenate([np.asarray(b.vertices, dtype=float) for b in boundaries])
+    low, high = everything.min(0), everything.max(0)
+    focus = low + np.asarray([fx, fy]) * (high - low)
+    half = 0.11 * (high - low).max()
+    titles = [
+        f"pixel boundary, {sum(len(b.vertices) for b in boundaries)} edges",
+        f"minimal polygon, {len(polygon)} edges",
+        f"line–arc, {len(arcs)} pieces",
+        f"$G^1$ line–arc, {len(g1)} pieces",
+        f"Potrace, {sum(len(r) for r in potrace)} pieces",
+    ]
+    _style()
+    figure, axes = plt.subplots(2, 5, figsize=(7.2, 3.3))
+    for column, title in enumerate(titles):
+        for row in range(2):
+            axis = axes[row, column]
+            draw_reference(axis)
+            if column == 1:
+                draw_pieces(axis, polygon)
+            elif column == 2:
+                draw_pieces(axis, arcs)
+            elif column == 3:
+                draw_pieces(axis, g1)
+            elif column == 4:
+                draw_potrace(axis)
+            axis.set_aspect("equal")
+            axis.set_xticks([])
+            axis.set_yticks([])
+            if row == 0:
+                axis.set_title(title, fontsize=7)
+                axis.set_xlim(low[0] - 5, high[0] + 5)
+                axis.set_ylim(low[1] - 5, high[1] + 5)
+                axis.add_patch(
+                    plt.Rectangle(focus - half, 2 * half, 2 * half, fill=False, ec=BLUE, lw=0.5)
+                )
+            else:
+                axis.set_xlim(focus[0] - half, focus[0] + half)
+                axis.set_ylim(focus[1] - half, focus[1] + half)
+    figure.tight_layout(pad=0.3)
+    OUT.mkdir(parents=True, exist_ok=True)
+    figure.savefig(OUT / f"fig_drawing_{name}.pdf")
+    figure.savefig(OUT / f"fig_drawing_{name}.png", dpi=600)
+    (OUT / f"fig_drawing_{name}.json").write_text(
+        json.dumps(
+            {
+                "input": name,
+                "epsilon": epsilon,
+                "reference_edges": sum(len(b.vertices) for b in boundaries),
+                "rings": len(boundaries),
+                "polygon_edges": len(polygon),
+                "polygon_optimal": info["optimal"],
+                "polygon_gap": info["gap"],
+                "line_arc_pieces": len(arcs),
+                "g1_pieces": len(g1),
+                "potrace_pieces": sum(len(r) for r in potrace),
+                "certificates": status,
+            },
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+
+
+def dataset() -> None:
+    """Montage of the 19 drawing crops as used (binary, native resolution)."""
+    manifest = json.loads(
+        (ROOT / "examples/cad_drawings/manifest.json").read_text(encoding="utf-8")
+    )
+    _style()
+    figure, axes = plt.subplots(3, 7, figsize=(7.2, 3.6))
+    for axis in axes.ravel():
+        axis.axis("off")
+    for axis, asset in zip(axes.ravel(), manifest["assets"], strict=False):
+        image = np.asarray(Image.open(ROOT / "examples/cad_drawings" / asset["png_path"]))
+        axis.imshow(image, cmap="gray", interpolation="nearest")
+        axis.set_title(asset["id"].replace("_", " "), fontsize=5.5)
+    figure.tight_layout(pad=0.2)
+    figure.savefig(OUT / "fig_dataset.pdf")
+    figure.savefig(OUT / "fig_dataset.png", dpi=600)
+
+
+def graphical_abstract(name: str = "crank_and_eccentric_2", epsilon: float = 2.0) -> None:
+    """Graphical abstract (Elsevier: at least 1328 x 531 px): raster -> certified DXF profile."""
+    from certified_vectorization.certification import certify
+    from certified_vectorization.curves import flatten as flatten_piece
+    from certified_vectorization.evaluation import reference_topology
+    from certified_vectorization.geometry import trace_boundaries
+    from certified_vectorization.models import Candidate
+    from certified_vectorization.optimal_arcs import (
+        clear_line_arc_rings,
+        dense_nodes,
+        line_arc_pieces,
+    )
+
+    png = ROOT / "examples/cad_drawings/png" / f"{name}.png"
+    image = np.asarray(Image.open(png).convert("L"))
+    mask = image < 128
+    boundaries = trace_boundaries(mask)
+    components = [r["component_id"] for r in reference_topology(boundaries)["rings"]]
+    spacing = min(0.5, max(0.05, epsilon / 4))
+    delta = min(0.025, max(0.0001, epsilon / 32))
+    tolerance = epsilon - spacing / 2 - 2 * delta - 1e-6
+    points = [dense_nodes(b) for b in boundaries]
+    rings, info = clear_line_arc_rings(points, tolerance)
+    pieces = [
+        q
+        for i, (p, r) in enumerate(zip(points, rings, strict=True))
+        for q in line_arc_pieces(p, r, i, components[i])
+    ]
+    proof = certify(Candidate("g", "g", pieces), boundaries, epsilon, spacing, delta)
+    _style()
+    plt.rcParams.update({"font.size": 11, "axes.titlesize": 13})
+    figure = plt.figure(figsize=(13.28, 5.31), dpi=150)
+    left = figure.add_axes([0.01, 0.04, 0.22, 0.86])
+    left.imshow(image, cmap="gray", interpolation="nearest")
+    left.set_title("binary drawing (pixels)")
+    left.axis("off")
+    right = figure.add_axes([0.40, 0.04, 0.22, 0.86])
+    for piece in pieces:
+        curve = np.asarray(flatten_piece(piece, 0.01))
+        colour = ACCENT if piece.kind == "circle" else INK
+        right.plot(curve[:, 0], curve[:, 1], color=colour, lw=0.8)
+    right.set_aspect("equal")
+    right.axis("off")
+    right.set_title(f"line–arc profile, {len(pieces)} pieces")
+    figure.text(0.315, 0.50, "→", ha="center", va="center", fontsize=48, color=BLUE)
+    figure.text(0.315, 0.36, f"ε = {epsilon:g} px", ha="center", fontsize=12)
+    lines = [
+        "Certificate (exact rationals + intervals)",
+        f"• two-sided Hausdorff bound {proof['hausdorff_upper_bound']:.3f} ≤ ε",
+        f"• topology: {'proven' if proof['status'] == 'proven' else 'undetermined'}"
+        " (simple, disjoint, nested)",
+        f"• piece count within {info['gap']} of a proven lower bound",
+        "• lossless DXF: arcs = LWPOLYLINE bulges",
+    ]
+    figure.text(0.65, 0.78, lines[0], fontsize=13, weight="bold")
+    for k, text in enumerate(lines[1:]):
+        figure.text(0.65, 0.66 - 0.11 * k, text, fontsize=12)
+    figure.savefig(OUT / "graphical_abstract.png", dpi=150)
+    figure.savefig(OUT / "graphical_abstract.pdf")
+
+
 if __name__ == "__main__":
-    {"models": models, "scale": scale, "color": color}[sys.argv[1]]()
+    {
+        "models": models,
+        "scale": scale,
+        "color": color,
+        "drawing": drawing,
+        "dataset": dataset,
+        "graphical_abstract": graphical_abstract,
+    }[sys.argv[1]](*sys.argv[2:3])

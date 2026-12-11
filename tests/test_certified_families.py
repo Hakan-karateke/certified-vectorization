@@ -8,14 +8,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from sekilden_denkleme import AnalysisConfig, analyze
-from sekilden_denkleme.certification import certify
-from sekilden_denkleme.conic_certification import conic_geometry, rotation_bounds
-from sekilden_denkleme.curves import equation, evaluate, new_piece
-from sekilden_denkleme.fitting import spline_piece
-from sekilden_denkleme.models import Boundary, Candidate
-from sekilden_denkleme.project import load_project, save_project
-from sekilden_denkleme.rational_splines import bezier_spans
+from certified_vectorization import AnalysisConfig, analyze
+from certified_vectorization.certification import certify
+from certified_vectorization.conic_certification import conic_geometry, rotation_bounds
+from certified_vectorization.curves import equation, evaluate, new_piece
+from certified_vectorization.fitting import spline_piece
+from certified_vectorization.models import Boundary, Candidate
+from certified_vectorization.project import load_project, save_project
+from certified_vectorization.rational_splines import bezier_spans
 
 
 def test_rational_spline_spans_equal_independent_cox_basis():
@@ -69,7 +69,7 @@ def test_periodic_spline_certificate_and_reopen_without_refit(tmp_path, monkeypa
     assert proof["status"] == "proven" and proof["hausdorff_upper_bound"] <= 3
     saved = save_project(result, tmp_path / "spline.json")
     monkeypatch.setattr(
-        "sekilden_denkleme.fitting.spline_piece", lambda *a: pytest.fail("Yeniden uydurma yapıldı")
+        "certified_vectorization.fitting.spline_piece", lambda *a: pytest.fail("Yeniden uydurma yapıldı")
     )
     loaded = load_project(saved)
     assert loaded.selected.metrics["certification"]["status"] == "proven"

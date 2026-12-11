@@ -1,0 +1,74 @@
+[
+ {
+  "epsilon": 1.0,
+  "inputs": 19,
+  "failed": 0,
+  "line_arc": {
+   "pieces": 13381,
+   "arcs": 9425,
+   "proven": 4,
+   "max_bound": 0.9888865676399611,
+   "max_dxf_deviation": 3.637978807091713e-12,
+   "median_seconds": 82.56344569998328
+  },
+  "g1": {
+   "pieces": 13381,
+   "arcs": 11746,
+   "proven": 4,
+   "max_bound": 1.0176416903714938,
+   "max_dxf_deviation": 1.1641532182693481e-10,
+   "median_seconds": 17.640791400015587,
+   "median_of_max_turn_before": 118.64433595789846,
+   "median_of_max_turn_after": 58.35551097544456,
+   "smooth_joints": 4202,
+   "share_within_1deg_before": 0.12351261304140886,
+   "share_within_1deg_after": 0.6999048072346502,
+   "share_within_3deg_after": 0.7353641123274631
+  },
+  "polygon": {
+   "edges": 80787,
+   "lower_bound": 20005,
+   "optimal": 15,
+   "feasible": 19,
+   "max_gap": 39173,
+   "proven": 18,
+   "median_seconds": 2.1489002000016626
+  }
+ },
+ {
+  "epsilon": 2.0,
+  "inputs": 19,
+  "failed": 0,
+  "line_arc": {
+   "pieces": 12567,
+   "arcs": 5840,
+   "proven": 4,
+   "max_bound": 1.98444568180743,
+   "max_dxf_deviation": 3.637978807091713e-12,
+   "median_seconds": 62.48421779999626
+  },
+  "g1": {
+   "pieces": 12567,
+   "arcs": 7672,
+   "proven": 4,
+   "max_bound": 1.9865641229758766,
+   "max_dxf_deviation": 7.275957614183426e-12,
+   "median_seconds": 23.45062359998701,
+   "median_of_max_turn_before": 135.0,
+   "median_of_max_turn_after": 133.3864610671188,
+   "smooth_joints": 6171,
+   "share_within_1deg_before": 0.16447901474639443,
+   "share_within_1deg_after": 0.43509965969859016,
+   "share_within_3deg_after": 0.4555177442877978
+  },
+  "polygon": {
+   "edges": 75488,
+   "lower_bound": 13252,
+   "optimal": 13,
+   "feasible": 19,
+   "max_gap": 39985,
+   "proven": 18,
+   "median_seconds": 2.214756200002739
+  }
+ }
+]

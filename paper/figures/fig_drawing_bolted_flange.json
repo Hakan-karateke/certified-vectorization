@@ -1,0 +1,26 @@
+{
+ "input": "bolted_flange",
+ "epsilon": 2.0,
+ "reference_edges": 3776,
+ "rings": 53,
+ "polygon_edges": 380,
+ "polygon_optimal": false,
+ "polygon_gap": 4,
+ "line_arc_pieces": 264,
+ "g1_pieces": 264,
+ "potrace_pieces": 438,
+ "certificates": {
+  "polygon": [
+   "proven",
+   1.9998010349911575
+  ],
+  "line_arc": [
+   "undetermined",
+   1.978257351207472
+  ],
+  "g1": [
+   "undetermined",
+   1.9838829721106077
+  ]
+ }
+}

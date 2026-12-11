@@ -5,9 +5,9 @@ from itertools import combinations
 
 import numpy as np
 
-from sekilden_denkleme.contact_certificate import contact_polygon_proof
-from sekilden_denkleme.geometry import trace_boundaries
-from sekilden_denkleme.optimal_polygon import (
+from certified_vectorization.contact_certificate import contact_polygon_proof
+from certified_vectorization.geometry import trace_boundaries
+from certified_vectorization.optimal_polygon import (
     _edge_exact,
     _find_conflict,
     constrained_min_link,

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:sekilden-denkleme:cad:1.0",
-  "title": "Şekilden Denkleme CAD eşleme kaydı 1.0",
+  "$id": "urn:certified-vectorization:cad:1.0",
+  "title": "Certified Vectorization CAD eşleme kaydı 1.0",
   "type": "object",
   "additionalProperties": false,
   "required": [

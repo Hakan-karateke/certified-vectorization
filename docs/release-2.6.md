@@ -1,4 +1,4 @@
-# Şekilden Denkleme 2.6 — üç CAD programında gerçek denemeye hazırlık
+# Certified Vectorization 2.6 — üç CAD programında gerçek denemeye hazırlık
 
 Son tam koşu: **187 test geçti; 0 hata, 0 atlama; 207.78 saniye**
 (JUnit süresi 207.739 s). **9/9 yeni teslim dosyası** ayrı **FreeCAD 1.1.4**

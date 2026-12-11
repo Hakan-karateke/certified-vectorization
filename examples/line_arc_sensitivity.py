@@ -37,9 +37,9 @@ CORNER = np.radians(30)
 
 
 def _load(png: str):
-    from sekilden_denkleme.evaluation import reference_topology
-    from sekilden_denkleme.geometry import trace_boundaries
-    from sekilden_denkleme.imaging import normalize_image
+    from certified_vectorization.evaluation import reference_topology
+    from certified_vectorization.geometry import trace_boundaries
+    from certified_vectorization.imaging import normalize_image
 
     mask, _ = normalize_image(io.BytesIO(Path(png).read_bytes()), 127, 20)
     boundaries = trace_boundaries(mask)
@@ -49,9 +49,9 @@ def _load(png: str):
 
 def _arcs(arguments: tuple[str, str, float]) -> dict:
     identifier, png, epsilon = arguments
-    from sekilden_denkleme import optimal_arcs
-    from sekilden_denkleme.certification import certify
-    from sekilden_denkleme.models import Candidate
+    from certified_vectorization import optimal_arcs
+    from certified_vectorization.certification import certify
+    from certified_vectorization.models import Candidate
 
     boundaries, topology = _load(png)
     components = [r["component_id"] for r in topology["rings"]]
@@ -118,7 +118,7 @@ def _arcs(arguments: tuple[str, str, float]) -> dict:
 
 def _clearance(arguments: tuple[str, str, float]) -> dict:
     identifier, png, epsilon = arguments
-    from sekilden_denkleme.optimal_polygon import min_link_boundaries
+    from certified_vectorization.optimal_polygon import min_link_boundaries
 
     boundaries, topology = _load(png)
     spacing = min(1.0, max(0.05, epsilon / 4))

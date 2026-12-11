@@ -11,13 +11,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from sekilden_denkleme import AnalysisConfig, analyze
-from sekilden_denkleme.cad import available_formats, export_cad
-from sekilden_denkleme.cad_geometry import UNIT_MM, CadOptions, native_curves
-from sekilden_denkleme.curves import evaluate, new_piece
-from sekilden_denkleme.evaluation import complexity
-from sekilden_denkleme.models import Candidate
-from sekilden_denkleme.project import load_project
+from certified_vectorization import AnalysisConfig, analyze
+from certified_vectorization.cad import available_formats, export_cad
+from certified_vectorization.cad_geometry import UNIT_MM, CadOptions, native_curves
+from certified_vectorization.curves import evaluate, new_piece
+from certified_vectorization.evaluation import complexity
+from certified_vectorization.models import Candidate
+from certified_vectorization.project import load_project
 
 pytestmark = pytest.mark.skipif(
     not all(available_formats().values()), reason="İsteğe bağlı CAD bağımlılıkları kurulu değil."
@@ -128,7 +128,7 @@ def test_dxf_units_and_native_circle_radius(tmp_path, unit):
     """DXF birim etiketi ile yerel yarıçapın farklı şeyler olduğunu bağımsız okur."""
     import ezdxf
 
-    from sekilden_denkleme.cad_dxf import DXF_UNITS
+    from certified_vectorization.cad_dxf import DXF_UNITS
 
     result = source_result("circle")
     path = export_cad(
@@ -161,9 +161,9 @@ def test_trimmed_spline_keeps_finite_domain_and_exact_bernstein_correspondence()
 @pytest.mark.parametrize("direction", [-1, 1])
 def test_legacy_ellipse_arc_axis_swap_and_direction(tmp_path, direction):
     """Büyük yarı eksen y'deyken dönme/faz düzeltmesini gerçek DXF yayında sınar."""
-    from sekilden_denkleme.cad_dxf import read_dxf, write_dxf
-    from sekilden_denkleme.cad_geometry import validate_roundtrip
-    from sekilden_denkleme.curves import model_rings
+    from certified_vectorization.cad_dxf import read_dxf, write_dxf
+    from certified_vectorization.cad_geometry import validate_roundtrip
+    from certified_vectorization.curves import model_rings
 
     piece = new_piece(
         "ellipse",
@@ -204,19 +204,19 @@ def test_atomic_pair_rollback_and_validation_failure_preserve_existing_files(tmp
         return original(source, destination)
 
     with monkeypatch.context() as patch:
-        patch.setattr("sekilden_denkleme.cad.os.replace", fail_metadata)
+        patch.setattr("certified_vectorization.cad.os.replace", fail_metadata)
         with pytest.raises(OSError):
             export_cad(result, target, "dxf")
     assert target.read_bytes() == b"old cad" and sidecar.read_bytes() == b"old metadata"
 
-    from sekilden_denkleme.cad_dxf import read_dxf
+    from certified_vectorization.cad_dxf import read_dxf
 
     def corrupted(path, options):
         rings, reader = read_dxf(path, options)
         rings[0][:, 0] += 1
         return rings, reader
 
-    monkeypatch.setattr("sekilden_denkleme.cad_dxf.read_dxf", corrupted)
+    monkeypatch.setattr("certified_vectorization.cad_dxf.read_dxf", corrupted)
     with pytest.raises(ValueError):
         export_cad(result, target, "dxf")
     assert target.read_bytes() == b"old cad" and sidecar.read_bytes() == b"old metadata"
@@ -250,10 +250,10 @@ def test_fourier_requires_explicit_approximation_and_records_it(tmp_path, kind):
 def test_missing_dependency_and_contact_profile_give_clear_errors(tmp_path, monkeypatch):
     with monkeypatch.context() as patch:
         patch.setattr(
-            "sekilden_denkleme.cad.available_formats",
+            "certified_vectorization.cad.available_formats",
             lambda: {"dxf": False, "step": False, "iges": False},
         )
-        with pytest.raises(ValueError, match="kur_cad_windows.cmd"):
+        with pytest.raises(ValueError, match="install_cad_windows.cmd"):
             export_cad(source_result("circle"), tmp_path / "none.step", "step")
     from PIL import Image
 
@@ -275,7 +275,7 @@ def test_missing_dependency_and_contact_profile_give_clear_errors(tmp_path, monk
 
 def test_cli_can_export_all_three_cad_formats_without_other_outputs(tmp_path):
     """CLI gerçek analiz ve üç yazıcıyla yalnız istenen dosya çiftlerini üretir."""
-    from sekilden_denkleme.cli import main
+    from certified_vectorization.cli import main
 
     code = main(
         [

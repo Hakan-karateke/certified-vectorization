@@ -1,0 +1,3411 @@
+{
+ "wall_seconds": 1539.0810271000082,
+ "records": [
+  {
+   "id": "piston_face",
+   "epsilon": 1.0,
+   "width": 520,
+   "height": 530,
+   "rings": 280,
+   "reference_edges": 20730,
+   "contacts": 40,
+   "polygon": {
+    "edge_count": 41460,
+    "lower_bound": 2287,
+    "optimal": false,
+    "feasible": true,
+    "gap": 39173,
+    "incumbent_source": "all_nodes",
+    "dive_nodes": 300,
+    "search_nodes": 1080,
+    "ringwise_edge_count": 2057,
+    "search_seconds": 173.79633079998894,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.12454873646238389,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 15.950334399996791,
+    "without_dive": {
+     "edge_count": 41460,
+     "gap": 39173,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1349,
+    "lower_bound": 1349,
+    "conflicting_pieces": 119,
+    "search_seconds": 298.3980850999942
+   },
+   "line_arc": {
+    "pieces": 1381,
+    "arcs": 975,
+    "lower_bound": 1349,
+    "gap": 32,
+    "repair_rounds": 6,
+    "search_seconds": 453.3263837999839,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9867874102534251,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 19.568558900005883,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 149867
+   },
+   "g1": {
+    "pieces": 1381,
+    "arcs": 1291,
+    "lower_bound": 1349,
+    "gap": 32,
+    "repair_rounds": 6,
+    "search_seconds": 60.58273379999446,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.0176416903714938,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Sertifikal\u0131 hata \u00fcst s\u0131n\u0131r\u0131 kullan\u0131c\u0131 tolerans\u0131n\u0131 a\u015f\u0131yor.",
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 19.36291219998384,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 158399,
+    "design_corners": 880,
+    "before": {
+     "smooth_joints": 501,
+     "max_turn_deg": 139.44361401432354,
+     "median_turn_deg": 21.999771095066897,
+     "share_within_1deg": 0.07584830339321358,
+     "share_within_3deg": 0.1217564870259481
+    },
+    "after": {
+     "smooth_joints": 501,
+     "max_turn_deg": 54.972011981023066,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.7884231536926147,
+     "share_within_3deg": 0.8163672654690619
+    },
+    "node_shifts": 382,
+    "reverted_rings": 18,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 241,
+    "pieces": 1398,
+    "cubics": 1316,
+    "potrace_seconds": 0.05005610000807792,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "piston_face",
+   "epsilon": 2.0,
+   "width": 520,
+   "height": 530,
+   "rings": 280,
+   "reference_edges": 20730,
+   "contacts": 40,
+   "polygon": {
+    "edge_count": 41460,
+    "lower_bound": 1475,
+    "optimal": false,
+    "feasible": true,
+    "gap": 39985,
+    "incumbent_source": "all_nodes",
+    "dive_nodes": 300,
+    "search_nodes": 1237,
+    "ringwise_edge_count": 1313,
+    "search_seconds": 131.7536778000067,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.2482014388492111,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 16.268067600001814,
+    "without_dive": {
+     "edge_count": 41460,
+     "gap": 39985,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1031,
+    "lower_bound": 1031,
+    "conflicting_pieces": 529,
+    "search_seconds": 122.3727165000164
+   },
+   "line_arc": {
+    "pieces": 1256,
+    "arcs": 613,
+    "lower_bound": 1031,
+    "gap": 225,
+    "repair_rounds": 30,
+    "search_seconds": 244.63265189999947,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.980856581573412,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 10.562716399988858,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 137512
+   },
+   "g1": {
+    "pieces": 1256,
+    "arcs": 851,
+    "lower_bound": 1031,
+    "gap": 225,
+    "repair_rounds": 30,
+    "search_seconds": 67.3212332999974,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9863734987587134,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 11.777833800006192,
+    "dxf_deviation": 7.275957614183426e-12,
+    "dxf_bytes": 143672,
+    "design_corners": 583,
+    "before": {
+     "smooth_joints": 673,
+     "max_turn_deg": 145.49147701233156,
+     "median_turn_deg": 33.69006752597978,
+     "share_within_1deg": 0.10698365527488855,
+     "share_within_3deg": 0.150074294205052
+    },
+    "after": {
+     "smooth_joints": 673,
+     "max_turn_deg": 144.46232220802563,
+     "median_turn_deg": 11.904782620159946,
+     "share_within_1deg": 0.3952451708766716,
+     "share_within_3deg": 0.4264487369985141
+    },
+    "node_shifts": 158,
+    "reverted_rings": 144,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "packing_ring",
+   "epsilon": 1.0,
+   "width": 540,
+   "height": 530,
+   "rings": 71,
+   "reference_edges": 7800,
+   "contacts": 3,
+   "polygon": {
+    "edge_count": 967,
+    "lower_bound": 967,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 80,
+    "ringwise_edge_count": 953,
+    "search_seconds": 5.28004250000231,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9999422032662675,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.6636772000056226
+   },
+   "line_arc_ringwise": {
+    "pieces": 559,
+    "lower_bound": 559,
+    "conflicting_pieces": 36,
+    "search_seconds": 180.88436530000763
+   },
+   "line_arc": {
+    "pieces": 572,
+    "arcs": 466,
+    "lower_bound": 559,
+    "gap": 13,
+    "repair_rounds": 6,
+    "search_seconds": 342.9325755999889,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9860686098799085,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 7.2401984999887645,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 62613
+   },
+   "g1": {
+    "pieces": 572,
+    "arcs": 521,
+    "lower_bound": 559,
+    "gap": 13,
+    "repair_rounds": 6,
+    "search_seconds": 24.003698800021084,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9868045213897058,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 7.145293600013247,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 64123,
+    "design_corners": 378,
+    "before": {
+     "smooth_joints": 194,
+     "max_turn_deg": 124.0786385421815,
+     "median_turn_deg": 20.346175566026076,
+     "share_within_1deg": 0.05154639175257732,
+     "share_within_3deg": 0.12371134020618557
+    },
+    "after": {
+     "smooth_joints": 194,
+     "max_turn_deg": 53.637784792069624,
+     "median_turn_deg": 0.07753985329003327,
+     "share_within_1deg": 0.5412371134020618,
+     "share_within_3deg": 0.5721649484536082
+    },
+    "node_shifts": 93,
+    "reverted_rings": 5,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 64,
+    "pieces": 758,
+    "cubics": 692,
+    "potrace_seconds": 0.037976999999955297,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "packing_ring",
+   "epsilon": 2.0,
+   "width": 540,
+   "height": 530,
+   "rings": 71,
+   "reference_edges": 7800,
+   "contacts": 3,
+   "polygon": {
+    "edge_count": 582,
+    "lower_bound": 582,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 89,
+    "ringwise_edge_count": 569,
+    "search_seconds": 6.040468299994245,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9999054964440153,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.0632708999910392
+   },
+   "line_arc_ringwise": {
+    "pieces": 414,
+    "lower_bound": 414,
+    "conflicting_pieces": 131,
+    "search_seconds": 108.0447148999956
+   },
+   "line_arc": {
+    "pieces": 472,
+    "arcs": 306,
+    "lower_bound": 414,
+    "gap": 58,
+    "repair_rounds": 15,
+    "search_seconds": 261.6025129999907,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9804823708929138,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 5.774193200020818,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 56069
+   },
+   "g1": {
+    "pieces": 472,
+    "arcs": 386,
+    "lower_bound": 414,
+    "gap": 58,
+    "repair_rounds": 15,
+    "search_seconds": 30.646215599990683,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9865641229758766,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.632783200009726,
+    "dxf_deviation": 7.275957614183426e-12,
+    "dxf_bytes": 58146,
+    "design_corners": 259,
+    "before": {
+     "smooth_joints": 213,
+     "max_turn_deg": 135.0,
+     "median_turn_deg": 32.038898109669354,
+     "share_within_1deg": 0.13145539906103287,
+     "share_within_3deg": 0.1784037558685446
+    },
+    "after": {
+     "smooth_joints": 213,
+     "max_turn_deg": 135.0,
+     "median_turn_deg": 0.32539661020274196,
+     "share_within_1deg": 0.5164319248826291,
+     "share_within_3deg": 0.5539906103286385
+    },
+    "node_shifts": 80,
+    "reverted_rings": 19,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "piston_section",
+   "epsilon": 1.0,
+   "width": 255,
+   "height": 525,
+   "rings": 346,
+   "reference_edges": 21836,
+   "contacts": 13,
+   "polygon": {
+    "edge_count": 2409,
+    "lower_bound": 2399,
+    "optimal": false,
+    "feasible": true,
+    "gap": 10,
+    "incumbent_source": "dive",
+    "dive_nodes": 104,
+    "search_nodes": 992,
+    "ringwise_edge_count": 2362,
+    "search_seconds": 250.8788870999997,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9992581818164084,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 12.237374899996212,
+    "without_dive": {
+     "edge_count": 43672,
+     "gap": 41273,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1704,
+    "lower_bound": 1704,
+    "conflicting_pieces": 69,
+    "search_seconds": 83.34202529999311
+   },
+   "line_arc": {
+    "pieces": 1730,
+    "arcs": 1192,
+    "lower_bound": 1704,
+    "gap": 26,
+    "repair_rounds": 5,
+    "search_seconds": 129.2214060999977,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9888865676399611,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 15.197941200021887,
+    "dxf_deviation": 1.8189894035458565e-12,
+    "dxf_bytes": 181259
+   },
+   "g1": {
+    "pieces": 1730,
+    "arcs": 1618,
+    "lower_bound": 1704,
+    "gap": 26,
+    "repair_rounds": 5,
+    "search_seconds": 56.98387619998539,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9938649070329542,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 13.047525500005577,
+    "dxf_deviation": 5.820766091346741e-11,
+    "dxf_bytes": 192772,
+    "design_corners": 1169,
+    "before": {
+     "smooth_joints": 561,
+     "max_turn_deg": 137.4197958771653,
+     "median_turn_deg": 24.513663729522563,
+     "share_within_1deg": 0.0659536541889483,
+     "share_within_3deg": 0.09982174688057041
+    },
+    "after": {
+     "smooth_joints": 561,
+     "max_turn_deg": 85.18225443861705,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.7397504456327986,
+     "share_within_3deg": 0.7593582887700535
+    },
+    "node_shifts": 413,
+    "reverted_rings": 17,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 322,
+    "pieces": 1885,
+    "cubics": 1713,
+    "potrace_seconds": 0.04478099997504614,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "piston_section",
+   "epsilon": 2.0,
+   "width": 255,
+   "height": 525,
+   "rings": 346,
+   "reference_edges": 21836,
+   "contacts": 13,
+   "polygon": {
+    "edge_count": 1599,
+    "lower_bound": 1590,
+    "optimal": false,
+    "feasible": true,
+    "gap": 9,
+    "incumbent_source": "dive",
+    "dive_nodes": 215,
+    "search_nodes": 1393,
+    "ringwise_edge_count": 1547,
+    "search_seconds": 216.70605370000703,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9989496259520338,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 11.416785799985519,
+    "without_dive": {
+     "edge_count": 43672,
+     "gap": 42082,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1266,
+    "lower_bound": 1266,
+    "conflicting_pieces": 606,
+    "search_seconds": 100.73814510001102
+   },
+   "line_arc": {
+    "pieces": 1488,
+    "arcs": 734,
+    "lower_bound": 1266,
+    "gap": 222,
+    "repair_rounds": 18,
+    "search_seconds": 227.6794391000003,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9820159537145945,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 10.805455499998061,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 163607
+   },
+   "g1": {
+    "pieces": 1488,
+    "arcs": 1047,
+    "lower_bound": 1266,
+    "gap": 222,
+    "repair_rounds": 18,
+    "search_seconds": 73.13943760000984,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9850359899901795,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 14.326867700001458,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 171734,
+    "design_corners": 825,
+    "before": {
+     "smooth_joints": 663,
+     "max_turn_deg": 146.58341860468707,
+     "median_turn_deg": 35.16325102470279,
+     "share_within_1deg": 0.07088989441930618,
+     "share_within_3deg": 0.08144796380090498
+    },
+    "after": {
+     "smooth_joints": 663,
+     "max_turn_deg": 146.58341860468707,
+     "median_turn_deg": 11.007275022265018,
+     "share_within_1deg": 0.4117647058823529,
+     "share_within_3deg": 0.43288084464555054
+    },
+    "node_shifts": 227,
+    "reverted_rings": 161,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "spool",
+   "epsilon": 1.0,
+   "width": 160,
+   "height": 190,
+   "rings": 112,
+   "reference_edges": 3650,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 682,
+    "lower_bound": 682,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 112,
+    "ringwise_edge_count": 682,
+    "search_seconds": 1.7832363000197802,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9983585384229451,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.9464401000004727
+   },
+   "line_arc_ringwise": {
+    "pieces": 480,
+    "lower_bound": 480,
+    "conflicting_pieces": 18,
+    "search_seconds": 11.668170000019018
+   },
+   "line_arc": {
+    "pieces": 486,
+    "arcs": 340,
+    "lower_bound": 480,
+    "gap": 6,
+    "repair_rounds": 3,
+    "search_seconds": 18.083465000003343,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9842760958297362,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 5.515486999996938,
+    "dxf_deviation": 1.1368683772161603e-13,
+    "dxf_bytes": 67579
+   },
+   "g1": {
+    "pieces": 486,
+    "arcs": 441,
+    "lower_bound": 480,
+    "gap": 6,
+    "repair_rounds": 3,
+    "search_seconds": 15.656934500002535,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9849848461796933,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 6.181828300002962,
+    "dxf_deviation": 1.8189894035458565e-12,
+    "dxf_bytes": 70273,
+    "design_corners": 345,
+    "before": {
+     "smooth_joints": 141,
+     "max_turn_deg": 132.60999107023278,
+     "median_turn_deg": 29.723623246541468,
+     "share_within_1deg": 0.028368794326241134,
+     "share_within_3deg": 0.07801418439716312
+    },
+    "after": {
+     "smooth_joints": 141,
+     "max_turn_deg": 43.821722651849655,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.7588652482269503,
+     "share_within_3deg": 0.7659574468085106
+    },
+    "node_shifts": 103,
+    "reverted_rings": 3,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 107,
+    "pieces": 550,
+    "cubics": 476,
+    "potrace_seconds": 0.02307769999606535,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "spool",
+   "epsilon": 2.0,
+   "width": 160,
+   "height": 190,
+   "rings": 112,
+   "reference_edges": 3650,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 447,
+    "lower_bound": 447,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 115,
+    "ringwise_edge_count": 447,
+    "search_seconds": 1.7976695999968797,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9946213341309817,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.7583331999776419
+   },
+   "line_arc_ringwise": {
+    "pieces": 393,
+    "lower_bound": 393,
+    "conflicting_pieces": 145,
+    "search_seconds": 11.962268200004473
+   },
+   "line_arc": {
+    "pieces": 427,
+    "arcs": 235,
+    "lower_bound": 393,
+    "gap": 34,
+    "repair_rounds": 14,
+    "search_seconds": 26.512538800016046,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9792405704983547,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 4.8701510000100825,
+    "dxf_deviation": 6.572520305780927e-14,
+    "dxf_bytes": 63527
+   },
+   "g1": {
+    "pieces": 427,
+    "arcs": 283,
+    "lower_bound": 393,
+    "gap": 34,
+    "repair_rounds": 14,
+    "search_seconds": 21.44647850000183,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9831809577735877,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 5.224864499992691,
+    "dxf_deviation": 1.1368683772161603e-13,
+    "dxf_bytes": 64759,
+    "design_corners": 233,
+    "before": {
+     "smooth_joints": 194,
+     "max_turn_deg": 143.84181456019166,
+     "median_turn_deg": 33.35099170595247,
+     "share_within_1deg": 0.08762886597938144,
+     "share_within_3deg": 0.10824742268041238
+    },
+    "after": {
+     "smooth_joints": 194,
+     "max_turn_deg": 143.84181456019166,
+     "median_turn_deg": 12.289965939243789,
+     "share_within_1deg": 0.38144329896907214,
+     "share_within_3deg": 0.4020618556701031
+    },
+    "node_shifts": 59,
+    "reverted_rings": 52,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "valve_stem_head",
+   "epsilon": 1.0,
+   "width": 190,
+   "height": 185,
+   "rings": 73,
+   "reference_edges": 2532,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 765,
+    "lower_bound": 765,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 76,
+    "ringwise_edge_count": 756,
+    "search_seconds": 0.9505069000006188,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9966312329216664,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.692116000020178
+   },
+   "line_arc_ringwise": {
+    "pieces": 516,
+    "lower_bound": 516,
+    "conflicting_pieces": 53,
+    "search_seconds": 13.154302399983862
+   },
+   "line_arc": {
+    "pieces": 534,
+    "arcs": 419,
+    "lower_bound": 516,
+    "gap": 18,
+    "repair_rounds": 5,
+    "search_seconds": 23.345058799983235,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.987335219390283,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 5.321347599994624,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 60650
+   },
+   "g1": {
+    "pieces": 534,
+    "arcs": 487,
+    "lower_bound": 516,
+    "gap": 18,
+    "repair_rounds": 5,
+    "search_seconds": 14.534679400007008,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9872401802898425,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 5.463428999995813,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 62456,
+    "design_corners": 391,
+    "before": {
+     "smooth_joints": 143,
+     "max_turn_deg": 98.03425078224467,
+     "median_turn_deg": 21.103930327082523,
+     "share_within_1deg": 0.055944055944055944,
+     "share_within_3deg": 0.09090909090909091
+    },
+    "after": {
+     "smooth_joints": 143,
+     "max_turn_deg": 61.199712549340994,
+     "median_turn_deg": 0.03821634859720688,
+     "share_within_1deg": 0.5524475524475524,
+     "share_within_3deg": 0.6083916083916084
+    },
+    "node_shifts": 100,
+    "reverted_rings": 10,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 70,
+    "pieces": 680,
+    "cubics": 578,
+    "potrace_seconds": 0.018456100020557642,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "valve_stem_head",
+   "epsilon": 2.0,
+   "width": 190,
+   "height": 185,
+   "rings": 73,
+   "reference_edges": 2532,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 480,
+    "lower_bound": 480,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 6,
+    "search_nodes": 92,
+    "ringwise_edge_count": 471,
+    "search_seconds": 1.4518457999802195,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9937438736769475,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.43177819999982603
+   },
+   "line_arc_ringwise": {
+    "pieces": 367,
+    "lower_bound": 367,
+    "conflicting_pieces": 149,
+    "search_seconds": 13.453776800015476
+   },
+   "line_arc": {
+    "pieces": 422,
+    "arcs": 266,
+    "lower_bound": 367,
+    "gap": 55,
+    "repair_rounds": 16,
+    "search_seconds": 31.166036700014956,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9801378020965437,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.291635800007498,
+    "dxf_deviation": 7.105427357601002e-14,
+    "dxf_bytes": 54068
+   },
+   "g1": {
+    "pieces": 422,
+    "arcs": 306,
+    "lower_bound": 367,
+    "gap": 55,
+    "repair_rounds": 16,
+    "search_seconds": 21.231069099972956,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.981418155082246,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.583615700015798,
+    "dxf_deviation": 8.79296635503124e-14,
+    "dxf_bytes": 55123,
+    "design_corners": 235,
+    "before": {
+     "smooth_joints": 187,
+     "max_turn_deg": 146.02345596374312,
+     "median_turn_deg": 28.26525294397456,
+     "share_within_1deg": 0.09090909090909091,
+     "share_within_3deg": 0.1443850267379679
+    },
+    "after": {
+     "smooth_joints": 187,
+     "max_turn_deg": 146.02345596374312,
+     "median_turn_deg": 11.263216011797828,
+     "share_within_1deg": 0.3582887700534759,
+     "share_within_3deg": 0.42780748663101603
+    },
+    "node_shifts": 53,
+    "reverted_rings": 32,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "short_rocker_arm",
+   "epsilon": 1.0,
+   "width": 165,
+   "height": 215,
+   "rings": 85,
+   "reference_edges": 2508,
+   "contacts": 4,
+   "polygon": {
+    "edge_count": 765,
+    "lower_bound": 765,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 86,
+    "ringwise_edge_count": 758,
+    "search_seconds": 1.0305013000033796,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9983340583548462,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.5630412999889813
+   },
+   "line_arc_ringwise": {
+    "pieces": 489,
+    "lower_bound": 489,
+    "conflicting_pieces": 42,
+    "search_seconds": 12.56318110000575
+   },
+   "line_arc": {
+    "pieces": 504,
+    "arcs": 402,
+    "lower_bound": 489,
+    "gap": 15,
+    "repair_rounds": 14,
+    "search_seconds": 24.728793100017356,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.988631569533267,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 5.2711229999840725,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 62609
+   },
+   "g1": {
+    "pieces": 504,
+    "arcs": 451,
+    "lower_bound": 489,
+    "gap": 15,
+    "repair_rounds": 14,
+    "search_seconds": 14.576739100011764,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9904563713339942,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 5.407912800001213,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 63908,
+    "design_corners": 364,
+    "before": {
+     "smooth_joints": 140,
+     "max_turn_deg": 135.0,
+     "median_turn_deg": 24.699268976579873,
+     "share_within_1deg": 0.07857142857142857,
+     "share_within_3deg": 0.1
+    },
+    "after": {
+     "smooth_joints": 140,
+     "max_turn_deg": 98.94817110409618,
+     "median_turn_deg": 0.047770392774670406,
+     "share_within_1deg": 0.5357142857142857,
+     "share_within_3deg": 0.5642857142857143
+    },
+    "node_shifts": 74,
+    "reverted_rings": 13,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 82,
+    "pieces": 672,
+    "cubics": 584,
+    "potrace_seconds": 0.017904700012877584,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "short_rocker_arm",
+   "epsilon": 2.0,
+   "width": 165,
+   "height": 215,
+   "rings": 85,
+   "reference_edges": 2508,
+   "contacts": 4,
+   "polygon": {
+    "edge_count": 485,
+    "lower_bound": 485,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 11,
+    "search_nodes": 122,
+    "ringwise_edge_count": 476,
+    "search_seconds": 1.4115019000018947,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9987554909470473,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.5158492000191472
+   },
+   "line_arc_ringwise": {
+    "pieces": 357,
+    "lower_bound": 357,
+    "conflicting_pieces": 120,
+    "search_seconds": 14.759173200000077
+   },
+   "line_arc": {
+    "pieces": 394,
+    "arcs": 270,
+    "lower_bound": 357,
+    "gap": 37,
+    "repair_rounds": 18,
+    "search_seconds": 36.44338719997904,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.977511640990721,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.268355899985181,
+    "dxf_deviation": 1.1368683772161603e-13,
+    "dxf_bytes": 56647
+   },
+   "g1": {
+    "pieces": 394,
+    "arcs": 308,
+    "lower_bound": 357,
+    "gap": 37,
+    "repair_rounds": 18,
+    "search_seconds": 18.802001000003656,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9818241689320422,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.759325099992566,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 57579,
+    "design_corners": 237,
+    "before": {
+     "smooth_joints": 157,
+     "max_turn_deg": 130.96097041805265,
+     "median_turn_deg": 25.72078461577274,
+     "share_within_1deg": 0.10828025477707007,
+     "share_within_3deg": 0.14012738853503184
+    },
+    "after": {
+     "smooth_joints": 157,
+     "max_turn_deg": 126.4163785198861,
+     "median_turn_deg": 7.264915491737799,
+     "share_within_1deg": 0.43312101910828027,
+     "share_within_3deg": 0.4713375796178344
+    },
+    "node_shifts": 49,
+    "reverted_rings": 34,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "long_rocker_arm",
+   "epsilon": 1.0,
+   "width": 170,
+   "height": 260,
+   "rings": 39,
+   "reference_edges": 1960,
+   "contacts": 3,
+   "polygon": {
+    "edge_count": 531,
+    "lower_bound": 531,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 41,
+    "ringwise_edge_count": 529,
+    "search_seconds": 0.6079129999852739,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9991435980733556,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.3915411000198219
+   },
+   "line_arc_ringwise": {
+    "pieces": 344,
+    "lower_bound": 344,
+    "conflicting_pieces": 50,
+    "search_seconds": 13.901622800010955
+   },
+   "line_arc": {
+    "pieces": 367,
+    "arcs": 290,
+    "lower_bound": 344,
+    "gap": 23,
+    "repair_rounds": 6,
+    "search_seconds": 28.167709000001196,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9884855222956193,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 3.5189508000039496,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 44442
+   },
+   "g1": {
+    "pieces": 367,
+    "arcs": 314,
+    "lower_bound": 344,
+    "gap": 23,
+    "repair_rounds": 6,
+    "search_seconds": 12.130020500015235,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.988506785023363,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.2007713000057265,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 45061,
+    "design_corners": 264,
+    "before": {
+     "smooth_joints": 103,
+     "max_turn_deg": 104.03624346792648,
+     "median_turn_deg": 26.694075036224405,
+     "share_within_1deg": 0.038834951456310676,
+     "share_within_3deg": 0.04854368932038835
+    },
+    "after": {
+     "smooth_joints": 103,
+     "max_turn_deg": 84.78564800982859,
+     "median_turn_deg": 13.0936505084491,
+     "share_within_1deg": 0.3592233009708738,
+     "share_within_3deg": 0.36893203883495146
+    },
+    "node_shifts": 28,
+    "reverted_rings": 11,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 36,
+    "pieces": 510,
+    "cubics": 420,
+    "potrace_seconds": 0.020119599997997284,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "long_rocker_arm",
+   "epsilon": 2.0,
+   "width": 170,
+   "height": 260,
+   "rings": 39,
+   "reference_edges": 1960,
+   "contacts": 3,
+   "polygon": {
+    "edge_count": 333,
+    "lower_bound": 333,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 2,
+    "search_nodes": 59,
+    "ringwise_edge_count": 327,
+    "search_seconds": 0.8580591000209097,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9988344538218643,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.24860829999670386
+   },
+   "line_arc_ringwise": {
+    "pieces": 238,
+    "lower_bound": 238,
+    "conflicting_pieces": 78,
+    "search_seconds": 15.950199400016572
+   },
+   "line_arc": {
+    "pieces": 289,
+    "arcs": 192,
+    "lower_bound": 238,
+    "gap": 51,
+    "repair_rounds": 15,
+    "search_seconds": 41.907265000016196,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9804070784506755,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 2.942843400000129,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 40124
+   },
+   "g1": {
+    "pieces": 289,
+    "arcs": 214,
+    "lower_bound": 238,
+    "gap": 51,
+    "repair_rounds": 15,
+    "search_seconds": 14.46004120001453,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9804070784506755,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 3.1371990999905393,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 40672,
+    "design_corners": 165,
+    "before": {
+     "smooth_joints": 124,
+     "max_turn_deg": 123.69006752597976,
+     "median_turn_deg": 23.682225446933792,
+     "share_within_1deg": 0.16129032258064516,
+     "share_within_3deg": 0.1774193548387097
+    },
+    "after": {
+     "smooth_joints": 124,
+     "max_turn_deg": 120.96375653207352,
+     "median_turn_deg": 9.764855347905524,
+     "share_within_1deg": 0.4435483870967742,
+     "share_within_3deg": 0.45161290322580644
+    },
+    "node_shifts": 26,
+    "reverted_rings": 12,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "valve_stem_link",
+   "epsilon": 1.0,
+   "width": 360,
+   "height": 115,
+   "rings": 55,
+   "reference_edges": 1608,
+   "contacts": 1,
+   "polygon": {
+    "edge_count": 490,
+    "lower_bound": 490,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 2,
+    "search_nodes": 58,
+    "ringwise_edge_count": 483,
+    "search_seconds": 0.48272100000758655,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9993013819387211,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.333964699995704
+   },
+   "line_arc_ringwise": {
+    "pieces": 310,
+    "lower_bound": 310,
+    "conflicting_pieces": 15,
+    "search_seconds": 12.94065919998684
+   },
+   "line_arc": {
+    "pieces": 316,
+    "arcs": 246,
+    "lower_bound": 310,
+    "gap": 6,
+    "repair_rounds": 2,
+    "search_seconds": 21.773372499999823,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9830047016473041,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 3.1871947000036016,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 46295
+   },
+   "g1": {
+    "pieces": 316,
+    "arcs": 292,
+    "lower_bound": 310,
+    "gap": 6,
+    "repair_rounds": 2,
+    "search_seconds": 10.72792550001759,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9863600894789187,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 3.3987089000002015,
+    "dxf_deviation": 1.8189894035458565e-12,
+    "dxf_bytes": 47532,
+    "design_corners": 236,
+    "before": {
+     "smooth_joints": 80,
+     "max_turn_deg": 85.18225443861706,
+     "median_turn_deg": 18.065939971521935,
+     "share_within_1deg": 0.125,
+     "share_within_3deg": 0.175
+    },
+    "after": {
+     "smooth_joints": 80,
+     "max_turn_deg": 50.345053015046396,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.7625,
+     "share_within_3deg": 0.825
+    },
+    "node_shifts": 80,
+    "reverted_rings": 3,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 53,
+    "pieces": 432,
+    "cubics": 380,
+    "potrace_seconds": 0.028433200001018122,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "valve_stem_link",
+   "epsilon": 2.0,
+   "width": 360,
+   "height": 115,
+   "rings": 55,
+   "reference_edges": 1608,
+   "contacts": 1,
+   "polygon": {
+    "edge_count": 310,
+    "lower_bound": 310,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 13,
+    "search_nodes": 130,
+    "ringwise_edge_count": 302,
+    "search_seconds": 0.9849928999901749,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9934486032189958,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.25715640000998974
+   },
+   "line_arc_ringwise": {
+    "pieces": 238,
+    "lower_bound": 238,
+    "conflicting_pieces": 72,
+    "search_seconds": 11.50996710002073
+   },
+   "line_arc": {
+    "pieces": 264,
+    "arcs": 156,
+    "lower_bound": 238,
+    "gap": 26,
+    "repair_rounds": 10,
+    "search_seconds": 26.993851600011112,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.980457085242845,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 2.7030408999999054,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 42767
+   },
+   "g1": {
+    "pieces": 264,
+    "arcs": 212,
+    "lower_bound": 238,
+    "gap": 26,
+    "repair_rounds": 10,
+    "search_seconds": 15.135651899996446,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9846696585676054,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 3.1665579000255093,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 44207,
+    "design_corners": 136,
+    "before": {
+     "smooth_joints": 128,
+     "max_turn_deg": 135.0,
+     "median_turn_deg": 41.659213443764585,
+     "share_within_1deg": 0.0625,
+     "share_within_3deg": 0.09375
+    },
+    "after": {
+     "smooth_joints": 128,
+     "max_turn_deg": 133.3864610671188,
+     "median_turn_deg": 0.03821634859720688,
+     "share_within_1deg": 0.5703125,
+     "share_within_3deg": 0.625
+    },
+    "node_shifts": 70,
+    "reverted_rings": 16,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "plunger_end_view",
+   "epsilon": 1.0,
+   "width": 510,
+   "height": 600,
+   "rings": 36,
+   "reference_edges": 6574,
+   "contacts": 2,
+   "polygon": {
+    "edge_count": 668,
+    "lower_bound": 668,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "search",
+    "dive_nodes": 21,
+    "search_nodes": 232,
+    "ringwise_edge_count": 661,
+    "search_seconds": 11.077135300001828,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9999492668118817,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.8756388999754563
+   },
+   "line_arc_ringwise": {
+    "pieces": 316,
+    "lower_bound": 316,
+    "conflicting_pieces": 6,
+    "search_seconds": 158.06523849998484
+   },
+   "line_arc": {
+    "pieces": 317,
+    "arcs": 254,
+    "lower_bound": 316,
+    "gap": 1,
+    "repair_rounds": 2,
+    "search_seconds": 190.57090669998433,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9857486317857517,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.906987199996365,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 41968
+   },
+   "g1": {
+    "pieces": 317,
+    "arcs": 296,
+    "lower_bound": 316,
+    "gap": 1,
+    "repair_rounds": 2,
+    "search_seconds": 29.31347779999487,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9860279014626325,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.950322699995013,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 43108,
+    "design_corners": 184,
+    "before": {
+     "smooth_joints": 133,
+     "max_turn_deg": 120.52054856234615,
+     "median_turn_deg": 16.35199310964033,
+     "share_within_1deg": 0.10526315789473684,
+     "share_within_3deg": 0.16541353383458646
+    },
+    "after": {
+     "smooth_joints": 133,
+     "max_turn_deg": 38.58417504141745,
+     "median_turn_deg": 1.4331519970084292,
+     "share_within_1deg": 0.47368421052631576,
+     "share_within_3deg": 0.5864661654135338
+    },
+    "node_shifts": 105,
+    "reverted_rings": 1,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 31,
+    "pieces": 438,
+    "cubics": 356,
+    "potrace_seconds": 0.03672770000412129,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "plunger_end_view",
+   "epsilon": 2.0,
+   "width": 510,
+   "height": 600,
+   "rings": 36,
+   "reference_edges": 6574,
+   "contacts": 2,
+   "polygon": {
+    "edge_count": 408,
+    "lower_bound": 404,
+    "optimal": false,
+    "feasible": true,
+    "gap": 4,
+    "incumbent_source": "dive",
+    "dive_nodes": 41,
+    "search_nodes": 396,
+    "ringwise_edge_count": 398,
+    "search_seconds": 12.883898600004613,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9986095558612467,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.5917639999825042,
+    "without_dive": {
+     "edge_count": 13148,
+     "gap": 12744,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 231,
+    "lower_bound": 231,
+    "conflicting_pieces": 40,
+    "search_seconds": 61.569442600011826
+   },
+   "line_arc": {
+    "pieces": 250,
+    "arcs": 176,
+    "lower_bound": 231,
+    "gap": 19,
+    "repair_rounds": 6,
+    "search_seconds": 122.99378250000882,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9835184220283661,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.288062899984652,
+    "dxf_deviation": 1.7053025658242404e-13,
+    "dxf_bytes": 38336
+   },
+   "g1": {
+    "pieces": 250,
+    "arcs": 207,
+    "lower_bound": 231,
+    "gap": 19,
+    "repair_rounds": 6,
+    "search_seconds": 30.231107100000372,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9857220068720134,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.363380399998277,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 39145,
+    "design_corners": 139,
+    "before": {
+     "smooth_joints": 111,
+     "max_turn_deg": 116.56505117707799,
+     "median_turn_deg": 16.967264317522595,
+     "share_within_1deg": 0.10810810810810811,
+     "share_within_3deg": 0.15315315315315314
+    },
+    "after": {
+     "smooth_joints": 111,
+     "max_turn_deg": 55.20248863561756,
+     "median_turn_deg": 0.3614085654825701,
+     "share_within_1deg": 0.5315315315315315,
+     "share_within_3deg": 0.5495495495495496
+    },
+    "node_shifts": 65,
+    "reverted_rings": 7,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "plunger_section",
+   "epsilon": 1.0,
+   "width": 800,
+   "height": 480,
+   "rings": 430,
+   "reference_edges": 40292,
+   "contacts": 2,
+   "polygon": {
+    "edge_count": 2779,
+    "lower_bound": 2779,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 431,
+    "ringwise_edge_count": 2773,
+    "search_seconds": 91.45150239998475,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9998585469787737,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 25.06845260001137
+   },
+   "line_arc_ringwise": {
+    "pieces": 2019,
+    "lower_bound": 2019,
+    "conflicting_pieces": 14,
+    "search_seconds": 228.62420690001454
+   },
+   "line_arc": {
+    "pieces": 2022,
+    "arcs": 1400,
+    "lower_bound": 2019,
+    "gap": 3,
+    "repair_rounds": 2,
+    "search_seconds": 271.2525925000082,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.984707048104411,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 24.019215599983,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 215607
+   },
+   "g1": {
+    "pieces": 2022,
+    "arcs": 1938,
+    "lower_bound": 2019,
+    "gap": 3,
+    "repair_rounds": 2,
+    "search_seconds": 105.12741190000088,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9905022474474883,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 24.261154900013935,
+    "dxf_deviation": 2.9103830456733704e-11,
+    "dxf_bytes": 230293,
+    "design_corners": 1322,
+    "before": {
+     "smooth_joints": 700,
+     "max_turn_deg": 145.77164138410387,
+     "median_turn_deg": 21.861776356219874,
+     "share_within_1deg": 0.04285714285714286,
+     "share_within_3deg": 0.09285714285714286
+    },
+    "after": {
+     "smooth_joints": 700,
+     "max_turn_deg": 125.28674897505971,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.8228571428571428,
+     "share_within_3deg": 0.8514285714285714
+    },
+    "node_shifts": 580,
+    "reverted_rings": 23,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 422,
+    "pieces": 2109,
+    "cubics": 1971,
+    "potrace_seconds": 0.06367200001841411,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "plunger_section",
+   "epsilon": 2.0,
+   "width": 800,
+   "height": 480,
+   "rings": 430,
+   "reference_edges": 40292,
+   "contacts": 2,
+   "polygon": {
+    "edge_count": 1832,
+    "lower_bound": 1832,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 17,
+    "search_nodes": 490,
+    "ringwise_edge_count": 1827,
+    "search_seconds": 110.24874730000738,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.999236039687946,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 28.944579700008035
+   },
+   "line_arc_ringwise": {
+    "pieces": 1492,
+    "lower_bound": 1492,
+    "conflicting_pieces": 794,
+    "search_seconds": 167.47475160000613
+   },
+   "line_arc": {
+    "pieces": 1729,
+    "arcs": 847,
+    "lower_bound": 1492,
+    "gap": 237,
+    "repair_rounds": 30,
+    "search_seconds": 387.8580798000039,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9837129497844233,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 16.880990899982862,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 194417
+   },
+   "g1": {
+    "pieces": 1729,
+    "arcs": 1318,
+    "lower_bound": 1492,
+    "gap": 237,
+    "repair_rounds": 30,
+    "search_seconds": 120.95209069998236,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9849011808965702,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 20.932073200005107,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 206795,
+    "design_corners": 1093,
+    "before": {
+     "smooth_joints": 636,
+     "max_turn_deg": 143.50870331627036,
+     "median_turn_deg": 34.128328384843165,
+     "share_within_1deg": 0.018867924528301886,
+     "share_within_3deg": 0.03930817610062893
+    },
+    "after": {
+     "smooth_joints": 636,
+     "max_turn_deg": 136.21887523513132,
+     "median_turn_deg": 8.088419453197009,
+     "share_within_1deg": 0.470125786163522,
+     "share_within_3deg": 0.4811320754716981
+    },
+    "node_shifts": 344,
+    "reverted_rings": 164,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "cylinder_head",
+   "epsilon": 1.0,
+   "width": 360,
+   "height": 375,
+   "rings": 82,
+   "reference_edges": 7208,
+   "contacts": 39,
+   "polygon": {
+    "edge_count": 1020,
+    "lower_bound": 1020,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 6,
+    "search_nodes": 178,
+    "ringwise_edge_count": 1001,
+    "search_seconds": 4.514558799972292,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9997099353110547,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.196401599998353
+   },
+   "line_arc_ringwise": {
+    "pieces": 502,
+    "lower_bound": 502,
+    "conflicting_pieces": 42,
+    "search_seconds": 165.40401530000963
+   },
+   "line_arc": {
+    "pieces": 513,
+    "arcs": 419,
+    "lower_bound": 502,
+    "gap": 11,
+    "repair_rounds": 7,
+    "search_seconds": 322.08417680001,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.986606119952985,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 8.10207329998957,
+    "dxf_deviation": 1.4210854715202004e-13,
+    "dxf_bytes": 62665
+   },
+   "g1": {
+    "pieces": 513,
+    "arcs": 479,
+    "lower_bound": 502,
+    "gap": 11,
+    "repair_rounds": 7,
+    "search_seconds": 22.393404700007522,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9869983342471578,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 8.681641000002855,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 64292,
+    "design_corners": 344,
+    "before": {
+     "smooth_joints": 169,
+     "max_turn_deg": 133.1011519585242,
+     "median_turn_deg": 22.40934497092399,
+     "share_within_1deg": 0.07100591715976332,
+     "share_within_3deg": 0.17159763313609466
+    },
+    "after": {
+     "smooth_joints": 169,
+     "max_turn_deg": 82.07569363923427,
+     "median_turn_deg": 0.03821634859720688,
+     "share_within_1deg": 0.591715976331361,
+     "share_within_3deg": 0.6923076923076923
+    },
+    "node_shifts": 104,
+    "reverted_rings": 11,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 61,
+    "pieces": 643,
+    "cubics": 557,
+    "potrace_seconds": 0.033076099993195385,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "cylinder_head",
+   "epsilon": 2.0,
+   "width": 360,
+   "height": 375,
+   "rings": 82,
+   "reference_edges": 7208,
+   "contacts": 39,
+   "polygon": {
+    "edge_count": 618,
+    "lower_bound": 605,
+    "optimal": false,
+    "feasible": true,
+    "gap": 13,
+    "incumbent_source": "dive",
+    "dive_nodes": 40,
+    "search_nodes": 507,
+    "ringwise_edge_count": 588,
+    "search_seconds": 9.171277999994345,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9986829477059351,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.13382270000875,
+    "without_dive": {
+     "edge_count": 14416,
+     "gap": 13811,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 376,
+    "lower_bound": 376,
+    "conflicting_pieces": 100,
+    "search_seconds": 168.22594579998986
+   },
+   "line_arc": {
+    "pieces": 420,
+    "arcs": 264,
+    "lower_bound": 376,
+    "gap": 44,
+    "repair_rounds": 14,
+    "search_seconds": 336.8205525999947,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9809802347197258,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.010227799997665,
+    "dxf_deviation": 1.4210854715202004e-13,
+    "dxf_bytes": 56453
+   },
+   "g1": {
+    "pieces": 420,
+    "arcs": 322,
+    "lower_bound": 376,
+    "gap": 44,
+    "repair_rounds": 14,
+    "search_seconds": 24.262449700006982,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9861433709804446,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.324132100009592,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 57956,
+    "design_corners": 231,
+    "before": {
+     "smooth_joints": 189,
+     "max_turn_deg": 148.96152847003603,
+     "median_turn_deg": 24.660126468295235,
+     "share_within_1deg": 0.1164021164021164,
+     "share_within_3deg": 0.1693121693121693
+    },
+    "after": {
+     "smooth_joints": 189,
+     "max_turn_deg": 126.86989764584402,
+     "median_turn_deg": 0.057324436952133934,
+     "share_within_1deg": 0.5767195767195767,
+     "share_within_3deg": 0.6084656084656085
+    },
+    "node_shifts": 67,
+    "reverted_rings": 24,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "cylinder_head_section",
+   "epsilon": 1.0,
+   "width": 80,
+   "height": 355,
+   "rings": 194,
+   "reference_edges": 4770,
+   "contacts": 138,
+   "polygon": {
+    "edge_count": 983,
+    "lower_bound": 869,
+    "optimal": false,
+    "feasible": true,
+    "gap": 114,
+    "incumbent_source": "dive",
+    "dive_nodes": 255,
+    "search_nodes": 1081,
+    "ringwise_edge_count": 901,
+    "search_seconds": 44.592410900018876,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9990723142674011,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.1590439999999944,
+    "without_dive": {
+     "edge_count": 9540,
+     "gap": 8671,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 768,
+    "lower_bound": 768,
+    "conflicting_pieces": 71,
+    "search_seconds": 14.306440100015607
+   },
+   "line_arc": {
+    "pieces": 784,
+    "arcs": 453,
+    "lower_bound": 768,
+    "gap": 16,
+    "repair_rounds": 4,
+    "search_seconds": 20.136889799992787,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.985342910439807,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 5.994274700002279,
+    "dxf_deviation": 1.1790568521519162e-13,
+    "dxf_bytes": 98998
+   },
+   "g1": {
+    "pieces": 784,
+    "arcs": 545,
+    "lower_bound": 768,
+    "gap": 16,
+    "repair_rounds": 4,
+    "search_seconds": 17.640791400015587,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.986061147907375,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 7.611099300003843,
+    "dxf_deviation": 1.8189894035458565e-12,
+    "dxf_bytes": 101498,
+    "design_corners": 577,
+    "before": {
+     "smooth_joints": 207,
+     "max_turn_deg": 114.0505765537473,
+     "median_turn_deg": 1.191416662405145,
+     "share_within_1deg": 0.4927536231884058,
+     "share_within_3deg": 0.5072463768115942
+    },
+    "after": {
+     "smooth_joints": 207,
+     "max_turn_deg": 103.02585592481205,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.8695652173913043,
+     "share_within_3deg": 0.8840579710144928
+    },
+    "node_shifts": 69,
+    "reverted_rings": 10,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 101,
+    "pieces": 462,
+    "cubics": 394,
+    "potrace_seconds": 0.023500199982663617,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "cylinder_head_section",
+   "epsilon": 2.0,
+   "width": 80,
+   "height": 355,
+   "rings": 194,
+   "reference_edges": 4770,
+   "contacts": 138,
+   "polygon": {
+    "edge_count": 798,
+    "lower_bound": 668,
+    "optimal": false,
+    "feasible": true,
+    "gap": 130,
+    "incumbent_source": "dive",
+    "dive_nodes": 298,
+    "search_nodes": 1230,
+    "ringwise_edge_count": 695,
+    "search_seconds": 40.04784140002448,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9914823936126975,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.3886633999936748,
+    "without_dive": {
+     "edge_count": 9540,
+     "gap": 8872,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 663,
+    "lower_bound": 663,
+    "conflicting_pieces": 483,
+    "search_seconds": 18.106982899975264
+   },
+   "line_arc": {
+    "pieces": 965,
+    "arcs": 226,
+    "lower_bound": 663,
+    "gap": 302,
+    "repair_rounds": 30,
+    "search_seconds": 48.62194610000006,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.980064152578019,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.9811288000200875,
+    "dxf_deviation": 1.305622276959184e-13,
+    "dxf_bytes": 97180
+   },
+   "g1": {
+    "pieces": 965,
+    "arcs": 298,
+    "lower_bound": 663,
+    "gap": 302,
+    "repair_rounds": 30,
+    "search_seconds": 55.94421699998202,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9827214756813965,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 5.420463400019798,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 99045,
+    "design_corners": 310,
+    "before": {
+     "smooth_joints": 655,
+     "max_turn_deg": 150.94539590092285,
+     "median_turn_deg": 63.43494882292201,
+     "share_within_1deg": 0.183206106870229,
+     "share_within_3deg": 0.19236641221374046
+    },
+    "after": {
+     "smooth_joints": 655,
+     "max_turn_deg": 150.94539590092285,
+     "median_turn_deg": 51.777347803457374,
+     "share_within_1deg": 0.2580152671755725,
+     "share_within_3deg": 0.2687022900763359
+    },
+    "node_shifts": 43,
+    "reverted_rings": 165,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "valve_port_face",
+   "epsilon": 1.0,
+   "width": 400,
+   "height": 350,
+   "rings": 69,
+   "reference_edges": 3656,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 899,
+    "lower_bound": 899,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 70,
+    "ringwise_edge_count": 897,
+    "search_seconds": 1.8180490999948233,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9999236592154133,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.3577845999971032
+   },
+   "line_arc_ringwise": {
+    "pieces": 593,
+    "lower_bound": 593,
+    "conflicting_pieces": 35,
+    "search_seconds": 59.19955410002149
+   },
+   "line_arc": {
+    "pieces": 601,
+    "arcs": 444,
+    "lower_bound": 593,
+    "gap": 8,
+    "repair_rounds": 5,
+    "search_seconds": 89.16115140001057,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9817630211548581,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 8.11571179999737,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 62110
+   },
+   "g1": {
+    "pieces": 601,
+    "arcs": 532,
+    "lower_bound": 593,
+    "gap": 8,
+    "repair_rounds": 5,
+    "search_seconds": 41.644173500011675,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9869659919145075,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 8.213949699973455,
+    "dxf_deviation": 1.1641532182693481e-10,
+    "dxf_bytes": 64501,
+    "design_corners": 421,
+    "before": {
+     "smooth_joints": 180,
+     "max_turn_deg": 89.3445054931795,
+     "median_turn_deg": 22.57033353221972,
+     "share_within_1deg": 0.016666666666666666,
+     "share_within_3deg": 0.06111111111111111
+    },
+    "after": {
+     "smooth_joints": 180,
+     "max_turn_deg": 66.9780074461678,
+     "median_turn_deg": 1.734252212772684,
+     "share_within_1deg": 0.48333333333333334,
+     "share_within_3deg": 0.5111111111111111
+    },
+    "node_shifts": 137,
+    "reverted_rings": 10,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 69,
+    "pieces": 912,
+    "cubics": 570,
+    "potrace_seconds": 0.03308399999514222,
+    "options": [],
+    "status": "certified",
+    "matching_cost": 1.5976074023870304,
+    "topology_proven": false,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.72796833776608,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 11.558705900009954
+   }
+  },
+  {
+   "id": "valve_port_face",
+   "epsilon": 2.0,
+   "width": 400,
+   "height": 350,
+   "rings": 69,
+   "reference_edges": 3656,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 577,
+    "lower_bound": 577,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 8,
+    "search_nodes": 78,
+    "ringwise_edge_count": 573,
+    "search_seconds": 2.214756200002739,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9981251166887664,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.8287937999994028
+   },
+   "line_arc_ringwise": {
+    "pieces": 446,
+    "lower_bound": 446,
+    "conflicting_pieces": 116,
+    "search_seconds": 55.99520279999706
+   },
+   "line_arc": {
+    "pieces": 478,
+    "arcs": 299,
+    "lower_bound": 446,
+    "gap": 32,
+    "repair_rounds": 21,
+    "search_seconds": 125.99282829998992,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.98444568180743,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.860885700007202,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 55386
+   },
+   "g1": {
+    "pieces": 478,
+    "arcs": 351,
+    "lower_bound": 446,
+    "gap": 32,
+    "repair_rounds": 21,
+    "search_seconds": 34.03287020002608,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.986270534098093,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.205642699991586,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 56749,
+    "design_corners": 300,
+    "before": {
+     "smooth_joints": 178,
+     "max_turn_deg": 116.56505117707799,
+     "median_turn_deg": 34.23878713149658,
+     "share_within_1deg": 0.028089887640449437,
+     "share_within_3deg": 0.03932584269662921
+    },
+    "after": {
+     "smooth_joints": 178,
+     "max_turn_deg": 103.9580473248198,
+     "median_turn_deg": 20.907861401055094,
+     "share_within_1deg": 0.3539325842696629,
+     "share_within_3deg": 0.37640449438202245
+    },
+    "node_shifts": 54,
+    "reverted_rings": 35,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "bolted_flange",
+   "epsilon": 1.0,
+   "width": 330,
+   "height": 330,
+   "rings": 53,
+   "reference_edges": 3776,
+   "contacts": 5,
+   "polygon": {
+    "edge_count": 606,
+    "lower_bound": 606,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 5,
+    "search_nodes": 89,
+    "ringwise_edge_count": 595,
+    "search_seconds": 2.1554133000026923,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9997490791421886,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.8346618000068702
+   },
+   "line_arc_ringwise": {
+    "pieces": 309,
+    "lower_bound": 309,
+    "conflicting_pieces": 6,
+    "search_seconds": 68.17480499998783
+   },
+   "line_arc": {
+    "pieces": 310,
+    "arcs": 247,
+    "lower_bound": 309,
+    "gap": 1,
+    "repair_rounds": 2,
+    "search_seconds": 82.56344569998328,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9841623528115299,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.375728499988327,
+    "dxf_deviation": 1.1368683772161603e-13,
+    "dxf_bytes": 45962
+   },
+   "g1": {
+    "pieces": 310,
+    "arcs": 284,
+    "lower_bound": 309,
+    "gap": 1,
+    "repair_rounds": 2,
+    "search_seconds": 15.653201699984493,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9861222421426773,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.601583699986804,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 46933,
+    "design_corners": 203,
+    "before": {
+     "smooth_joints": 107,
+     "max_turn_deg": 85.18225443861705,
+     "median_turn_deg": 16.4487560413917,
+     "share_within_1deg": 0.06542056074766354,
+     "share_within_3deg": 0.14018691588785046
+    },
+    "after": {
+     "smooth_joints": 107,
+     "max_turn_deg": 52.757496937389305,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.6635514018691588,
+     "share_within_3deg": 0.719626168224299
+    },
+    "node_shifts": 79,
+    "reverted_rings": 6,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 55,
+    "pieces": 438,
+    "cubics": 366,
+    "potrace_seconds": 0.03009429998928681,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "bolted_flange",
+   "epsilon": 2.0,
+   "width": 330,
+   "height": 330,
+   "rings": 53,
+   "reference_edges": 3776,
+   "contacts": 5,
+   "polygon": {
+    "edge_count": 380,
+    "lower_bound": 380,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 9,
+    "search_nodes": 98,
+    "ringwise_edge_count": 366,
+    "search_seconds": 2.412085499992827,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9998010349911575,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.7940589000063483
+   },
+   "line_arc_ringwise": {
+    "pieces": 248,
+    "lower_bound": 248,
+    "conflicting_pieces": 57,
+    "search_seconds": 27.220886800001608
+   },
+   "line_arc": {
+    "pieces": 272,
+    "arcs": 171,
+    "lower_bound": 248,
+    "gap": 24,
+    "repair_rounds": 8,
+    "search_seconds": 59.48896310001146,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.978257351207472,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.2146184000012,
+    "dxf_deviation": 1.1368683772161603e-13,
+    "dxf_bytes": 43094
+   },
+   "g1": {
+    "pieces": 272,
+    "arcs": 225,
+    "lower_bound": 248,
+    "gap": 24,
+    "repair_rounds": 8,
+    "search_seconds": 22.172341600002255,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9838829721106077,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 4.690041099995142,
+    "dxf_deviation": 1.1368683772161603e-13,
+    "dxf_bytes": 44464,
+    "design_corners": 124,
+    "before": {
+     "smooth_joints": 148,
+     "max_turn_deg": 116.56505117707799,
+     "median_turn_deg": 29.764812458327217,
+     "share_within_1deg": 0.0472972972972973,
+     "share_within_3deg": 0.07432432432432433
+    },
+    "after": {
+     "smooth_joints": 148,
+     "max_turn_deg": 99.01794037531873,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.6554054054054054,
+     "share_within_3deg": 0.668918918918919
+    },
+    "node_shifts": 65,
+    "reverted_rings": 11,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "small_flange",
+   "epsilon": 1.0,
+   "width": 115,
+   "height": 105,
+   "rings": 13,
+   "reference_edges": 756,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 167,
+    "lower_bound": 167,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 13,
+    "ringwise_edge_count": 167,
+    "search_seconds": 0.22525600000517443,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9924691408744541,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.17054880000068806
+   },
+   "line_arc_ringwise": {
+    "pieces": 104,
+    "lower_bound": 104,
+    "conflicting_pieces": 4,
+    "search_seconds": 5.926070300018182
+   },
+   "line_arc": {
+    "pieces": 105,
+    "arcs": 84,
+    "lower_bound": 104,
+    "gap": 1,
+    "repair_rounds": 3,
+    "search_seconds": 9.86886020001839,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9885984545909743,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 1.4861169999931008,
+    "dxf_deviation": 1.1368683772161603e-13,
+    "dxf_bytes": 26237
+   },
+   "g1": {
+    "pieces": 105,
+    "arcs": 102,
+    "lower_bound": 104,
+    "gap": 1,
+    "repair_rounds": 3,
+    "search_seconds": 5.013047300017206,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9870772844517361,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 1.685066400008509,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 26712,
+    "design_corners": 79,
+    "before": {
+     "smooth_joints": 26,
+     "max_turn_deg": 67.20385733012209,
+     "median_turn_deg": 18.87923230241855,
+     "share_within_1deg": 0.0,
+     "share_within_3deg": 0.0
+    },
+    "after": {
+     "smooth_joints": 26,
+     "max_turn_deg": 27.460821294309206,
+     "median_turn_deg": 0.038216262653530494,
+     "share_within_1deg": 0.5769230769230769,
+     "share_within_3deg": 0.5769230769230769
+    },
+    "node_shifts": 26,
+    "reverted_rings": 0,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 13,
+    "pieces": 152,
+    "cubics": 100,
+    "potrace_seconds": 0.015495500003453344,
+    "options": [],
+    "status": "certified",
+    "matching_cost": 1.5606094137790227,
+    "topology_proven": true,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.6906119922409737,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 2.2927594000066165
+   }
+  },
+  {
+   "id": "small_flange",
+   "epsilon": 2.0,
+   "width": 115,
+   "height": 105,
+   "rings": 13,
+   "reference_edges": 756,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 107,
+    "lower_bound": 107,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 17,
+    "ringwise_edge_count": 107,
+    "search_seconds": 0.2827005000144709,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9982624499059303,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.1470417000236921
+   },
+   "line_arc_ringwise": {
+    "pieces": 75,
+    "lower_bound": 75,
+    "conflicting_pieces": 22,
+    "search_seconds": 6.15062339999713
+   },
+   "line_arc": {
+    "pieces": 80,
+    "arcs": 57,
+    "lower_bound": 75,
+    "gap": 5,
+    "repair_rounds": 12,
+    "search_seconds": 14.00623280002037,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9802691044437213,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 1.3514672000019345,
+    "dxf_deviation": 5.684341886080802e-14,
+    "dxf_bytes": 24971
+   },
+   "g1": {
+    "pieces": 80,
+    "arcs": 65,
+    "lower_bound": 75,
+    "gap": 5,
+    "repair_rounds": 12,
+    "search_seconds": 4.200299999996787,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.984967032280627,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 1.5274506999994628,
+    "dxf_deviation": 5.684341886080802e-14,
+    "dxf_bytes": 25178,
+    "design_corners": 53,
+    "before": {
+     "smooth_joints": 27,
+     "max_turn_deg": 104.03624346792648,
+     "median_turn_deg": 24.484228530731073,
+     "share_within_1deg": 0.037037037037037035,
+     "share_within_3deg": 0.07407407407407407
+    },
+    "after": {
+     "smooth_joints": 27,
+     "max_turn_deg": 44.380594909313935,
+     "median_turn_deg": 9.234563149975202,
+     "share_within_1deg": 0.4444444444444444,
+     "share_within_3deg": 0.4444444444444444
+    },
+    "node_shifts": 10,
+    "reverted_rings": 2,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "gland",
+   "epsilon": 1.0,
+   "width": 160,
+   "height": 135,
+   "rings": 13,
+   "reference_edges": 364,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 119,
+    "lower_bound": 119,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 13,
+    "ringwise_edge_count": 119,
+    "search_seconds": 0.14588619998539798,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9997723990672736,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.14677279998431914
+   },
+   "line_arc_ringwise": {
+    "pieces": 79,
+    "lower_bound": 79,
+    "conflicting_pieces": 10,
+    "search_seconds": 6.4552818999800365
+   },
+   "line_arc": {
+    "pieces": 83,
+    "arcs": 61,
+    "lower_bound": 79,
+    "gap": 4,
+    "repair_rounds": 8,
+    "search_seconds": 7.254203799995594,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9789463649524891,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.9921632000186946,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 25202
+   },
+   "g1": {
+    "pieces": 83,
+    "arcs": 80,
+    "lower_bound": 79,
+    "gap": 4,
+    "repair_rounds": 8,
+    "search_seconds": 4.563093000004301,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9854314195200795,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 1.3503477000049315,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 25708,
+    "design_corners": 57,
+    "before": {
+     "smooth_joints": 26,
+     "max_turn_deg": 82.07668657714673,
+     "median_turn_deg": 27.4689014751115,
+     "share_within_1deg": 0.0,
+     "share_within_3deg": 0.0
+    },
+    "after": {
+     "smooth_joints": 26,
+     "max_turn_deg": 53.93218167109785,
+     "median_turn_deg": 1.6088465860491132,
+     "share_within_1deg": 0.46153846153846156,
+     "share_within_3deg": 0.5384615384615384
+    },
+    "node_shifts": 34,
+    "reverted_rings": 3,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 13,
+    "pieces": 111,
+    "cubics": 87,
+    "potrace_seconds": 0.02861119998851791,
+    "options": [],
+    "status": "certified",
+    "matching_cost": 1.3064494121942467,
+    "topology_proven": true,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.4354361761578305,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 1.9023681999824475
+   }
+  },
+  {
+   "id": "gland",
+   "epsilon": 2.0,
+   "width": 160,
+   "height": 135,
+   "rings": 13,
+   "reference_edges": 364,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 73,
+    "lower_bound": 73,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 13,
+    "ringwise_edge_count": 73,
+    "search_seconds": 0.11951819999376312,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9914823936126327,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.05884089999017306
+   },
+   "line_arc_ringwise": {
+    "pieces": 58,
+    "lower_bound": 58,
+    "conflicting_pieces": 18,
+    "search_seconds": 4.340928299992811
+   },
+   "line_arc": {
+    "pieces": 60,
+    "arcs": 40,
+    "lower_bound": 58,
+    "gap": 2,
+    "repair_rounds": 7,
+    "search_seconds": 6.323166799993487,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9819876761826203,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.9804520000179764,
+    "dxf_deviation": 1.1368683772161603e-13,
+    "dxf_bytes": 24135
+   },
+   "g1": {
+    "pieces": 60,
+    "arcs": 54,
+    "lower_bound": 58,
+    "gap": 2,
+    "repair_rounds": 7,
+    "search_seconds": 3.0692392000055406,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9855542065829517,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.8793941999902017,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 24516,
+    "design_corners": 38,
+    "before": {
+     "smooth_joints": 22,
+     "max_turn_deg": 72.56219177538605,
+     "median_turn_deg": 19.72624714998313,
+     "share_within_1deg": 0.0,
+     "share_within_3deg": 0.13636363636363635
+    },
+    "after": {
+     "smooth_joints": 22,
+     "max_turn_deg": 64.34981017239978,
+     "median_turn_deg": 19.108348437565002,
+     "share_within_1deg": 0.22727272727272727,
+     "share_within_3deg": 0.2727272727272727
+    },
+    "node_shifts": 6,
+    "reverted_rings": 6,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "steam_cylinder_end",
+   "epsilon": 1.0,
+   "width": 390,
+   "height": 455,
+   "rings": 492,
+   "reference_edges": 12118,
+   "contacts": 384,
+   "polygon": {
+    "edge_count": 24236,
+    "lower_bound": 2751,
+    "optimal": false,
+    "feasible": true,
+    "gap": 21485,
+    "incumbent_source": "all_nodes",
+    "dive_nodes": 300,
+    "search_nodes": 2184,
+    "ringwise_edge_count": 2523,
+    "search_seconds": 58.455380100000184,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.12459546925592564,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 16.636566400004085,
+    "without_dive": {
+     "edge_count": 24236,
+     "gap": 21485,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1961,
+    "lower_bound": 1961,
+    "conflicting_pieces": 281,
+    "search_seconds": 86.97456360000069
+   },
+   "line_arc": {
+    "pieces": 2041,
+    "arcs": 1162,
+    "lower_bound": 1961,
+    "gap": 80,
+    "repair_rounds": 14,
+    "search_seconds": 154.61700649998966,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9885385741027396,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 11.928273099998478,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 226748
+   },
+   "g1": {
+    "pieces": 2041,
+    "arcs": 1401,
+    "lower_bound": 1961,
+    "gap": 80,
+    "repair_rounds": 14,
+    "search_seconds": 38.554556099988986,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9872593748566738,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 10.332725700020092,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 233115,
+    "design_corners": 1422,
+    "before": {
+     "smooth_joints": 619,
+     "max_turn_deg": 135.0,
+     "median_turn_deg": 13.33382046185229,
+     "share_within_1deg": 0.35864297253634897,
+     "share_within_3deg": 0.38287560581583197
+    },
+    "after": {
+     "smooth_joints": 619,
+     "max_turn_deg": 135.0,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.7334410339256866,
+     "share_within_3deg": 0.7609046849757674
+    },
+    "node_shifts": 227,
+    "reverted_rings": 49,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 227,
+    "pieces": 1333,
+    "cubics": 1199,
+    "potrace_seconds": 0.03044259999296628,
+    "options": [],
+    "status": "ring_count_mismatch"
+   }
+  },
+  {
+   "id": "steam_cylinder_end",
+   "epsilon": 2.0,
+   "width": 390,
+   "height": 455,
+   "rings": 492,
+   "reference_edges": 12118,
+   "contacts": 384,
+   "polygon": {
+    "edge_count": 24236,
+    "lower_bound": 2141,
+    "optimal": false,
+    "feasible": true,
+    "gap": 22095,
+    "incumbent_source": "all_nodes",
+    "dive_nodes": 300,
+    "search_nodes": 2283,
+    "ringwise_edge_count": 1869,
+    "search_seconds": 29.427783199993428,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.24838709677445125,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 15.605766299995594,
+    "without_dive": {
+     "edge_count": 24236,
+     "gap": 22095,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1688,
+    "lower_bound": 1688,
+    "conflicting_pieces": 1130,
+    "search_seconds": 137.51459780000732
+   },
+   "line_arc": {
+    "pieces": 2726,
+    "arcs": 571,
+    "lower_bound": 1688,
+    "gap": 1038,
+    "repair_rounds": 30,
+    "search_seconds": 220.4769172000233,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.980801503506106,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 7.099617399973795,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 227547
+   },
+   "g1": {
+    "pieces": 2726,
+    "arcs": 753,
+    "lower_bound": 1688,
+    "gap": 1038,
+    "repair_rounds": 30,
+    "search_seconds": 74.4453055000049,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9845055867360542,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 7.997111999982735,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 232139,
+    "design_corners": 1046,
+    "before": {
+     "smooth_joints": 1680,
+     "max_turn_deg": 149.03624346792648,
+     "median_turn_deg": 33.28059548278523,
+     "share_within_1deg": 0.35833333333333334,
+     "share_within_3deg": 0.368452380952381
+    },
+    "after": {
+     "smooth_joints": 1680,
+     "max_turn_deg": 149.03624346792648,
+     "median_turn_deg": 5.634213302074247,
+     "share_within_1deg": 0.48095238095238096,
+     "share_within_3deg": 0.49166666666666664
+    },
+    "node_shifts": 176,
+    "reverted_rings": 360,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "epsilon": 1.0,
+   "width": 230,
+   "height": 685,
+   "rings": 68,
+   "reference_edges": 3952,
+   "contacts": 1,
+   "polygon": {
+    "edge_count": 782,
+    "lower_bound": 782,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 75,
+    "ringwise_edge_count": 774,
+    "search_seconds": 2.1489002000016626,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9999473998641973,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.1201431000081357
+   },
+   "line_arc_ringwise": {
+    "pieces": 450,
+    "lower_bound": 450,
+    "conflicting_pieces": 16,
+    "search_seconds": 53.81048590000137
+   },
+   "line_arc": {
+    "pieces": 453,
+    "arcs": 381,
+    "lower_bound": 450,
+    "gap": 3,
+    "repair_rounds": 4,
+    "search_seconds": 68.99574919999577,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9886208734056242,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 7.192844899982447,
+    "dxf_deviation": 1.8189894035458565e-12,
+    "dxf_bytes": 56902
+   },
+   "g1": {
+    "pieces": 453,
+    "arcs": 438,
+    "lower_bound": 450,
+    "gap": 3,
+    "repair_rounds": 4,
+    "search_seconds": 18.496896700002253,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9875687828671804,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 7.113087599980645,
+    "dxf_deviation": 1.4551915228366852e-11,
+    "dxf_bytes": 58446,
+    "design_corners": 344,
+    "before": {
+     "smooth_joints": 109,
+     "max_turn_deg": 90.01970210807391,
+     "median_turn_deg": 20.74157617130768,
+     "share_within_1deg": 0.027522935779816515,
+     "share_within_3deg": 0.05504587155963303
+    },
+    "after": {
+     "smooth_joints": 109,
+     "max_turn_deg": 43.35195776806623,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.7064220183486238,
+     "share_within_3deg": 0.7614678899082569
+    },
+    "node_shifts": 99,
+    "reverted_rings": 2,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 68,
+    "pieces": 661,
+    "cubics": 531,
+    "potrace_seconds": 0.034405100013827905,
+    "options": [],
+    "status": "certified",
+    "matching_cost": 31.547581808439894,
+    "topology_proven": false,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 31.675711978097222,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 10.33542459999444
+   }
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "epsilon": 2.0,
+   "width": 230,
+   "height": 685,
+   "rings": 68,
+   "reference_edges": 3952,
+   "contacts": 1,
+   "polygon": {
+    "edge_count": 471,
+    "lower_bound": 471,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 77,
+    "ringwise_edge_count": 461,
+    "search_seconds": 2.0990465999930166,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9993079144358437,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.769274200021755
+   },
+   "line_arc_ringwise": {
+    "pieces": 330,
+    "lower_bound": 330,
+    "conflicting_pieces": 89,
+    "search_seconds": 39.3661587999959
+   },
+   "line_arc": {
+    "pieces": 355,
+    "arcs": 265,
+    "lower_bound": 330,
+    "gap": 25,
+    "repair_rounds": 23,
+    "search_seconds": 82.43620969998301,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9818312224725358,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 5.916595199989388,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 51498
+   },
+   "g1": {
+    "pieces": 355,
+    "arcs": 301,
+    "lower_bound": 330,
+    "gap": 25,
+    "repair_rounds": 23,
+    "search_seconds": 23.45062359998701,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9842535428015209,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+    ],
+    "certify_seconds": 6.5369499000080395,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 52427,
+    "design_corners": 229,
+    "before": {
+     "smooth_joints": 126,
+     "max_turn_deg": 147.72435568542238,
+     "median_turn_deg": 22.707020949031026,
+     "share_within_1deg": 0.06349206349206349,
+     "share_within_3deg": 0.1111111111111111
+    },
+    "after": {
+     "smooth_joints": 126,
+     "max_turn_deg": 147.72435568542238,
+     "median_turn_deg": 4.5402764290413895,
+     "share_within_1deg": 0.4365079365079365,
+     "share_within_3deg": 0.47619047619047616
+    },
+    "node_shifts": 51,
+    "reverted_rings": 20,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "epsilon": 1.0,
+   "width": 320,
+   "height": 700,
+   "rings": 31,
+   "reference_edges": 2866,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 459,
+    "lower_bound": 459,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 31,
+    "ringwise_edge_count": 459,
+    "search_seconds": 1.2318681000033394,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9994172269109579,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.684341799991671
+   },
+   "line_arc_ringwise": {
+    "pieces": 255,
+    "lower_bound": 255,
+    "conflicting_pieces": 15,
+    "search_seconds": 61.291411199985305
+   },
+   "line_arc": {
+    "pieces": 262,
+    "arcs": 190,
+    "lower_bound": 255,
+    "gap": 7,
+    "repair_rounds": 6,
+    "search_seconds": 100.6599978999875,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9843546389599829,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 4.049370599997928,
+    "dxf_deviation": 1.8189894035458565e-12,
+    "dxf_bytes": 37666
+   },
+   "g1": {
+    "pieces": 262,
+    "arcs": 236,
+    "lower_bound": 255,
+    "gap": 7,
+    "repair_rounds": 6,
+    "search_seconds": 9.681620499992277,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9873207931691629,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 3.737130599998636,
+    "dxf_deviation": 1.4551915228366852e-11,
+    "dxf_bytes": 38932,
+    "design_corners": 199,
+    "before": {
+     "smooth_joints": 63,
+     "max_turn_deg": 118.64433595789846,
+     "median_turn_deg": 19.15868548934907,
+     "share_within_1deg": 0.06349206349206349,
+     "share_within_3deg": 0.1111111111111111
+    },
+    "after": {
+     "smooth_joints": 63,
+     "max_turn_deg": 58.35551097544456,
+     "median_turn_deg": 0.27892769685216645,
+     "share_within_1deg": 0.5079365079365079,
+     "share_within_3deg": 0.6349206349206349
+    },
+    "node_shifts": 45,
+    "reverted_rings": 4,
+    "unverified_pieces": 0
+   },
+   "potrace": {
+    "potrace_rings": 31,
+    "pieces": 413,
+    "cubics": 279,
+    "potrace_seconds": 0.024950699997134507,
+    "options": [],
+    "status": "certified",
+    "matching_cost": 1.374203097702907,
+    "topology_proven": true,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.5041905319224365,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 6.9794708999979775
+   }
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "epsilon": 2.0,
+   "width": 320,
+   "height": 700,
+   "rings": 31,
+   "reference_edges": 2866,
+   "contacts": 0,
+   "polygon": {
+    "edge_count": 292,
+    "lower_bound": 292,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 1,
+    "search_nodes": 31,
+    "ringwise_edge_count": 292,
+    "search_seconds": 1.1506306999945082,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9955058449718868,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 0.4812847999855876
+   },
+   "line_arc_ringwise": {
+    "pieces": 198,
+    "lower_bound": 198,
+    "conflicting_pieces": 56,
+    "search_seconds": 30.57184680001228
+   },
+   "line_arc": {
+    "pieces": 220,
+    "arcs": 152,
+    "lower_bound": 198,
+    "gap": 22,
+    "repair_rounds": 9,
+    "search_seconds": 62.48421779999626,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.979241782161888,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 3.4018737000005785,
+    "dxf_deviation": 2.3447910280083306e-13,
+    "dxf_bytes": 35645
+   },
+   "g1": {
+    "pieces": 220,
+    "arcs": 171,
+    "lower_bound": 198,
+    "gap": 22,
+    "repair_rounds": 9,
+    "search_seconds": 10.602521199994953,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.98582574160862,
+    "topology_method": "rational_monotone_Bernstein_hulls_and_exact_Jordan_nesting",
+    "certificate_reasons": [],
+    "certify_seconds": 3.2379579999833368,
+    "dxf_deviation": 2.3447910280083306e-13,
+    "dxf_bytes": 36154,
+    "design_corners": 160,
+    "before": {
+     "smooth_joints": 60,
+     "max_turn_deg": 130.92628179521756,
+     "median_turn_deg": 27.387362176146425,
+     "share_within_1deg": 0.0,
+     "share_within_3deg": 0.03333333333333333
+    },
+    "after": {
+     "smooth_joints": 60,
+     "max_turn_deg": 89.93619106199759,
+     "median_turn_deg": 10.23255283754614,
+     "share_within_1deg": 0.38333333333333336,
+     "share_within_3deg": 0.38333333333333336
+    },
+    "node_shifts": 33,
+    "reverted_rings": 9,
+    "unverified_pieces": 0
+   }
+  }
+ ]
+}

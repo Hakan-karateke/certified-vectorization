@@ -8,11 +8,11 @@ import numpy as np
 import pytest
 from PIL import Image, ImageDraw
 
-from sekilden_denkleme import AnalysisConfig, analyze
-from sekilden_denkleme.cli import main
-from sekilden_denkleme.export import equation_report, export_result
-from sekilden_denkleme.imaging import normalize_image
-from sekilden_denkleme.polynomial import evaluate_polynomial, fit_polynomial
+from certified_vectorization import AnalysisConfig, analyze
+from certified_vectorization.cli import main
+from certified_vectorization.export import equation_report, export_result
+from certified_vectorization.imaging import normalize_image
+from certified_vectorization.polynomial import evaluate_polynomial, fit_polynomial
 
 
 @pytest.mark.parametrize(
@@ -68,8 +68,8 @@ def test_native_plane_keeps_source_pixels(tmp_path):
 
 def test_native_plane_preserves_thin_features_that_resampling_destroys(tmp_path):
     """Yeniden örnekleme ince çizgileri koparır; yerel düzlem piksel topolojisini korur."""
-    from sekilden_denkleme.evaluation import reference_topology
-    from sekilden_denkleme.geometry import trace_boundaries
+    from certified_vectorization.evaluation import reference_topology
+    from certified_vectorization.geometry import trace_boundaries
 
     image = Image.new("L", (3000, 3000), 255)
     for offset in range(0, 2900):
@@ -86,7 +86,7 @@ def test_native_plane_preserves_thin_features_that_resampling_destroys(tmp_path)
 
 def test_working_size_is_validated_and_old_projects_default_to_legacy_plane():
     """Düzlem ayarı doğrulanır; mdl kod uzunluğu düzlemin kenarına göre büyür."""
-    from sekilden_denkleme.evaluation import mdl_real_bits
+    from certified_vectorization.evaluation import mdl_real_bits
 
     with pytest.raises(ValueError):
         AnalysisConfig(working_size=50)

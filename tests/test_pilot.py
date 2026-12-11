@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator
 
-from sekilden_denkleme.pilot import (
+from certified_vectorization.pilot import (
     CHECKS,
     PilotStudy,
     PilotTrial,
@@ -20,8 +20,8 @@ from sekilden_denkleme.pilot import (
     save_study,
     summarize,
 )
-from sekilden_denkleme.project import load_project
-from sekilden_denkleme.research_report import comparison_data, export_comparison
+from certified_vectorization.project import load_project
+from certified_vectorization.research_report import comparison_data, export_comparison
 
 ROOT = Path(__file__).parents[1]
 
@@ -129,7 +129,7 @@ def test_study_save_reopen_schema_and_atomic_failure_preserve_previous(tmp_path,
     def fail(*args):
         raise OSError("Test yazma hatası")
 
-    monkeypatch.setattr("sekilden_denkleme.pilot.os.replace", fail)
+    monkeypatch.setattr("certified_vectorization.pilot.os.replace", fail)
     with pytest.raises(OSError):
         save_study(PilotStudy(), path)
     assert path.read_bytes() == previous

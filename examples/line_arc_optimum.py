@@ -24,13 +24,13 @@ EPSILONS = (1, 2, 3, 5)
 
 def _case(arguments: tuple[str, str, float]) -> dict:
     identifier, png, epsilon = arguments
-    from sekilden_denkleme.certification import certify
-    from sekilden_denkleme.evaluation import complexity, reference_topology
-    from sekilden_denkleme.geometry import trace_boundaries
-    from sekilden_denkleme.imaging import normalize_image
-    from sekilden_denkleme.models import Candidate
-    from sekilden_denkleme.optimal_arcs import dense_nodes, min_piece_boundaries
-    from sekilden_denkleme.optimal_polygon import min_link_ring
+    from certified_vectorization.certification import certify
+    from certified_vectorization.evaluation import complexity, reference_topology
+    from certified_vectorization.geometry import trace_boundaries
+    from certified_vectorization.imaging import normalize_image
+    from certified_vectorization.models import Candidate
+    from certified_vectorization.optimal_arcs import dense_nodes, min_piece_boundaries
+    from certified_vectorization.optimal_polygon import min_link_ring
 
     mask, _ = normalize_image(io.BytesIO(Path(png).read_bytes()), 127, 20)
     boundaries = trace_boundaries(mask)

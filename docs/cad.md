@@ -2,7 +2,7 @@
 
 Uygulama STEP, IGES ve DXF üretir. **CAD: STEP · IGES · DXF** düğmesi birim,
 ölçek ve ayrı aktarım toleransını seçtirir. CAD desteği isteğe bağlıdır:
-Windows'ta `kur_cad_windows.cmd`, teknik kurulumda `pip install -e '.[cad]'`.
+Windows'ta `install_cad_windows.cmd`, teknik kurulumda `pip install -e '.[cad]'`.
 Analiz ve mevcut altı çıktı için CAD bağımlılıkları gerekmez. Test edilen
 çekirdek `cadquery-ocp-novtk 7.9.3.1.1` ve `ezdxf 1.4.4`'tür. VTK ve tam
 CadQuery paketi kullanılmaz; yalnız gerekli CAD geometri/yazıcı işlevleri yüklenir.
@@ -136,7 +136,7 @@ iki dosyalı işlem garantisi verilmez. Çok biçimli grubun sonraki hatası dah
 ## Çalıştırma
 
 ```powershell
-.venv/Scripts/python.exe -m sekilden_denkleme examples/square.png --formats step iges dxf --cad-unit mm --cad-scale 0.1 --cad-tolerance 0.01 --output output/cad
+.venv/Scripts/python.exe -m certified_vectorization examples/square.png --formats step iges dxf --cad-unit mm --cad-scale 0.1 --cad-tolerance 0.01 --output output/cad
 .venv/Scripts/python.exe examples/validate_cad.py --embed-input
 ```
 

@@ -30,6 +30,15 @@ is distributed under the MIT License:
     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
     THE SOFTWARE.
 
+## Machine drawing plates, 1914 (examples/cad_drawings)
+
+The five plates in `examples/cad_drawings/originals` are scans of Griffin and
+Adams, *Machine Drawing* (1914), published by the Internet Archive
+(identifier `machinedrawingpr01grif`) and on Wikimedia Commons / Flickr with
+"No known copyright restrictions". `examples/cad_drawings/manifest.json`
+records the source addresses, the SHA-256 digest of every plate and crop and
+the crop boxes; `prepare_dataset.py` regenerates the 19 crops bit-identically.
+
 ## Font Awesome Free 6.7.2 (examples/complex_inputs/png/fa_snowflake.png)
 
 One test fixture is a rendering of the "snowflake" icon of Font Awesome Free

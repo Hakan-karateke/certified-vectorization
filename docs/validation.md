@@ -28,7 +28,7 @@ Ortam: NumPy 2.5.4; SciPy 1.18.1; Pillow 12.3.0; Matplotlib 3.11.2; Shapely 2.2.
 Komut:
 
 ```powershell
-.venv/Scripts/python.exe -m sekilden_denkleme.benchmark examples/validation
+.venv/Scripts/python.exe -m certified_vectorization.benchmark examples/validation
 ```
 
 Aynı işlem GUI'deki **Doğrulama veri kümesini çalıştır** düğmesinden yapılabilir. Girdiler `analytic_dataset` içindeki tam parametrik katsayılardan oluşturulur. Her piksel **merkezinde içerilme** ile rasterleştirilir; kaynak sürekli eğri 0.01 birim toleransla değerlendirilir. Çıktı `dataset/*.truth.json` dosyaları katsayıları, rasterleştirme sözleşmesini ve gürültü tohumunu içerir.

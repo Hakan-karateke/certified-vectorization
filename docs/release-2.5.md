@@ -1,4 +1,4 @@
-# Şekilden Denkleme 2.5 — üç CAD hedefi, ölçülebilir pilot ve araştırma raporu
+# Certified Vectorization 2.5 — üç CAD hedefi, ölçülebilir pilot ve araştırma raporu
 
 Yerel son tam test: **176 geçti, 0 hata, 0 atlama; 198.22 saniye**.
 Yeni sürümle yeniden aktarılan **27/27 CAD dosyası**, ayrı **FreeCAD 1.1.4**

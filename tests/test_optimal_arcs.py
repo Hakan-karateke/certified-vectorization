@@ -5,8 +5,8 @@ import math
 import numpy as np
 import pytest
 
-from sekilden_denkleme.curves import evaluate
-from sekilden_denkleme.optimal_arcs import (
+from certified_vectorization.curves import evaluate
+from certified_vectorization.optimal_arcs import (
     BETA_MAX,
     _bulge_intervals,
     _fast_cycle,
@@ -14,7 +14,7 @@ from sekilden_denkleme.optimal_arcs import (
     line_arc_pieces,
     min_piece_ring,
 )
-from sekilden_denkleme.optimal_polygon import _best_cycle, min_link_ring
+from certified_vectorization.optimal_polygon import _best_cycle, min_link_ring
 
 
 def _reference_distance(p, a, b, beta):
@@ -175,7 +175,7 @@ def test_pipeline_family_is_certified_on_a_ring(tmp_path):
     """Halka görüntüsünde doğru + yay ailesi sıkı sertifikayla kanıtlanır."""
     from PIL import Image, ImageDraw
 
-    from sekilden_denkleme import AnalysisConfig, analyze
+    from certified_vectorization import AnalysisConfig, analyze
 
     image = Image.new("L", (200, 200), 255)
     draw = ImageDraw.Draw(image)
@@ -212,7 +212,7 @@ def test_fast_cycle_matches_reference_search_on_random_graphs():
 
 def test_joint_smoothing_keeps_validity_and_reduces_kinks():
     """Teğet yumuşatma parça sayısını ve geçerliliği korur, kırılma toplamını artırmaz."""
-    from sekilden_denkleme.optimal_arcs import joint_kinks, smooth_joints
+    from certified_vectorization.optimal_arcs import joint_kinks, smooth_joints
 
     # Stadyum: iki yarım çember ve iki düz kenar, 0,5 birimlik ızgaraya yuvarlanmış.
     top = [(x / 2, 20.0) for x in range(-60, 61)]
