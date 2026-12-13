@@ -8,7 +8,7 @@ version = "3.2.0"
 description = "Certified raster-to-vector conversion with verified error bounds, topology certificates and provably minimal models."
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Hakan Karateke" }]
+authors = [{ name = "Hakan Karateke" }, { name = "Gülşah Karaduman" }]
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.26,<3", "Pillow>=10,<13", "scipy>=1.12,<2", "matplotlib>=3.7,<4", "shapely>=2.0,<3", "reportlab>=4,<6", "pypdf>=5,<7"]
 

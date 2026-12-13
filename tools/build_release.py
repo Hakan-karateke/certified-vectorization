@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VERSION = "3.2.0"
-AUTHOR = "Hakan KARATEKE"
+AUTHOR = "Hakan KARATEKE and Gülşah KARADUMAN"
+AFFILIATION = "Department of Computer Engineering, Fırat University, Elazığ, Türkiye"
 YEAR = "2026"
 MARKER = ".release-built-by-tools-build_release"
 
@@ -93,11 +94,17 @@ RESULTS = [
     ("examples/cad_drawings/speedup.json", "examples/cad_drawings/speedup.json"),
     ("examples/cad_drawings/potrace_qa.json", "examples/cad_drawings/potrace_qa.json"),
     ("examples/cad_drawings/png_resolved", "examples/cad_drawings/png_resolved"),
-    ("examples/cad_drawings/manifest_resolved.json", "examples/cad_drawings/manifest_resolved.json"),
+    (
+        "examples/cad_drawings/manifest_resolved.json",
+        "examples/cad_drawings/manifest_resolved.json",
+    ),
     ("examples/cad_drawings/resolve_report.json", "examples/cad_drawings/resolve_report.json"),
     ("examples/cad_drawings/results_resolved", "examples/cad_drawings/results_resolved"),
     ("examples/cad_drawings/resolved_facts.json", "examples/cad_drawings/resolved_facts.json"),
-    ("examples/cad_drawings/preprocessing_sensitivity.json", "examples/cad_drawings/preprocessing_sensitivity.json"),
+    (
+        "examples/cad_drawings/preprocessing_sensitivity.json",
+        "examples/cad_drawings/preprocessing_sensitivity.json",
+    ),
     ("examples/cad_drawings/results_greedy", "examples/cad_drawings/results_greedy"),
     ("examples/cad_drawings/timing_repeats.json", "examples/cad_drawings/timing_repeats.json"),
     ("examples/filter_validation.json", "examples/filter_validation.json"),
@@ -107,7 +114,10 @@ RESULTS = [
     ("examples/cad_drawings/edit_evaluation.json", "examples/cad_drawings/edit_evaluation.json"),
     ("examples/cad_drawings/results_split", "examples/cad_drawings/results_split"),
     ("examples/cad_drawings/potrace_sweep.json", "examples/cad_drawings/potrace_sweep.json"),
-    ("examples/cad_drawings/potrace_sweep_resolved.json", "examples/cad_drawings/potrace_sweep_resolved.json"),
+    (
+        "examples/cad_drawings/potrace_sweep_resolved.json",
+        "examples/cad_drawings/potrace_sweep_resolved.json",
+    ),
     ("examples/cad_drawings/gap_ids.json", "examples/cad_drawings/gap_ids.json"),
     ("examples/cad_drawings/results_clearance015", "examples/cad_drawings/results_clearance015"),
     ("examples/cad_drawings/results_clearance050", "examples/cad_drawings/results_clearance050"),
@@ -334,6 +344,12 @@ def main() -> None:
         "authors:\n"
         '  - family-names: "Karateke"\n'
         '    given-names: "Hakan"\n'
+        f'    affiliation: "{AFFILIATION}"\n'
+        '    orcid: "https://orcid.org/0009-0004-9174-4271"\n'
+        '  - family-names: "Karaduman"\n'
+        '    given-names: "Gülşah"\n'
+        f'    affiliation: "{AFFILIATION}"\n'
+        '    orcid: "https://orcid.org/0000-0001-8034-3019"\n'
         f'version: "{VERSION}"\n'
         'doi: "10.5281/zenodo.24299983"\n'
         'repository-code: "https://github.com/Hakan-karateke/certified-vectorization"\n'
@@ -350,7 +366,14 @@ def main() -> None:
         "title": title,
         "upload_type": "software",
         "version": VERSION,
-        "creators": [{"name": "Karateke, Hakan"}],
+        "creators": [
+            {"name": "Karateke, Hakan", "affiliation": AFFILIATION, "orcid": "0009-0004-9174-4271"},
+            {
+                "name": "Karaduman, Gülşah",
+                "affiliation": AFFILIATION,
+                "orcid": "0000-0001-8034-3019",
+            },
+        ],
         "license": "MIT",
         "description": (
             "Implementation, experiment scripts, recorded results and manuscript for certified "
@@ -360,7 +383,7 @@ def main() -> None:
         ),
         "keywords": ["vectorization", "certified computation", "Hausdorff distance", "CAD"],
     }
-    (target / ".zenodo.json").write_text(json.dumps(zenodo, indent=2), encoding="utf-8")
+    (target / ".zenodo.json").write_text(json.dumps(zenodo, indent=2, ensure_ascii=False), encoding="utf-8")
     files = [p for p in target.rglob("*") if p.is_file()]
     size = sum(p.stat().st_size for p in files)
     print(f"{target}: {len(files)} files, {size / 1e6:.1f} MB")

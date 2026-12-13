@@ -3,7 +3,7 @@
 Implementation, experiments and manuscript for
 
 > **Certified raster-to-vector conversion with provably minimal polygons and
-> line–arc rings** — Hakan Karateke
+> line–arc rings** — Hakan Karateke and Gülşah Karaduman
 
 Archived release: [doi:10.5281/zenodo.24299983](https://doi.org/10.5281/zenodo.24299983)
 
