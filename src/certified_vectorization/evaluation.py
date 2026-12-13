@@ -1,4 +1,4 @@
-"""İki yönlü geometrik hata, açık örnekleme sınırları ve topoloji denetimi."""
+"""Bidirectional geometric error, explicit sampling bounds and topology checks."""
 
 import math
 from concurrent.futures import ThreadPoolExecutor
@@ -17,14 +17,14 @@ from .topology_simplification import verify_simplification
 
 
 def _tree(ring: np.ndarray) -> shapely.STRtree:
-    """Sonlu kenarları uzamsal dizine koyar; nokta bulutu mesafesi kullanmaz."""
+    """Puts finite edges into a spatial index; does not use point-cloud distance."""
     a, b = ring[:-1], ring[1:]
     valid = np.any(a != b, axis=1)
     return shapely.STRtree(shapely.linestrings(np.stack([a[valid], b[valid]], axis=1)))
 
 
 def _distances(tree: shapely.STRtree, points: np.ndarray) -> np.ndarray:
-    """GEOS dizininden her noktaya en yakın sonlu kenar mesafesini alır."""
+    """Gets the distance from each point to the nearest finite edge via the GEOS index."""
     indices, distance = tree.query_nearest(
         shapely.points(points), all_matches=False, return_distance=True
     )
@@ -35,14 +35,14 @@ def _distances(tree: shapely.STRtree, points: np.ndarray) -> np.ndarray:
 
 @dataclass
 class EvaluationContext:
-    """Aynı referans/örnekleme için değişmez hesapları adaylar arasında paylaşır."""
+    """Shares computations that are invariant for the same reference/sampling across candidates."""
 
     boundaries: list[Boundary]
     spacing: float
     references: dict = field(init=False)
 
     def __post_init__(self) -> None:
-        """Yay örnekleri, ağırlıklar, alan ve kenar dizinlerini bir kez hesaplar."""
+        """Computes arc samples, weights, area and edge indices once."""
         self.references = {}
         for i, b in enumerate(self.boundaries):
             ring = closed_vertices(b)
@@ -51,20 +51,20 @@ class EvaluationContext:
 
 
 def closed_vertices(boundary: Boundary) -> np.ndarray:
-    """Piksel sınırına yalnızca kapanış köşesini ekler; geometri değişmez."""
+    """Appends only the closing vertex to the pixel boundary; geometry is unchanged."""
     return np.asarray([*boundary.vertices, boundary.vertices[0]], dtype=float)
 
 
 def sample_ring(ring: np.ndarray, spacing: float) -> tuple[np.ndarray, np.ndarray, float]:
-    """Her kenarı en çok spacing uzunluğunda böler; küçük halkaları da örnekler.
+    """Splits each edge into pieces of at most spacing length; small rings are sampled too.
 
-    Başlangıç örnekleri, yay uzunluğu ağırlıkları ve en büyük örnek aralığı döner.
-    Her köşe örnektir; toplam 500.000 örnek kaynak koruması uygulanır.
+    Returns the initial samples, arc-length weights and the largest sample spacing.
+    Every vertex is a sample; a resource guard of 500,000 samples in total applies.
     """
     lengths = np.linalg.norm(np.diff(ring, axis=0), axis=1)
     counts = np.maximum(1, np.ceil(lengths / spacing).astype(int))
     if counts.sum() > 500000:
-        raise ValueError("Ölçüm 500.000 örneği aşıyor; ölçüm aralığını artırın.")
+        raise ValueError("Measurement exceeds 500,000 samples; increase the measurement spacing.")
     indices = np.repeat(np.arange(len(lengths)), counts)
     u = np.concatenate([np.arange(n) / n for n in counts])
     points = ring[indices] + u[:, None] * (ring[indices + 1] - ring[indices])
@@ -73,10 +73,10 @@ def sample_ring(ring: np.ndarray, spacing: float) -> tuple[np.ndarray, np.ndarra
 
 
 def reference_topology(boundaries: list[Boundary]) -> dict[str, Any]:
-    """Halka içerilme ağacını ve dört-komşu dış bileşen sahipliğini kurar.
+    """Builds the ring containment tree and the 4-connected outer-component ownership.
 
-    En küçük kapsayan halka ebeveyndir. İçteki adalar ayrı outer bileşenlerdir.
-    Noktasal temaslar ilişki olarak kaydedilir; yeni temaslara izin verilmez.
+    The smallest enclosing ring is the parent. Inner islands are separate outer components.
+    Point contacts are recorded as relations; new contacts are not allowed.
     """
     rings = [Polygon(b.vertices) for b in boundaries]
     records = []
@@ -120,31 +120,31 @@ def reference_topology(boundaries: list[Boundary]) -> dict[str, Any]:
 def topology_check(
     rings: dict[int, np.ndarray], topology: dict[str, Any], delta: float
 ) -> dict[str, Any]:
-    """Poligon temsilinde geçerlilik ve aynı içerilme/temas ilişkilerini doğrular.
+    """Verifies validity and identical containment/contact relations in the polygon representation.
 
-    Eğri düzleştirme belirsizliği için farklı halkalarda 2*delta güvenlik payı
-    gerekir. Aynı halkanın düzgün eğri topolojisi yalnızca poligonla denetlenir;
-    analitik izotopi ispatı yapılmaz ve bu durum sonuçta açıkça saklanır.
+    Curve flattening uncertainty requires a 2*delta safety margin between different
+    rings. Smooth-curve topology within one ring is only checked on the polygon;
+    no analytic isotopy proof is made and this is stated explicitly in the result.
     """
     reasons = []
     polygons = {i: Polygon(r) for i, r in rings.items()}
     if set(rings) != {r["id"] for r in topology["rings"]}:
-        return {"preserved": False, "reasons": ["Sınır kaybı."], "scope": "polygonized"}
+        return {"preserved": False, "reasons": ["Boundary lost."], "scope": "polygonized"}
     for rec in topology["rings"]:
         i = rec["id"]
         poly = polygons[i]
         if not poly.is_valid or poly.area <= 1e-12:
-            reasons.append(f"Sınır {i}: öz-kesişim veya sıfır alan.")
+            reasons.append(f"Boundary {i}: self-intersection or zero area.")
         pts = rings[i]
         signed = np.sum(pts[:-1, 0] * pts[1:, 1] - pts[:-1, 1] * pts[1:, 0])
         if (signed < 0) != (rec["kind"] == "outer"):
-            reasons.append(f"Sınır {i}: yön/alan işareti değişti.")
+            reasons.append(f"Boundary {i}: orientation/area sign changed.")
         containers = [
             j for j, p in polygons.items() if j != i and p.area > poly.area and p.covers(poly)
         ]
         parent = min(containers, key=lambda j: polygons[j].area) if containers else None
         if parent != rec["parent_id"]:
-            reasons.append(f"Sınır {i}: içerilme ağacı değişti.")
+            reasons.append(f"Boundary {i}: containment tree changed.")
     old_contacts = {tuple(pair) for pair in topology["contacts"]}
     for i, poly in polygons.items():
         for j in range(i):
@@ -152,11 +152,11 @@ def topology_check(
             boundary_distance = poly.boundary.distance(other.boundary)
             contact = (i, j) in old_contacts
             if poly.boundary.crosses(other.boundary):
-                reasons.append(f"Sınırlar {i},{j}: kesişim.")
+                reasons.append(f"Boundaries {i},{j}: intersection.")
             if contact != poly.boundary.intersects(other.boundary):
-                reasons.append(f"Sınırlar {i},{j}: temas ilişkisi değişti.")
+                reasons.append(f"Boundaries {i},{j}: contact relation changed.")
             if delta and boundary_distance <= 2 * delta:
-                reasons.append(f"Sınırlar {i},{j}: eğri toleransı içinde topoloji belirsiz.")
+                reasons.append(f"Boundaries {i},{j}: topology undetermined within curve tolerance.")
     return {
         "preserved": not reasons,
         "reasons": reasons,
@@ -177,12 +177,12 @@ def evaluate_candidate(
     context: EvaluationContext | None = None,
     workers: int = 1,
 ) -> None:
-    """Adayın tüm halkalarını ayrı ölçer; sonuçları ve parça tanılarını doldurur.
+    """Measures every ring of the candidate separately; fills in results and piece diagnostics.
 
-    H <= max örnek uzaklığı + en büyük yay aralığı/2 + delta bağıntısı,
-    uzaklık fonksiyonunun 1-Lipschitz oluşundan gelir. delta model eğrisinin
-    poligona uzaklık üst sınırıdır. IEEE kayan nokta yuvarlaması ayrıca 1e-8
-    payla hesaba katılır; doğrulanmış aralık aritmetiği kullanılmaz.
+    The relation H <= max sample distance + largest arc spacing/2 + delta follows
+    from the distance function being 1-Lipschitz. delta is an upper bound on the
+    distance from the model curve to its polygon. IEEE floating-point rounding is
+    accounted for by a separate 1e-8 margin; verified interval arithmetic is not used.
     """
     is_linear = all(p.kind == "line" for p in candidate.pieces)
     actual_delta = 0.0 if is_linear else delta
@@ -196,8 +196,8 @@ def evaluate_candidate(
             "hole_count": topology["hole_count"],
         }
     elif not topology_result["preserved"] and is_linear:
-        # Nokta temaslı referansta shapely teması kesişim sayar; çokgenlerde
-        # aynı düzlem gömülmesi tam rasyonel aritmetikle ayrıca sınanır.
+        # For point-contact references shapely counts a contact as an intersection; for polygons
+        # the identical plane embedding is tested separately with exact rational arithmetic.
         model_vertices: dict[int, list] = {}
         for piece in candidate.pieces:
             a = piece.params["a"]
@@ -224,14 +224,14 @@ def evaluate_candidate(
     context = context or EvaluationContext(boundaries, spacing)
 
     def measure(i: int) -> tuple:
-        """Tek halkayı ölçer; widget veya başka adayın durumuna erişmez."""
+        """Measures a single ring; does not access widget or other-candidate state."""
         model = rings[i]
         ref_points, rw, rh, ref_tree, ref_area = context.references[i]
         mod_points, mw, mh = sample_ring(model, spacing)
         forward = _distances(_tree(model), ref_points)
         backward = _distances(ref_tree, mod_points)
         if not np.isfinite(forward).all() or not np.isfinite(backward).all():
-            raise ValueError("Geometrik uzaklık hesabı sonlu sonuç üretmedi.")
+            raise ValueError("Geometric distance computation did not produce a finite result.")
         return i, forward, backward, rw, mw, rh, mh, ref_area, Polygon(model).area
 
     if workers > 1 and len(boundaries) > 1:
@@ -255,7 +255,7 @@ def evaluate_candidate(
         }
         per_boundary[str(i)] = errors
         for piece in pieces_for_boundary(candidate.pieces, i):
-            # Halka ölçümü her parçaya mal edilmez; kapsam açıkça belirtilir.
+            # The ring measurement is not attributed to each piece; its scope is stated explicitly.
             piece.errors = {**piece.errors, "scope": "owning_boundary", **errors}
             piece.tolerances = {
                 "flatten": actual_delta,
@@ -311,32 +311,32 @@ def evaluate_candidate(
         candidate.metrics["topology_witness"] = witness
     candidate.reasons.extend(topology_result["reasons"])
     if max(gaps, default=0) > 1e-7:
-        candidate.reasons.append("Parça birleşimlerinde konum süreksizliği.")
+        candidate.reasons.append("Position discontinuity at piece joins.")
 
 
-# mdl_v1: kenarı N olan çalışma düzleminde 2^-6 birimlik ızgara → gerçek başına
-# ceil(log2(64 N)) bit (N = 1000 için 16); yedi parça türü için 3 bitlik etiket.
+# mdl_v1: 2^-6-unit grid on a working plane of side N → per real
+# ceil(log2(64 N)) bits (16 for N = 1000); a 3-bit tag for the seven piece kinds.
 MDL_GRID = 2.0**-6
 MDL_REAL_BITS = math.ceil(math.log2(1000 / MDL_GRID))
 MDL_KIND_BITS = 3
 
 
 def mdl_real_bits(plane: float) -> int:
-    """Kenarı `plane` olan düzlemde bir ızgara koordinatının bit sayısı."""
+    """Number of bits of a grid coordinate on a plane of side `plane`."""
     return max(1, math.ceil(math.log2(max(plane, 1.0) / MDL_GRID)))
 
 
 def _gamma_bits(value: int) -> int:
-    """Pozitif tamsayının Elias-gamma kod uzunluğu."""
+    """Elias-gamma code length of a positive integer."""
     return 2 * int(math.floor(math.log2(max(1, value)))) + 1
 
 
 def complexity(candidate: Candidate, plane: float = 1000.0) -> dict[str, Any]:
-    """Belgeli sabit uzunluklu model kodlamasının boyutsuz bit maliyetini döndürür.
+    """Returns the dimensionless bit cost of the documented fixed-length model encoding.
 
-    Her gerçek parametre 64 bit, tür 8 bit, sınır kimliği ve derece gibi
-    tamsayılar 32 bit kodlanır. Tüm parçalarda iki aralık ucu da 64 bittir.
-    Türetilmiş uçlar/ortak dönüşüm tekrar sayılmaz; bu gerçek JSON boyutu değildir.
+    Each real parameter is encoded in 64 bits, the kind in 8 bits, and integers such
+    as boundary ID and degree in 32 bits. Both interval endpoints are 64 bits in all pieces.
+    Derived endpoints/shared transform are not counted again; this is not the real JSON size.
     """
     reals, integers, degrees, controls, knots, free = 0, 0, [], 0, 0, 0
     ring_sizes: dict[int, int] = {}
@@ -376,7 +376,7 @@ def complexity(candidate: Candidate, plane: float = 1000.0) -> dict[str, Any]:
             ints, degree, freedom = 2, p["degree"], 2 * len(p["controls"]) + interior_knots
         reals += n + 2
         integers += ints
-        # mdl_v1: C0 zincirinde başlangıç ucu önceki parçadan gelir, yeniden kodlanmaz.
+        # mdl_v1: in a C0 chain the start point comes from the previous piece and is not re-encoded.
         shared = 2 if ring_sizes[piece.boundary_id] > 1 and piece.kind != "fourier" else 0
         mdl_reals += max(freedom - shared, 1)
         mdl_side += MDL_KIND_BITS
@@ -395,7 +395,7 @@ def complexity(candidate: Candidate, plane: float = 1000.0) -> dict[str, Any]:
         "control_points": controls,
         "knots": knots,
         "max_degree": max(degrees, default=0),
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": len(candidate.pieces),
         "encoding": "fixed64_v1",
         "mdl_bits": mdl_real_bits(plane) * mdl_reals
@@ -403,5 +403,5 @@ def complexity(candidate: Candidate, plane: float = 1000.0) -> dict[str, Any]:
         + sum(_gamma_bits(count) for count in ring_sizes.values()),
         "mdl_free_reals": mdl_reals,
         "mdl_encoding": "mdl_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım.",
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints.",
     }

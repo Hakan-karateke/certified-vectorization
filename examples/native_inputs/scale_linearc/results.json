@@ -64,7 +64,7 @@
    "certified_upper_bound": 0.9854819858820695,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   "kind": "drawing",
@@ -89,7 +89,7 @@
    "certified_upper_bound": 0.9854819858829358,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   "kind": "drawing",

@@ -1,7 +1,7 @@
-"""FreeCADCmd'nin kendi Python ortamında yürütülen dar kapsamlı içe alma deneyi.
+"""Narrow-scope import trial executed in FreeCADCmd's own Python environment.
 
-Uygulama modüllerini veya ezdxf/OCP paketlerini içe aktarmaz. Girdi/yol sözleşmesi
-SD_CAD_CHECK_REQUEST JSON'udur. Sonuç bir yazılım deneyidir; insan pilotu değildir.
+Does not import application modules or the ezdxf/OCP packages. The input/path contract
+is the SD_CAD_CHECK_REQUEST JSON. The result is a software trial, not a human pilot.
 """
 
 import hashlib
@@ -15,14 +15,14 @@ from pathlib import Path
 
 
 def run(request: dict) -> dict:
-    """Ürünün gerçek içe alıcısıyla mm geometri, profil ve ekstrüzyon ölçer."""
+    """Measures mm geometry, profile and extrusion with the product's real importer."""
     import FreeCAD as App
     import Import
     import Part
 
     path = Path(request["cad_path"])
     if hashlib.sha256(path.read_bytes()).hexdigest() != request["cad_sha256"]:
-        raise ValueError("CAD dosyası denetim başlatıldıktan sonra değişmiş.")
+        raise ValueError("CAD file changed after the check started.")
     doc = App.newDocument("SDCompatibility")
     started = time.perf_counter()
     try:
@@ -44,13 +44,13 @@ def run(request: dict) -> dict:
                 for o in doc.Objects
             ]
         }
-        # App::Part sanal Shape'i ve App::Origin eksen/düzlemleri ithal geometri değildir.
+        # The virtual Shape of App::Part and the App::Origin axes/planes are not imported geometry.
         objects = [
             o for o in doc.Objects if o.isDerivedFrom("Part::Feature") and not o.Shape.isNull()
         ]
         shapes = [o.Shape for o in objects if not any(p in objects for p in o.InList)]
         if not shapes:
-            raise ValueError("FreeCAD içe alıcısı geometri oluşturmadı.")
+            raise ValueError("FreeCAD importer created no geometry.")
         shape = Part.makeCompound(shapes)
         request["observations"].update(
             shape_count=len(shapes),
@@ -66,11 +66,11 @@ def run(request: dict) -> dict:
         else:
             wires = [Part.Wire(edges) for edges in Part.sortEdges(shape.Edges)]
             if not wires or any(not w.isClosed() for w in wires):
-                raise ValueError("İçe alınan kenarlar kapalı profil oluşturmuyor.")
+                raise ValueError("Imported edges do not form closed profiles.")
             profile = Part.makeFace(wires, "Part::FaceMakerBullseye")
             preparation = "explicit_face_construction_from_imported_wires"
             obj = doc.addObject("Part::Feature", "ProfileProbe")
-            obj.Label = "Denetim: yerel tellerden oluşturulan yüz"
+            obj.Label = "Check: face built from native wires"
             obj.Shape = profile
         points, max_gap = [], 0.0
         delta = request["tolerance_mm"] / 8
@@ -79,7 +79,7 @@ def run(request: dict) -> dict:
             for edge in wire.OrderedEdges:
                 samples = edge.discretize(Deflection=delta)
                 if len(samples) < 2:
-                    raise ValueError("FreeCAD kenar örneklemesi yetersiz.")
+                    raise ValueError("Insufficient FreeCAD edge sampling.")
                 if edge.Orientation == "Reversed":
                     samples.reverse()
                 if ring and (samples[-1] - ring[-1]).Length < (samples[0] - ring[-1]).Length:
@@ -90,7 +90,7 @@ def run(request: dict) -> dict:
                 else:
                     ring.extend(samples)
                 if len(ring) > 250000:
-                    raise ValueError("FreeCAD örnekleme kaynak sınırı aşıldı.")
+                    raise ValueError("FreeCAD sampling resource limit exceeded.")
             max_gap = max(max_gap, (ring[-1] - ring[0]).Length)
             points.append([[p.x, p.y, p.z] for p in ring])
         extrusion = profile.extrude(App.Vector(0, 0, 5))
@@ -98,10 +98,10 @@ def run(request: dict) -> dict:
         mesh_volumes = []
         triangle_counts = []
         for deflection in (delta, delta / 2):
-            # Bağımsız sayısal hacim: yönlü yüz üçgenlerinden tetrahedron toplamı.
+            # Independent numerical volume: sum of tetrahedra from oriented face triangles.
             vertices, triangles = extrusion.cleaned().tessellate(deflection)
             if len(triangles) > 1000000:
-                raise ValueError("Hacim ağı 1.000.000 üçgen sınırını aşıyor.")
+                raise ValueError("Volume mesh exceeds the 1,000,000-triangle limit.")
             center = extrusion.BoundBox.Center
             vertices = [v - center for v in vertices]
             mesh_volumes.append(
@@ -114,7 +114,7 @@ def run(request: dict) -> dict:
             )
             triangle_counts.append(len(triangles))
         obj = doc.addObject("Part::Feature", "ExtrusionProbe")
-        obj.Label = "Denetim: 5 mm ekstrüzyon"
+        obj.Label = "Check: 5 mm extrusion"
         obj.Shape = extrusion
         edit_probe = {
             "status": "not_applicable",
@@ -138,9 +138,9 @@ def run(request: dict) -> dict:
                 else:
                     continue
                 if not edited.isValid():
-                    raise ValueError("Düzenlenen eğri geçersiz.")
+                    raise ValueError("Edited curve is invalid.")
                 obj = doc.addObject("Part::Feature", "EditProbe")
-                obj.Label = "Denetim: içe alınan eğri kopyasının parametre değişimi"
+                obj.Label = "Check: parameter change on a copy of an imported curve"
                 obj.Shape = edited
                 break
             except Exception as error:
@@ -193,7 +193,7 @@ def run(request: dict) -> dict:
 
 
 def main() -> None:
-    """İstisnayı da JSON olarak kaydeder; çıkış kodu tek başına başarı sayılmaz."""
+    """Records exceptions as JSON too; the exit code alone does not count as success."""
     request = json.loads(Path(os.environ["SD_CAD_CHECK_REQUEST"]).read_text(encoding="utf8"))
     try:
         result = run(request)

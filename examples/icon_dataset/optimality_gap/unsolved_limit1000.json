@@ -34,12 +34,12 @@
    "hausdorff_upper_bound": 1.9983145622430754,
    "accepted": false,
    "reasons": [
-    "Sınır 0: öz-kesişim veya sıfır alan."
+    "Boundary 0: self-intersection or zero area."
    ],
    "certificate_status": "undetermined",
    "certified_upper_bound": 1.9981044240280699,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ],
    "search_seconds": 16.630667000019457,
    "unconstrained_edges": 162,

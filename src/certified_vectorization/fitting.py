@@ -1,4 +1,4 @@
-"""Sınırlı aday araması, yerel eğri uydurma ve hata-maliyet Pareto seçimi."""
+"""Bounded candidate search, local curve fitting and error-cost Pareto selection."""
 
 import copy
 import math
@@ -23,17 +23,17 @@ from .topology_simplification import simplify_topology
 
 
 class AnalysisCancelled(RuntimeError):
-    """Kullanıcı iptalini sayısal başarısızlıktan ayırır."""
+    """Distinguishes user cancellation from numerical failure."""
 
 
 def checkpoint(cancel: Event | None) -> None:
-    """İptal isteğinde kısmi sonucu yayımlamadan işlemi sonlandırır."""
+    """Terminates the operation on a cancel request without publishing a partial result."""
     if cancel is not None and cancel.is_set():
-        raise AnalysisCancelled("İşlem kullanıcı tarafından iptal edildi.")
+        raise AnalysisCancelled("Operation cancelled by the user.")
 
 
 def polygon_pieces(boundary: Boundary, index: int, component: int) -> list[CurvePiece]:
-    """Kapalı çokgeni sonlu [0,1] doğru parçalarına kayıpsız dönüştürür."""
+    """Converts a closed polygon losslessly into finite [0,1] line segments."""
     v = boundary.vertices
     return [
         new_piece("line", {"a": list(a), "b": list(b)}, [0.0, 1.0], index, component)
@@ -42,11 +42,11 @@ def polygon_pieces(boundary: Boundary, index: int, component: int) -> list[Curve
 
 
 def primitive(boundary: Boundary, index: int, component: int, kind: str) -> CurvePiece:
-    """Çember/elipsin tam halkasını normalize koordinatlarda uydurur.
+    """Fits the full ring of a circle/ellipse in normalized coordinates.
 
-    Çemberde radyal geometrik artık, elipste radyal ölçekli başlangıç artığı
-    minimize edilir. Kabul kararı bu artığa değil bağımsız geometrik denetime
-    dayanır. Elips olmayan genel konikler bu sürümde aday değildir.
+    For the circle the radial geometric residual is minimised, for the ellipse a
+    radially scaled initial residual. The acceptance decision does not rely on this
+    residual but on an independent geometric check. General non-ellipse conics are not candidates in this version.
     """
     points = (sample_boundaries([boundary], 512) - 500) / 500
     center = points.mean(axis=0)
@@ -54,7 +54,7 @@ def primitive(boundary: Boundary, index: int, component: int, kind: str) -> Curv
         initial = [*center, np.mean(np.linalg.norm(points - center, axis=1))]
 
         def residual(p: np.ndarray) -> np.ndarray:
-            """Normalize çember radyal artıklarını döndürür."""
+            """Returns the normalized circle radial residuals."""
             return np.linalg.norm(points - p[:2], axis=1) - p[2]
 
         fit = least_squares(
@@ -74,7 +74,7 @@ def primitive(boundary: Boundary, index: int, component: int, kind: str) -> Curv
         initial = [*center, *np.sqrt(np.maximum(2 * values[order], 1e-8)), angle]
 
         def residual(p: np.ndarray) -> np.ndarray:
-            """Elipsin radyal ölçekli, başlangıç için kullanılan artığını verir."""
+            """Returns the radially scaled ellipse residual used for initialisation."""
             c, s = np.cos(p[4]), np.sin(p[4])
             q = (points - p[:2]) @ np.array([[c, -s], [s, c]])
             return (np.sqrt((q[:, 0] / p[2]) ** 2 + (q[:, 1] / p[3]) ** 2) - 1) * min(p[2:4])
@@ -94,7 +94,7 @@ def primitive(boundary: Boundary, index: int, component: int, kind: str) -> Curv
             "rotation": float(fit.x[4]),
         }
     if not fit.success or not np.isfinite(fit.x).all():
-        raise ValueError(f"{kind} uydurma yakınsamadı: {fit.message}")
+        raise ValueError(f"{kind} fit did not converge: {fit.message}")
     singular = np.linalg.svd(fit.jac, compute_uv=False)
     condition = float(singular[0] / singular[-1]) if singular[-1] > 1e-14 else None
     params["direction"] = -1 if boundary.kind == "outer" else 1
@@ -117,11 +117,11 @@ def bezier_pieces(
     mixed: bool = False,
     cancel: Event | None = None,
 ) -> list[CurvePiece]:
-    """Kiriş parametreli kübik en küçük kareleri uyarlamalı bölmeyle uygular.
+    """Applies chord-parametrised cubic least squares with adaptive subdivision.
 
-    Uçlar sabittir (C0). Maksimum örnek artığı hedefi aşarsa zincir ortadan
-    bölünür; en fazla 2048 parça üretilir. C1 sürekliliği zorlanmaz; raporlanır.
-    Bu yerel sezgiseldir, küresel en az parça çözümü değildir.
+    Endpoints are fixed (C0). If the maximum sample residual exceeds the target the
+    chain is split in the middle; at most 2048 pieces are produced. C1 continuity is not enforced; it is reported.
+    This is a local heuristic, not a global minimum-piece solution.
     """
     points = sample_boundaries([boundary], max(64, min(2048, 2 * len(boundary.vertices))))
     points = np.vstack([points, points[0]])
@@ -173,15 +173,15 @@ def bezier_pieces(
             split = len(q) // 2
             stack.extend([q[split:], q[: split + 1]])
         if len(pieces) + len(stack) > 2048:
-            raise ValueError("Bézier araması 2048 parça sınırını aştı.")
+            raise ValueError("Bézier search exceeded the 2048-piece limit.")
     return pieces
 
 
 def circle_arc(points: np.ndarray, index: int, component: int, target: float) -> CurvePiece | None:
-    """İki uçtan geçen çember merkezini orta dikme üzerinde tek değişkenle arar.
+    """Searches for the circle centre through two endpoints with one variable on the perpendicular bisector.
 
-    Noktaların açısal sırası tek yönlü olmalıdır. Uç eşitliği yapısaldır;
-    iç noktaların radyal artığı yalnızca aday üretiminde kullanılır.
+    The angular order of the points must be monotone. Endpoint equality is structural;
+    the radial residual of the interior points is only used for candidate generation.
     """
     a, b = points[0], points[-1]
     length = np.linalg.norm(b - a)
@@ -203,10 +203,10 @@ def circle_arc(points: np.ndarray, index: int, component: int, target: float) ->
     half = length / 2
 
     def residual(value: float) -> np.ndarray:
-        """Uçlardan geçen çembere geometrik radyal uzaklığı döndürür."""
+        """Returns the geometric radial distance to the circle through the endpoints."""
         return np.linalg.norm(q - value * normal, axis=1) - np.hypot(half, value)
 
-    # Tek değişkenli sönümlü Gauss-Newton; türev analitiktir.
+    # Single-variable damped Gauss-Newton; the derivative is analytic.
     offset, current = initial, residual(initial)
     cost = float(current @ current)
     for _ in range(30):
@@ -236,7 +236,7 @@ def circle_arc(points: np.ndarray, index: int, component: int, target: float) ->
     if np.any(direction * np.diff(angles) < -1e-9) or abs(angles[-1] - angles[0]) > 2 * np.pi:
         return None
     bulge = float(np.tan((angles[-1] - angles[0]) / 4))
-    # Büyük yaylar bölünür; pozitif ağırlık ve kararlı küçük yay sözleşmesi korunur.
+    # Large arcs are split; the positive-weight and stable small-arc contract is preserved.
     if not 1e-6 < abs(bulge) < 0.9:
         return None
     return new_piece(
@@ -249,11 +249,11 @@ def circle_arc(points: np.ndarray, index: int, component: int, target: float) ->
 
 
 def ellipse_arc(points: np.ndarray, index: int, component: int, target: float) -> CurvePiece | None:
-    """Sabit uçlu eliptik rasyonel kuadratiği sınırlı ağırlık aramasıyla önerir.
+    """Proposes a fixed-endpoint elliptic rational quadratic via a bounded weight search.
 
-    Kiriş parametreleri sabittir; ağırlık için tek değişkenli sınırlı arama,
-    orta kontrol için doğrusal en küçük kareler kullanılır. Bu geometrik optimum
-    veya hata kanıtı değildir; aday ayrıca bütün sınır denetiminden geçer.
+    Chord parameters are fixed; a bounded single-variable search is used for the weight
+    and linear least squares for the middle control. This is not a geometric optimum
+    or an error proof; the candidate also goes through the full boundary check.
     """
     lengths = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(points, axis=0), axis=1))]
     if lengths[-1] < 1e-6 or np.linalg.norm(points[-1] - points[0]) < 1e-6:
@@ -262,7 +262,7 @@ def ellipse_arc(points: np.ndarray, index: int, component: int, target: float) -
     a, b = points[0], points[-1]
 
     def fit_weight(w: float) -> tuple[float, np.ndarray]:
-        """Verilen pozitif ağırlıkta orta kontrolü ve kare artık toplamını verir."""
+        """Returns the middle control and sum of squared residuals at the given positive weight."""
         middle = 2 * w * u * (1 - u)
         denominator = (1 - u) ** 2 + middle + u**2
         rhs = denominator[:, None] * points - (1 - u[:, None]) ** 2 * a - u[:, None] ** 2 * b
@@ -270,7 +270,7 @@ def ellipse_arc(points: np.ndarray, index: int, component: int, target: float) -
         residual = (rhs - middle[:, None] * control) / denominator[:, None]
         return float(np.sum(residual**2)), control
 
-    # Ağırlık, üç düzeyli vektörel ızgara aramasıyla seçilir (çözünürlük ~8e-4).
+    # The weight is chosen by a three-level vectorised grid search (resolution ~8e-4).
     low, high = 0.15, 0.98
     base = (1 - u) * u
     for _ in range(3):
@@ -307,10 +307,10 @@ def ellipse_arc(points: np.ndarray, index: int, component: int, target: float) -
 
 
 def spline_piece(boundary: Boundary, index: int, component: int, count: int) -> CurvePiece:
-    """Eşit yay örneklerinde periyodik kübik interpolasyon adayı üretir.
+    """Produces a periodic cubic interpolation candidate at equal arc-length samples.
 
-    Düğüm sayısı sınırlı arama tarafından seçilir; interpolasyon tolerans
-    garantisi değildir. Tüm eğri bağımsız hata/topoloji denetiminden geçer.
+    The knot count is chosen by a bounded search; interpolation is not a tolerance
+    guarantee. The whole curve goes through the independent error/topology check.
     """
     q = sample_boundaries([boundary], count)
     q = np.vstack([q, q[0]])
@@ -325,7 +325,7 @@ def spline_piece(boundary: Boundary, index: int, component: int, count: int) -> 
 
 
 def fourier_piece(boundary: Boundary, index: int, component: int, order: int) -> CurvePiece:
-    """Kapalı halkaya eşit yay parametresinde sınırlı Fourier serisi uydurur."""
+    """Fits a bounded Fourier series to a closed ring at equal arc-length parameter."""
     count = max(256, 8 * order)
     q = sample_boundaries([boundary], count)
     t = np.linspace(0, 2 * np.pi, count, endpoint=False)
@@ -335,7 +335,7 @@ def fourier_piece(boundary: Boundary, index: int, component: int, order: int) ->
     )
     coefficients, _, rank, singular = np.linalg.lstsq(matrix, q, rcond=None)
     if rank != 2 * order + 1:
-        raise ValueError("Fourier tasarım matrisi sayısal tekil.")
+        raise ValueError("Fourier design matrix is numerically singular.")
     piece = new_piece(
         "fourier",
         {
@@ -361,7 +361,7 @@ def certify_selection(
     cancel: Event | None = None,
     cost_key: str = "score_bits",
 ) -> str:
-    """Seçimi sertifikayla açıklar; sıkı modda belirsiz adayı reddedip yeniden seçer."""
+    """Explains the selection with the certificate; in strict mode rejects an undetermined candidate and reselects."""
     while True:
         checkpoint(cancel)
         selected_id = select_candidate(candidates, config.preference, config.tolerance, cost_key)
@@ -384,16 +384,16 @@ def certify_selection(
         if config.certificate_mode != "strict" or proof["status"] == "proven":
             return selected_id
         selected.accepted = False
-        selected.reasons.append("Sıkı mod: hata/topoloji sertifikası kanıtlanamadı.")
+        selected.reasons.append("Strict mode: error/topology certificate could not be proven.")
 
 
 def select_candidate(
     candidates: list[Candidate], preference: str, epsilon: float, cost_key: str = "score_bits"
 ) -> str:
-    """Kabul edilmiş modellerin Pareto kümesinden belgeli tercihle seçim yapar."""
+    """Selects from the Pareto set of accepted models by documented preference."""
     valid = [c for c in candidates if c.accepted]
     if not valid:
-        raise ValueError("Hata ve topoloji koşullarını sağlayan aday bulunamadı.")
+        raise ValueError("No candidate satisfies the error and topology conditions.")
     for c in candidates:
         c.pareto = c.accepted and not any(
             other.complexity[cost_key] <= c.complexity[cost_key]
@@ -434,9 +434,9 @@ def fit_models(
     progress: Callable[[str], None] | None = None,
     plane: float = 1000.0,
 ) -> tuple[list[Candidate], str]:
-    """Sınırlı aile/ölçek taramasını yürütür; kesin modeli güvenli geri dönüş tutar.
+    """Runs the bounded family/scale sweep; keeps the exact model as a safe fallback.
 
-    plane çalışma düzleminin kenarıdır; yalnızca mdl_v1 kod uzunluğunu etkiler.
+    plane is the side of the working plane; it only affects the mdl_v1 code length.
     """
     candidates = []
     epsilon = config.tolerance
@@ -460,10 +460,10 @@ def fit_models(
         started: float,
         witness: dict | None = None,
     ) -> None:
-        """Adayı ölçüp hata ve topoloji koşullarıyla kabul veya ret eder."""
+        """Measures a candidate and accepts or rejects it by the error and topology conditions."""
         checkpoint(cancel)
         if progress:
-            progress(f"Aday değerlendiriliyor: {name}")
+            progress(f"Evaluating candidate: {name}")
         candidate = Candidate(name, family, pieces)
         if witness is not None:
             candidate.metrics["topology_witness"] = witness
@@ -479,7 +479,7 @@ def fit_models(
                 workers=config.evaluation_workers,
             )
             if candidate.metrics["hausdorff_upper_bound"] > epsilon + 1e-9:
-                candidate.reasons.append("Geometrik hata üst sınırı kullanıcı toleransını aşıyor.")
+                candidate.reasons.append("Geometric error upper bound exceeds the user tolerance.")
             candidate.accepted = not candidate.reasons
         except (ValueError, shapely_error()) as error:
             candidate.reasons.append(str(error))
@@ -489,8 +489,8 @@ def fit_models(
     started = time.perf_counter()
     exact = [p for i, b in enumerate(boundaries) for p in polygon_pieces(b, i, components[i])]
     add("exact", exact, "exact", started)
-    # Piksel sınırlarında köşesel temas nedeniyle GEOS geçersiz halkalar olabilir.
-    # Kesin model bu durumda da kayıpsızdır; yaklaşım güvenli biçimde reddedilir.
+    # Pixel boundaries can give GEOS-invalid rings because of corner contacts.
+    # The exact model is lossless in that case too; the approximation is safely rejected.
     candidates[0].accepted = True
     candidates[0].reasons = []
     candidates[0].metrics["topology"]["reference_exact_identity"] = True
@@ -503,7 +503,7 @@ def fit_models(
     if epsilon == 0 or config.family == "exact":
         candidates[0].pareto = True
         if progress:
-            progress("Model seçimi ve bağımsız sertifika denetimi…")
+            progress("Model selection and independent certificate check…")
         return candidates, certify_selection(candidates, boundaries, config, cancel)
     schedules = [("polygon", factor) for factor in (0.25, 0.55, 0.85)]
     if config.family != "polygon":
@@ -559,8 +559,8 @@ def fit_models(
                 add(family, pieces, name, started, witness)
                 continue
             if family == "minlink":
-                # Yerel tolerans, hızlı ölçümün h/2 örnekleme payından türetilir;
-                # halkalar birlikte, temas ve açıklık kısıtlarıyla çözülür.
+                # The local tolerance is derived from the h/2 sampling margin of the fast measurement;
+                # rings are solved jointly with contact and clearance constraints.
                 simplified, record = min_link_boundaries(
                     boundaries, epsilon - spacing / 2 - 1e-6, int(factor)
                 )
@@ -572,8 +572,8 @@ def fit_models(
                 add(family, pieces, name, started)
                 continue
             if family == "linearc":
-                # Düğüm ölçütü τ; yayın düzleştirme payı δ hem ölçülen uzaklığa hem
-                # üst sınıra girdiği için 2δ ayrıca düşülür. Halkalar ayrı çözülür.
+                # Node criterion τ; the arc flattening margin δ enters both the measured distance and
+                # the upper bound, so 2δ is subtracted separately. Rings are solved separately.
                 pieces, record = min_piece_boundaries(
                     boundaries, epsilon - spacing / 2 - 2 * delta - 1e-6, components
                 )
@@ -617,14 +617,14 @@ def fit_models(
                     family,
                     [],
                     {"elapsed_seconds": time.perf_counter() - started},
-                    reasons=[f"Sayısal uydurma başarısız: {error}"],
+                    reasons=[f"Numerical fit failed: {error}"],
                 )
             )
     if config.search_strategy == "annealing" and config.family in {"auto", "adaptive"}:
         cache = {}
 
         def objective(parameters: np.ndarray) -> float:
-            """Sınırlı köşe/eşik alanında bütçeli stokastik öneriler üretir; optimum kanıtı değildir."""
+            """Produces budgeted stochastic proposals in a bounded vertex/threshold domain; not a proof of optimality."""
             checkpoint(cancel)
             key = (round(float(parameters[0]), 3), round(float(parameters[1]), 4))
             if key in cache:
@@ -662,7 +662,7 @@ def fit_models(
                         "adaptive",
                         [],
                         {"elapsed_seconds": time.perf_counter() - started},
-                        reasons=[f"Tavlama önerisi üretilemedi: {error}"],
+                        reasons=[f"Could not produce annealing proposal: {error}"],
                     )
                 )
                 value = 1e12
@@ -683,7 +683,7 @@ def fit_models(
             x0=np.array([45.0, 0.72]),
         )
     if config.family == "auto":
-        # Her halka için en ucuz geçerli parçalar seçilir; birleşim tekrar ölçülür.
+        # For each ring the cheapest valid pieces are chosen; the union is measured again.
         pieces = []
         for i in range(len(boundaries)):
             options = []
@@ -696,13 +696,13 @@ def fit_models(
             pieces.extend(copy.deepcopy(min(options, key=lambda pair: pair[0])[1]))
         add("hybrid", pieces, "hybrid", time.perf_counter())
     if progress:
-        progress("Pareto seçimi ve bağımsız sertifika denetimi…")
+        progress("Pareto selection and independent certificate check…")
     selected = certify_selection(candidates, boundaries, config, cancel)
     return candidates, selected
 
 
 def shapely_error() -> type[Exception]:
-    """GEOS sayısal geometri hatasının türünü döndürür."""
+    """Returns the kind of GEOS numerical geometry error."""
     from shapely.errors import GEOSException
 
     return GEOSException

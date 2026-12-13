@@ -1,4 +1,4 @@
-"""CAD dosyası ve denklem eşleme kaydını doğrulayıp birlikte güvenle yayımlar."""
+"""Validates a CAD file and its equation mapping record and publishes them safely together."""
 
 import hashlib
 import importlib.util
@@ -19,7 +19,7 @@ CAD_FORMATS = ("dxf", "step", "iges")
 
 
 def available_formats() -> dict[str, bool]:
-    """Ağır CAD kütüphanelerini yüklemeden kurulmuş biçim desteğini sorgular."""
+    """Queries installed format support without loading heavy CAD libraries."""
     return {
         "dxf": importlib.util.find_spec("ezdxf") is not None,
         "step": importlib.util.find_spec("OCP") is not None,
@@ -30,17 +30,17 @@ def available_formats() -> dict[str, bool]:
 def export_cad(
     result: AnalysisResult, path: str | Path, kind: str, options: CadOptions | None = None
 ) -> Path:
-    """Gerçek CAD dosyasını yeniden açar; CAD+JSON çifti başarısızsa hedefleri korur.
+    """Reopens the real CAD file; preserves the targets if the CAD+JSON pair fails.
 
-    Eşlik eden .cad.json denklemleri, asıl katsayı/aralıkları, fiziksel eşlemeyi,
-    kaynak ve aktarım denetimlerinin ayrı kapsamlarını içerir. OCCT birim ayarları
-    süreç genelinde olduğundan bütün CAD işlemi tek kilit altında yürütülür.
+    The accompanying .cad.json holds the equations, original coefficients/intervals,
+    the physical mapping and the separate scopes of the source and transfer checks. OCCT
+    unit settings are process-wide, so the whole CAD operation runs under a single lock.
     """
     if kind not in CAD_FORMATS:
-        raise ValueError("CAD biçimi dxf, step veya iges olmalıdır.")
+        raise ValueError("CAD format must be dxf, step or iges.")
     if not available_formats()[kind]:
         raise ValueError(
-            "CAD desteği kurulu değil. install_cad_windows.cmd ile CAD eklentisini kurun; teknik kurulum: pip install -e '.[cad]'."
+            "CAD support is not installed. Install the CAD add-on with install_cad_windows.cmd; technical install: pip install -e '.[cad]'."
         )
     options = options or CadOptions()
     path = Path(path)
@@ -62,7 +62,7 @@ def export_cad(
             mapping = write_occt(curves, temp, kind, options, reference)
             rings, reader = read_occt(temp, kind, options)
         if not temp.is_file() or not temp.stat().st_size:
-            raise OSError("CAD dosyası boş.")
+            raise OSError("CAD file is empty.")
         validation = validate_roundtrip(reference, rings, options, reader["max_join_gap"])
         proof = result.selected.metrics.get("certification", {})
         source_upper = (
@@ -135,7 +135,7 @@ def export_cad(
             json.loads(meta.read_text(encoding="utf8"))["cad_sha256"]
             != hashlib.sha256(temp.read_bytes()).hexdigest()
         ):
-            raise ValueError("CAD eşleme kaydı hash doğrulamasını geçemedi.")
+            raise ValueError("CAD mapping record failed hash validation.")
         targets = [(temp, path), (meta, sidecar)]
         backups = {}
         for _, target in targets:

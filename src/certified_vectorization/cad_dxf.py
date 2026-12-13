@@ -1,7 +1,7 @@
-"""DXF R2013 yerel eğrileri, sınır grupları ve parametrik NURBS aktarımı.
+"""DXF R2013 export of native curves, boundary groups and parametric NURBS.
 
-Yalnızca CAD işlemi sırasında ezdxf yüklenir. SPLINE katsayıları, düğümler ve
-pozitif rasyonel ağırlıklar korunur. Bu aktarım yerel sketch kısıt ağı üretmez.
+ezdxf is loaded only during CAD operations. SPLINE coefficients, knots and
+positive rational weights are preserved. This export creates no native sketch constraint network.
 """
 
 import json
@@ -17,7 +17,7 @@ APPID = "SD_EQUATIONS"
 
 
 def write_dxf(curves: list[CadCurve], path: Path, options: CadOptions) -> list[dict]:
-    """Gerçek DXF dosyasını üretir; her nesneyi model parçasına XDATA ile bağlar."""
+    """Writes a real DXF file; links each entity to its model piece via XDATA."""
     import ezdxf
 
     doc = ezdxf.new("R2013")
@@ -70,7 +70,7 @@ def write_dxf(curves: list[CadCurve], path: Path, options: CadOptions) -> list[d
                 points[:-1] if closed else points, close=closed, dxfattribs=attrs
             )
         else:
-            raise ValueError(f"DXF için bilinmeyen CAD türü: {c.kind}")
+            raise ValueError(f"Unknown CAD kind for DXF: {c.kind}")
         tag = {
             "piece": c.source_piece,
             "boundary": c.boundary_id,
@@ -89,7 +89,7 @@ def write_dxf(curves: list[CadCurve], path: Path, options: CadOptions) -> list[d
 
 
 def _entity_points(entity, tolerance: float) -> np.ndarray:
-    """CAD dosyasından okunan yerel geometriyi aynı fiziksel birimde kapsar."""
+    """Covers native geometry read from the CAD file in the same physical unit."""
     kind = entity.dxftype()
     p = entity.dxf
     if kind == "LINE":
@@ -120,29 +120,29 @@ def _entity_points(entity, tolerance: float) -> np.ndarray:
         minor = np.cross(np.array(p.extrusion), major) * p.ratio
         radius = np.linalg.norm(major)
     else:
-        raise ValueError(f"Beklenmeyen DXF geometri türü: {kind}")
+        raise ValueError(f"Unexpected DXF geometry type: {kind}")
     count = max(4, math.ceil(width * math.sqrt(radius / (8 * tolerance))))
     if count > 200000:
-        raise ValueError("DXF konik değerlendirmesi nokta sınırını aşıyor.")
+        raise ValueError("DXF conic evaluation exceeds the point limit.")
     t = np.linspace(a, a + width, count + 1)
     return np.array(p.center) + np.cos(t[:, None]) * major + np.sin(t[:, None]) * minor
 
 
 def read_dxf(path: Path, options: CadOptions) -> tuple[list[np.ndarray], dict]:
-    """DXF'yi gerçek okuyucuyla tekrar açar; grup, birim ve sonlu geometriyi denetler."""
+    """Reopens the DXF with the real reader; checks groups, units and finite geometry."""
     import ezdxf
 
     doc = ezdxf.readfile(path)
     auditor = doc.audit()
     if auditor.has_errors:
-        raise ValueError("DXF yapısal denetimi başarısız: " + str(auditor.errors[:3]))
+        raise ValueError("DXF structural audit failed: " + str(auditor.errors[:3]))
     if doc.units != DXF_UNITS[options.unit]:
-        raise ValueError("DXF fiziksel birimi korunmadı.")
+        raise ValueError("DXF physical unit was not preserved.")
     grouped = {}
     count = 0
     for e in doc.modelspace():
         if not e.has_xdata(APPID):
-            raise ValueError("DXF parça eşleme bilgisi eksik.")
+            raise ValueError("DXF piece mapping data is missing.")
         tag = json.loads(e.get_xdata(APPID)[0].value)
         q = _entity_points(e, options.tolerance / 8)
         if tag["reversed"]:
@@ -156,7 +156,7 @@ def read_dxf(path: Path, options: CadOptions) -> tuple[list[np.ndarray], dict]:
         for a, b in zip(parts, parts[1:] + parts[:1], strict=True):
             gap = max(gap, float(np.linalg.norm(a[-1] - b[0])))
         if gap > options.tolerance / 8:
-            raise ValueError("DXF parça birleşimleri açıldı.")
+            raise ValueError("DXF piece joins opened up.")
         rings.append(np.vstack([*[q[:-1] for q in parts], parts[-1][-1]]))
     return rings, {
         "reader": "ezdxf",

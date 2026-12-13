@@ -1,4 +1,4 @@
-"""Yapay birim fikstürleri; bu kayıtlar gerçek insan pilotu sonucu değildir."""
+"""Synthetic unit fixtures; these records are not real human pilot results."""
 
 import copy
 import csv
@@ -27,7 +27,7 @@ ROOT = Path(__file__).parents[1]
 
 
 def trial(**updates):
-    """Sadece test için kalite koşullarını sağlayan ölçüm fikstürü kurar."""
+    """Builds a test-only measurement fixture that satisfies the quality conditions."""
     values = dict(
         participant="UNIT-TEST",
         product="FreeCAD",
@@ -114,7 +114,7 @@ def test_ambiguous_order_and_different_tasks_are_not_pooled():
     assert summary["excluded_pairs"][0]["reason"] == "ambiguous_order"
     assert summary["by_product"][0]["task"] == "edit"
     assert summary["by_product"][0]["median_seconds_delta"] == 20
-    with pytest.raises(ValueError, match="çift kayıt"):
+    with pytest.raises(ValueError, match="Duplicate record"):
         PilotStudy(trials=[trial(), trial()]).validate()
 
 
@@ -127,7 +127,7 @@ def test_study_save_reopen_schema_and_atomic_failure_preserve_previous(tmp_path,
     previous = path.read_bytes()
 
     def fail(*args):
-        raise OSError("Test yazma hatası")
+        raise OSError("Test write error")
 
     monkeypatch.setattr("certified_vectorization.pilot.os.replace", fail)
     with pytest.raises(OSError):
@@ -159,7 +159,7 @@ def test_empty_export_and_formula_html_escaping_and_evidence_hash(tmp_path):
     assert row["participant"] == "'=2+3"
     text = paths[2].read_text(encoding="utf8")
     assert "<script>" not in text and "&lt;script&gt;" in text
-    assert "İnsan katılımcı: 0" in text
+    assert "Human participants: 0" in text
 
 
 def test_research_report_distinguishes_references_and_certificates(tmp_path):
@@ -169,7 +169,7 @@ def test_research_report_distinguishes_references_and_certificates(tmp_path):
     assert comparison_data([circle, ring])["same_reference"] is False
     paths = export_comparison([circle, ring], tmp_path)
     text = paths[1].read_text(encoding="utf8")
-    assert "Referans sınırları farklı" in text and "Sertifika U" in text and "Sayısal U" in text
+    assert "Reference boundaries differ" in text and "Certificate U" in text and "Numerical U" in text
     assert len(json.loads(paths[0].read_text())["projects"][0]["candidates"]) == len(
         circle.candidates
     )

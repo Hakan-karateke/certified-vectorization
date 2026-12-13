@@ -1,4 +1,4 @@
-"""Aynı veya farklı projelerin hata/karmaşıklık sonuçlarını kaynaklarıyla raporlar."""
+"""Reports error/complexity results of the same or different projects with their sources."""
 
 import hashlib
 import html
@@ -12,9 +12,9 @@ from .project import load_project
 
 
 def comparison_data(results: list[AnalysisResult]) -> dict:
-    """Adayların kayıtlı ölçümlerini taşır; farklı referansları sıralamaya sokmaz."""
+    """Carries the candidates' stored metrics; never ranks across different references."""
     if not results or len(results) > 32:
-        raise ValueError("Karşılaştırma için 1–32 proje seçin.")
+        raise ValueError("Select 1–32 projects to compare.")
     projects = []
     for result in results:
         reference = json.dumps(
@@ -54,7 +54,7 @@ def comparison_data(results: list[AnalysisResult]) -> dict:
 
 
 def export_comparison(results: list[AnalysisResult], directory: str | Path) -> list[Path]:
-    """JSON ve HTML aday tablosu üretir; kabul edilmeyen adayları gizlemez."""
+    """Produces JSON and HTML candidate tables; does not hide rejected candidates."""
     directory = Path(directory)
     data = comparison_data(results)
     paths = [
@@ -63,11 +63,11 @@ def export_comparison(results: list[AnalysisResult], directory: str | Path) -> l
             json.dumps(data, ensure_ascii=False, allow_nan=False, indent=2),
         )
     ]
-    body = "<p>Ölçümler çalışma koordinatlarındadır (varsayılan ayarda kaynak pikseli). Örneklenmiş H, float64 üst tahmini ve doğrulanmış sertifika U ayrı sütunlardır. İdeal nesne hatası değildir. Bit maliyeti sabit64 model kodlamasıdır; CAD dosya/kenar maliyeti farklıdır. Sonuç yalnız incelenen adaylar kapsamındadır.</p>"
+    body = "<p>Metrics are in working coordinates (source pixels by default). Sampled H, the float64 upper estimate and the verified certificate U are separate columns. None of them is the error with respect to the ideal object. The bit cost is the fixed64 model encoding; CAD file/edge cost differs. Results apply only to the examined candidates.</p>"
     if not data["same_reference"]:
-        body += "<p><strong>Referans sınırları farklı: projeler arasında en iyi model sıralaması yapılmaz.</strong></p>"
+        body += "<p><strong>Reference boundaries differ: no best-model ranking is made across projects.</strong></p>"
     for index, project in enumerate(data["projects"], 1):
-        body += f"<h2>Proje {index} · ε={project['config']['tolerance']}</h2><p>Referans SHA-256: {project['reference_sha256']}</p>"
+        body += f"<h2>Project {index} · ε={project['config']['tolerance']}</h2><p>Reference SHA-256: {project['reference_sha256']}</p>"
         rows = []
         for c in project["candidates"]:
             metrics, cost = c["metrics"], c["complexity"]
@@ -75,8 +75,8 @@ def export_comparison(results: list[AnalysisResult], directory: str | Path) -> l
             rows.append(
                 [
                     c["id"],
-                    "Seçili" if c["selected"] else "",
-                    "Kabul" if c["accepted"] else "Ret",
+                    "Selected" if c["selected"] else "",
+                    "Accepted" if c["accepted"] else "Rejected",
                     cost.get("piece_count"),
                     cost.get("free_parameters_upper"),
                     cost.get("control_points"),
@@ -94,41 +94,41 @@ def export_comparison(results: list[AnalysisResult], directory: str | Path) -> l
             )
         body += _table(
             [
-                "Aday",
-                "Seçim",
-                "Durum",
-                "Parça",
-                "Parametre üst sayımı",
-                "Kontrol",
-                "Düğüm",
-                "Derece",
-                "Bit",
-                "Örnek H",
+                "Candidate",
+                "Selection",
+                "Status",
+                "Pieces",
+                "Parameter upper count",
+                "Controls",
+                "Knots",
+                "Degree",
+                "Bits",
+                "Sampled H",
                 "RMS",
-                "Sayısal U",
-                "Sertifika U",
-                "Kanıt",
+                "Numerical U",
+                "Certificate U",
+                "Proof",
                 "Pareto",
-                "Ret nedenleri",
+                "Rejection reasons",
             ],
             rows,
         )
     body += (
-        "<h2>Ayarlar ve yeniden üretim bilgileri</h2><pre>"
+        "<h2>Settings and reproduction information</h2><pre>"
         + html.escape(json.dumps(data, ensure_ascii=False, indent=2))
         + "</pre>"
     )
     paths.append(
         atomic_text(
             directory / "model-comparison.html",
-            html_page("Araştırma ve eğitim: model karşılaştırması", body),
+            html_page("Research and education: model comparison", body),
         )
     )
     return paths
 
 
 def compare_saved_projects(paths: list[str], directory: str | Path) -> list[Path]:
-    """Kayıtlı projeleri katsayılarından açar; görselden yeniden uydurma yapmaz."""
+    """Opens saved projects from their coefficients; never refits from images."""
     if not 1 <= len(paths) <= 32:
-        raise ValueError("En çok 32 proje seçin.")
+        raise ValueError("Select at most 32 projects.")
     return export_comparison([load_project(p) for p in paths], directory)

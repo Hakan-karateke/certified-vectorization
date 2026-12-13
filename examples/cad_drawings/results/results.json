@@ -24,7 +24,7 @@
     "certified_upper_bound": 0.12454873646238389,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 15.950334399996791,
     "without_dive": {
@@ -50,7 +50,7 @@
     "certified_upper_bound": 0.9867874102534251,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 19.568558900005883,
     "dxf_deviation": 9.094947017729282e-13,
@@ -67,8 +67,8 @@
     "certified_upper_bound": 1.0176416903714938,
     "topology_method": null,
     "certificate_reasons": [
-     "Sertifikal\u0131 hata \u00fcst s\u0131n\u0131r\u0131 kullan\u0131c\u0131 tolerans\u0131n\u0131 a\u015f\u0131yor.",
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Certified error upper bound exceeds the user tolerance.",
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 19.36291219998384,
     "dxf_deviation": 3.637978807091713e-12,
@@ -124,7 +124,7 @@
     "certified_upper_bound": 0.2482014388492111,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 16.268067600001814,
     "without_dive": {
@@ -150,7 +150,7 @@
     "certified_upper_bound": 1.980856581573412,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 10.562716399988858,
     "dxf_deviation": 2.2737367544323206e-13,
@@ -167,7 +167,7 @@
     "certified_upper_bound": 1.9863734987587134,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 11.777833800006192,
     "dxf_deviation": 7.275957614183426e-12,
@@ -234,7 +234,7 @@
     "certified_upper_bound": 0.9860686098799085,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 7.2401984999887645,
     "dxf_deviation": 3.637978807091713e-12,
@@ -251,7 +251,7 @@
     "certified_upper_bound": 0.9868045213897058,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 7.145293600013247,
     "dxf_deviation": 3.637978807091713e-12,
@@ -326,7 +326,7 @@
     "certified_upper_bound": 1.9804823708929138,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 5.774193200020818,
     "dxf_deviation": 2.2737367544323206e-13,
@@ -343,7 +343,7 @@
     "certified_upper_bound": 1.9865641229758766,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.632783200009726,
     "dxf_deviation": 7.275957614183426e-12,
@@ -415,7 +415,7 @@
     "certified_upper_bound": 0.9888865676399611,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 15.197941200021887,
     "dxf_deviation": 1.8189894035458565e-12,
@@ -432,7 +432,7 @@
     "certified_upper_bound": 0.9938649070329542,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 13.047525500005577,
     "dxf_deviation": 5.820766091346741e-11,
@@ -512,7 +512,7 @@
     "certified_upper_bound": 1.9820159537145945,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 10.805455499998061,
     "dxf_deviation": 3.637978807091713e-12,
@@ -529,7 +529,7 @@
     "certified_upper_bound": 1.9850359899901795,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 14.326867700001458,
     "dxf_deviation": 3.637978807091713e-12,
@@ -764,7 +764,7 @@
     "certified_upper_bound": 0.987335219390283,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 5.321347599994624,
     "dxf_deviation": 4.547473508864641e-13,
@@ -781,7 +781,7 @@
     "certified_upper_bound": 0.9872401802898425,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 5.463428999995813,
     "dxf_deviation": 9.094947017729282e-13,
@@ -856,7 +856,7 @@
     "certified_upper_bound": 1.9801378020965437,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.291635800007498,
     "dxf_deviation": 7.105427357601002e-14,
@@ -873,7 +873,7 @@
     "certified_upper_bound": 1.981418155082246,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.583615700015798,
     "dxf_deviation": 8.79296635503124e-14,
@@ -940,7 +940,7 @@
     "certified_upper_bound": 0.988631569533267,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 5.2711229999840725,
     "dxf_deviation": 2.2737367544323206e-13,
@@ -957,7 +957,7 @@
     "certified_upper_bound": 0.9904563713339942,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 5.407912800001213,
     "dxf_deviation": 2.2737367544323206e-13,
@@ -1032,7 +1032,7 @@
     "certified_upper_bound": 1.977511640990721,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.268355899985181,
     "dxf_deviation": 1.1368683772161603e-13,
@@ -1049,7 +1049,7 @@
     "certified_upper_bound": 1.9818241689320422,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.759325099992566,
     "dxf_deviation": 9.094947017729282e-13,
@@ -1116,7 +1116,7 @@
     "certified_upper_bound": 0.9884855222956193,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 3.5189508000039496,
     "dxf_deviation": 4.547473508864641e-13,
@@ -1133,7 +1133,7 @@
     "certified_upper_bound": 0.988506785023363,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.2007713000057265,
     "dxf_deviation": 4.547473508864641e-13,
@@ -1208,7 +1208,7 @@
     "certified_upper_bound": 1.9804070784506755,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 2.942843400000129,
     "dxf_deviation": 4.547473508864641e-13,
@@ -1225,7 +1225,7 @@
     "certified_upper_bound": 1.9804070784506755,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 3.1371990999905393,
     "dxf_deviation": 4.547473508864641e-13,
@@ -1292,7 +1292,7 @@
     "certified_upper_bound": 0.9830047016473041,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 3.1871947000036016,
     "dxf_deviation": 9.094947017729282e-13,
@@ -1309,7 +1309,7 @@
     "certified_upper_bound": 0.9863600894789187,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 3.3987089000002015,
     "dxf_deviation": 1.8189894035458565e-12,
@@ -1384,7 +1384,7 @@
     "certified_upper_bound": 1.980457085242845,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 2.7030408999999054,
     "dxf_deviation": 4.547473508864641e-13,
@@ -1401,7 +1401,7 @@
     "certified_upper_bound": 1.9846696585676054,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 3.1665579000255093,
     "dxf_deviation": 4.547473508864641e-13,
@@ -1468,7 +1468,7 @@
     "certified_upper_bound": 0.9857486317857517,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.906987199996365,
     "dxf_deviation": 2.2737367544323206e-13,
@@ -1485,7 +1485,7 @@
     "certified_upper_bound": 0.9860279014626325,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.950322699995013,
     "dxf_deviation": 9.094947017729282e-13,
@@ -1565,7 +1565,7 @@
     "certified_upper_bound": 1.9835184220283661,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.288062899984652,
     "dxf_deviation": 1.7053025658242404e-13,
@@ -1582,7 +1582,7 @@
     "certified_upper_bound": 1.9857220068720134,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.363380399998277,
     "dxf_deviation": 9.094947017729282e-13,
@@ -1649,7 +1649,7 @@
     "certified_upper_bound": 0.984707048104411,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 24.019215599983,
     "dxf_deviation": 3.637978807091713e-12,
@@ -1666,7 +1666,7 @@
     "certified_upper_bound": 0.9905022474474883,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 24.261154900013935,
     "dxf_deviation": 2.9103830456733704e-11,
@@ -1741,7 +1741,7 @@
     "certified_upper_bound": 1.9837129497844233,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 16.880990899982862,
     "dxf_deviation": 9.094947017729282e-13,
@@ -1758,7 +1758,7 @@
     "certified_upper_bound": 1.9849011808965702,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 20.932073200005107,
     "dxf_deviation": 3.637978807091713e-12,
@@ -1825,7 +1825,7 @@
     "certified_upper_bound": 0.986606119952985,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 8.10207329998957,
     "dxf_deviation": 1.4210854715202004e-13,
@@ -1842,7 +1842,7 @@
     "certified_upper_bound": 0.9869983342471578,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 8.681641000002855,
     "dxf_deviation": 9.094947017729282e-13,
@@ -1922,7 +1922,7 @@
     "certified_upper_bound": 1.9809802347197258,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.010227799997665,
     "dxf_deviation": 1.4210854715202004e-13,
@@ -1939,7 +1939,7 @@
     "certified_upper_bound": 1.9861433709804446,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.324132100009592,
     "dxf_deviation": 3.637978807091713e-12,
@@ -2011,7 +2011,7 @@
     "certified_upper_bound": 0.985342910439807,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 5.994274700002279,
     "dxf_deviation": 1.1790568521519162e-13,
@@ -2028,7 +2028,7 @@
     "certified_upper_bound": 0.986061147907375,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 7.611099300003843,
     "dxf_deviation": 1.8189894035458565e-12,
@@ -2108,7 +2108,7 @@
     "certified_upper_bound": 1.980064152578019,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.9811288000200875,
     "dxf_deviation": 1.305622276959184e-13,
@@ -2125,7 +2125,7 @@
     "certified_upper_bound": 1.9827214756813965,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 5.420463400019798,
     "dxf_deviation": 9.094947017729282e-13,
@@ -2192,7 +2192,7 @@
     "certified_upper_bound": 0.9817630211548581,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 8.11571179999737,
     "dxf_deviation": 9.094947017729282e-13,
@@ -2209,7 +2209,7 @@
     "certified_upper_bound": 0.9869659919145075,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 8.213949699973455,
     "dxf_deviation": 1.1641532182693481e-10,
@@ -2246,7 +2246,7 @@
     "certified_upper_bound": 1.72796833776608,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 11.558705900009954
    }
@@ -2293,7 +2293,7 @@
     "certified_upper_bound": 1.98444568180743,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.860885700007202,
     "dxf_deviation": 2.2737367544323206e-13,
@@ -2310,7 +2310,7 @@
     "certified_upper_bound": 1.986270534098093,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.205642699991586,
     "dxf_deviation": 4.547473508864641e-13,
@@ -2377,7 +2377,7 @@
     "certified_upper_bound": 0.9841623528115299,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.375728499988327,
     "dxf_deviation": 1.1368683772161603e-13,
@@ -2394,7 +2394,7 @@
     "certified_upper_bound": 0.9861222421426773,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.601583699986804,
     "dxf_deviation": 9.094947017729282e-13,
@@ -2469,7 +2469,7 @@
     "certified_upper_bound": 1.978257351207472,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.2146184000012,
     "dxf_deviation": 1.1368683772161603e-13,
@@ -2486,7 +2486,7 @@
     "certified_upper_bound": 1.9838829721106077,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 4.690041099995142,
     "dxf_deviation": 1.1368683772161603e-13,
@@ -2908,7 +2908,7 @@
     "certified_upper_bound": 0.9885385741027396,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 11.928273099998478,
     "dxf_deviation": 9.094947017729282e-13,
@@ -2925,7 +2925,7 @@
     "certified_upper_bound": 0.9872593748566738,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 10.332725700020092,
     "dxf_deviation": 3.637978807091713e-12,
@@ -3005,7 +3005,7 @@
     "certified_upper_bound": 1.980801503506106,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 7.099617399973795,
     "dxf_deviation": 4.547473508864641e-13,
@@ -3022,7 +3022,7 @@
     "certified_upper_bound": 1.9845055867360542,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 7.997111999982735,
     "dxf_deviation": 3.637978807091713e-12,
@@ -3089,7 +3089,7 @@
     "certified_upper_bound": 0.9886208734056242,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 7.192844899982447,
     "dxf_deviation": 1.8189894035458565e-12,
@@ -3106,7 +3106,7 @@
     "certified_upper_bound": 0.9875687828671804,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 7.113087599980645,
     "dxf_deviation": 1.4551915228366852e-11,
@@ -3143,7 +3143,7 @@
     "certified_upper_bound": 31.675711978097222,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 10.33542459999444
    }
@@ -3190,7 +3190,7 @@
     "certified_upper_bound": 1.9818312224725358,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 5.916595199989388,
     "dxf_deviation": 2.2737367544323206e-13,
@@ -3207,7 +3207,7 @@
     "certified_upper_bound": 1.9842535428015209,
     "topology_method": null,
     "certificate_reasons": [
-     "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
     ],
     "certify_seconds": 6.5369499000080395,
     "dxf_deviation": 2.2737367544323206e-13,

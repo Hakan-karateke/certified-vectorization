@@ -162,7 +162,7 @@
       }
     ],
     "equations": [
-      "r(t)=sum c_i N_(i,3)(t); c=[[358.4748711340206, 772.9078608247423], [479.4637334315171, 810.5152798232693], [621.6701951399116, 785.0310198821797], [705.8554860088366, 723.3606406480118], [772.9078608247421, 641.5264175257732], [810.5130706921944, 520.5336892488955], [785.0398564064801, 378.338825478645], [723.3275036818852, 294.1110088365244], [641.6501288659794, 227.2171391752577], [520.0719808541975, 189.02043446244483], [380.0619477172313, 216.70112297496317], [293.6802282768778, 276.17507363770255], [227.21713917525776, 358.59858247422676], [189.4512150220913, 479.43059646539024], [214.97800073637703, 621.6790316642121], [276.6367820324006, 705.8532768777616], [358.4748711340206, 772.9078608247423], [479.4637334315171, 810.5152798232693], [621.6701951399116, 785.0310198821797]]; knots=[-0.1875, -0.125, -0.0625, 0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0, 1.0625, 1.125, 1.1875]; 0<=t<=1; yön 0 -> 1"
+      "r(t)=sum c_i N_(i,3)(t); c=[[358.4748711340206, 772.9078608247423], [479.4637334315171, 810.5152798232693], [621.6701951399116, 785.0310198821797], [705.8554860088366, 723.3606406480118], [772.9078608247421, 641.5264175257732], [810.5130706921944, 520.5336892488955], [785.0398564064801, 378.338825478645], [723.3275036818852, 294.1110088365244], [641.6501288659794, 227.2171391752577], [520.0719808541975, 189.02043446244483], [380.0619477172313, 216.70112297496317], [293.6802282768778, 276.17507363770255], [227.21713917525776, 358.59858247422676], [189.4512150220913, 479.43059646539024], [214.97800073637703, 621.6790316642121], [276.6367820324006, 705.8532768777616], [358.4748711340206, 772.9078608247423], [479.4637334315171, 810.5152798232693], [621.6701951399116, 785.0310198821797]]; knots=[-0.1875, -0.125, -0.0625, 0.0, 0.0625, 0.125, 0.1875, 0.25, 0.3125, 0.375, 0.4375, 0.5, 0.5625, 0.625, 0.6875, 0.75, 0.8125, 0.875, 0.9375, 1.0, 1.0625, 1.125, 1.1875]; 0<=t<=1; direction 0 -> 1"
     ],
     "complexity": {
       "score_bits": 4104,
@@ -173,10 +173,10 @@
       "control_points": 19,
       "knots": 23,
       "max_degree": 3,
-      "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+      "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
       "interval_constraints": 1,
       "encoding": "fixed64_v1",
-      "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+      "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
     },
     "metrics": {
       "sampled_hausdorff": 1.5472087438994717,
@@ -278,7 +278,7 @@
       0,
       1000
     ],
-    "coordinate_convention": "x sağa, y yukarı; piksel (r,c) = [c,c+1] × [999-r,1000-r]",
+    "coordinate_convention": "x right, y up; pixel (r,c) = [c,c+1] × [999-r,1000-r]",
     "foreground_pixels": 282790,
     "resampling": "threshold_then_nearest",
     "threshold_method": "global_inclusive",
@@ -491,7 +491,7 @@
     "reference_closure_roundoff": 0.0,
     "verified_numerical_certificate": false,
     "analytic_isotopy_proven_for_cad_file": false,
-    "scope": "CAD okuyucusundan tekrar alınan geometri; float64 kontrollü poligonlar. Kaynak model sertifikasından ayrıdır."
+    "scope": "Geometry re-read from the CAD reader; float64 controlled polygons. Separate from the source model certificate."
   },
   "physical_error_summary": {
     "unit": "in",

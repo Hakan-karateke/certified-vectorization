@@ -1,4 +1,4 @@
-"""Eğri sözleşmesi, geometrik sınır ve topoloji için bağımsız kabul testleri."""
+"""Independent acceptance tests for the curve contract, geometric bound and topology."""
 
 import copy
 from threading import Event
@@ -27,7 +27,7 @@ from certified_vectorization.models import Boundary, Candidate
     "name,kind", [("square", "line"), ("circle", "circle"), ("ellipse", "ellipse")]
 )
 def test_automatic_selection_finds_basic_families(tmp_path, name, kind):
-    """Gerçek raster girdide uygun aileyi ve tolerans kabulünü doğrular."""
+    """Verifies the appropriate family and tolerance acceptance on a real raster input."""
     rings = analytic_dataset()[name]
     path = tmp_path / f"{name}.png"
     Image.fromarray(np.where(_rasterize(rings), 0, 255).astype("uint8")).save(path)
@@ -53,7 +53,7 @@ def test_automatic_selection_finds_basic_families(tmp_path, name, kind):
 
 @pytest.mark.parametrize("kind", ["circle", "ellipse", "bezier", "bspline"])
 def test_curve_flattening_bound_against_dense_independent_evaluation(kind):
-    """Kontrol noktalarını değil 30.001 gerçek eğri noktasını bağımsız ölçer."""
+    """Independently measures 30,001 true curve points, not the control points."""
     if kind == "circle":
         piece = new_piece(
             kind, {"center": [300, 400], "radius": 220, "direction": -1}, [0.3, 5.8], 0, 0
@@ -79,12 +79,12 @@ def test_curve_flattening_bound_against_dense_independent_evaluation(kind):
     distances = shapely.distance(shapely.points(points), LineString(poly))
     assert distances.max() <= delta + 1e-8
     assert np.allclose(poly[[0, -1]], [piece.start, piece.end], atol=1e-10)
-    with pytest.raises(ValueError, match="aralığının"):
+    with pytest.raises(ValueError, match="validity interval"):
         evaluate(piece, [piece.interval[1] + 1])
 
 
 def test_circle_arc_has_exact_endpoints_and_finite_domain():
-    """Aralıkla sınırlı çember yayının uçlarının veriyle tutarlı olduğunu sınar."""
+    """Tests that the endpoints of an interval-bounded circular arc are consistent with the data."""
     t = np.linspace(0.2, 2.6, 120)
     points = np.column_stack([500 + 200 * np.cos(t), 400 + 200 * np.sin(t)])
     arc = circle_arc(points, 0, 0, 0.001)
@@ -97,7 +97,7 @@ def test_circle_arc_has_exact_endpoints_and_finite_domain():
 
 
 def test_small_components_are_never_lost_in_fitting_samples():
-    """Çok farklı çevre uzunluklarında bile her halkadan örnek alınır."""
+    """Every ring is sampled even with very different perimeters."""
     large = Boundary([(0, 0), (1000, 0), (1000, 1000), (0, 1000)], "outer", 4)
     small = Boundary([(10, 10), (10.001, 10), (10.001, 10.001), (10, 10.001)], "hole", 4)
     points = sample_boundaries([large, small], 20)
@@ -114,7 +114,7 @@ def test_small_components_are_never_lost_in_fitting_samples():
 
 
 def test_topology_rejects_crossings_lost_holes_and_new_contacts():
-    """Öz-kesişim, boşluk kaybı ve bileşen teması sessizce kabul edilmez."""
+    """Self-intersection, hole loss and component contact are not silently accepted."""
     outer = Boundary([(0, 0), (0, 100), (100, 100), (100, 0)], "outer", 4)
     hole = Boundary([(25, 25), (75, 25), (75, 75), (25, 75)], "hole", 4)
     topology = reference_topology([outer, hole])
@@ -133,7 +133,7 @@ def test_topology_rejects_crossings_lost_holes_and_new_contacts():
 
 
 def test_complexity_and_pareto_selection_are_dimensionless_and_deterministic():
-    """Bit kodlamasını ve basit/doğru tercihlerinin farklı sonuç verdiğini sınar."""
+    """Tests the bit encoding and that the simple/accurate preferences give different results."""
     piece = new_piece("line", {"a": [0, 0], "b": [1, 0]}, [0, 1], 0, 0)
     score = complexity(Candidate("p", "polygon", [piece]))
     assert score["score_bits"] == 6 * 64 + 32 + 8
@@ -152,7 +152,7 @@ def test_complexity_and_pareto_selection_are_dimensionless_and_deterministic():
 
 
 def test_cancellation_never_publishes_a_partial_model(tmp_path):
-    """Aday değerlendirme sırasında iptal normal sonuç üretmez."""
+    """Cancellation during candidate evaluation does not produce a normal result."""
     path = tmp_path / "square.png"
     Image.new("L", (100, 100), 0).save(path)
     event = Event()
@@ -166,7 +166,7 @@ def test_cancellation_never_publishes_a_partial_model(tmp_path):
 
 
 def test_diagonal_contact_exact_mode_retains_four_connectivity(tmp_path):
-    """Kesin modelin noktasal temasları yaklaşık modele zorlamadığını doğrular."""
+    """Verifies that point contacts of the exact model are not forced onto the approximate model."""
     image = np.full((1000, 1000), 255, dtype="uint8")
     image[400, 400] = 0
     image[401, 401] = 0
@@ -180,14 +180,14 @@ def test_diagonal_contact_exact_mode_retains_four_connectivity(tmp_path):
 
 
 def test_mdl_code_length_shares_chain_endpoints_and_can_drive_selection():
-    """mdl_v1 uzunluğunun kapalı zincirde uç paylaşımını ve seçim anahtarını sınar."""
+    """Tests endpoint sharing in a closed chain and the selection key of the mdl_v1 length."""
     square = [(0, 0), (10, 0), (10, 10), (0, 10)]
     lines = [
         new_piece("line", {"a": list(a), "b": list(b)}, [0, 1], 0, 0)
         for a, b in zip(square, square[1:] + square[:1], strict=True)
     ]
     score = complexity(Candidate("p", "polygon", lines))
-    # Dört kenar: kenar başına 2 gerçek × 16 bit + 3 bit tür; halka sayacı gamma(4) = 5 bit.
+    # Four edges: per edge 2 reals × 16 bits + 3-bit kind; ring counter gamma(4) = 5 bits.
     assert score["mdl_free_reals"] == 8
     assert score["mdl_bits"] == 4 * (2 * 16 + 3) + 5
     assert score["mdl_encoding"] == "mdl_v1"

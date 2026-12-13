@@ -1,29 +1,29 @@
-"""Nokta temaslı referanslarda çokgen modelleri için tam rasyonel topoloji sertifikası.
+"""Exact rational topology certificate for polygon models of point-contact references.
 
-Referans halkalar piksel köşelerinde birbirine (veya kendine) dokunabilir; bu
-durumda halkalar ayrık Jordan eğrileri değildir ve Bernstein/Jordan yeter
-koşulları uygulanamaz. Burada referans Γ ve çokgen modeli M, köşeleri temas
-noktaları olan düzlem çizgeleri olarak ele alınır ve şu koşullar yalnızca tam
-rasyonel aritmetikle sınanır:
+Reference rings may touch each other (or themselves) at pixel corners; in that
+case the rings are not disjoint Jordan curves and the Bernstein/Jordan sufficient
+conditions do not apply. Here the reference Γ and the polygon model M are treated
+as plane graphs whose vertices are the contact points, and the following
+conditions are tested with exact rational arithmetic only:
 
-1. Her halkada temas noktalarının çevrimsel dizisi Γ ve M'de aynıdır.
-2. Her temas noktasında, gelen/giden ışınların etiketli çevrimsel sırası
-   (dönme sistemi) Γ ve M'de aynıdır ve hiçbir iki ışın çakışmaz.
-3. M'nin komşu olmayan kenarları, ortak bir temas ucu dışında kesişmez; komşu
-   kenarlar geri katlanmaz.
-4. Temasla bağlı her halka bileşeninin sınırsız yüzü ve öbür bileşenlerin her
-   birini içeren yüzü Γ ve M'de aynıdır. Yüzler, dönme sisteminden çıkarılan
-   (yay, sol/sağ) sınıflarıyla adlandırılır.
+1. On every ring the cyclic sequence of contact points is the same in Γ and M.
+2. At every contact point the labelled cyclic order of incoming/outgoing rays
+   (the rotation system) is the same in Γ and M, and no two rays coincide.
+3. Non-adjacent edges of M do not intersect except at a shared contact
+   endpoint; adjacent edges do not fold back.
+4. For every contact-connected ring component, the unbounded face and the face
+   containing each of the other components are the same in Γ and M. Faces are
+   named by the (arc, left/right) classes derived from the rotation system.
 
-Koşul 4 yalnız alan işareti ve içeren halka ile değiştirilemez: temasla halka
-biçiminde dizilmiş üç diskte, ortadaki yüz ile dış yüz yer değiştirdiğinde
-dönme sistemi, alan işaretleri ve içerilme aynı kalır ama düzlem gömülmesi
-değişir (tests/test_constrained_polygon.py içindeki karşı örnek).
+Condition 4 cannot be replaced by area sign and containing ring alone: for three
+discs arranged in a ring by contacts, swapping the middle face with the outer
+face keeps the rotation system, area signs and containment unchanged but changes
+the plane embedding (counterexample in tests/test_constrained_polygon.py).
 
-Koşullar sağlanırsa iki düzlem çizgesi aynı dönme sistemine, aynı dış yüzlere
-ve aynı yüz içerilmesine sahiptir; dolayısıyla Γ'yı M'ye halka halka taşıyan,
-yönü koruyan bir düzlem homeomorfizması vardır. Koşullar yeterdir; sağlanmaması topolojinin
-bozulduğunu göstermez.
+If the conditions hold, the two plane graphs have the same rotation system, the
+same outer faces and the same face containment; hence there is an
+orientation-preserving homeomorphism of the plane carrying Γ to M ring by ring. The
+conditions are sufficient; their failure does not show that topology is broken.
 """
 
 from fractions import Fraction as Q
@@ -38,7 +38,7 @@ def _half(v: Point) -> int:
 
 
 def _compare(u: Point, v: Point) -> int:
-    """Yönleri [0, 2π) açısına göre tam aritmetikle karşılaştırır."""
+    """Compares directions by angle in [0, 2π) with exact arithmetic."""
     if _half(u) != _half(v):
         return _half(u) - _half(v)
     cross = u[0] * v[1] - u[1] * v[0]
@@ -46,7 +46,7 @@ def _compare(u: Point, v: Point) -> int:
 
 
 def _rotation(rings: dict[int, list[Point]], contacts: set[Point]) -> dict | None:
-    """Her temas noktasında etiketli ışınların çevrimsel sırasını çıkarır."""
+    """Derives the cyclic order of labelled rays at every contact point."""
     rays: dict[Point, list] = {}
     for ring, vertices in rings.items():
         count, occurrence = len(vertices), 0
@@ -73,11 +73,11 @@ def _rotation(rings: dict[int, list[Point]], contacts: set[Point]) -> dict | Non
 
 
 def _canonical(vertices: list[Point], contacts: set[Point]) -> list[list[Point]]:
-    """Köşe listesinin, temas dizisinin en küçük dönüşüyle başlayan bütün dönüşleri.
+    """All rotations of the vertex list that start with the smallest rotation of the contact sequence.
 
-    Temas içermeyen halka olduğu gibi kalır. Temas dizisi kendi dönüşüne eşitse
-    (örneğin aynı noktadan iki kez geçen halka) birden çok aday döner; bunların
-    her biri halkayı kendine taşıyan geçerli bir yeniden etiketlemedir.
+    A ring without contacts is left unchanged. If the contact sequence equals one
+    of its own rotations (e.g. a ring passing twice through the same point) several
+    candidates are returned; each is a valid relabelling mapping the ring to itself.
     """
     positions = [k for k, v in enumerate(vertices) if v in contacts]
     if not positions:
@@ -110,7 +110,7 @@ def _on_segment(p: Point, q: Point, r: Point) -> bool:
 
 
 def _intersect(a: Point, b: Point, c: Point, d: Point) -> bool:
-    """Kapalı doğru parçalarının ortak noktası var mı (tam rasyonel)."""
+    """Whether closed segments share a point (exact rational)."""
     if _side(a, b, c) * _side(a, b, d) < 0 and _side(c, d, a) * _side(c, d, b) < 0:
         return True
     return (
@@ -128,7 +128,7 @@ def _edges_embedded(rings: dict[int, list[Point]], contacts: set[Point]) -> bool
             a, b, c = vertices[k - 1], vertices[k], vertices[(k + 1) % count]
             if a == b:
                 return False
-            # Ardışık kenarlar geri katlanmamalı.
+            # Consecutive edges must not fold back.
             ex, ey, fx, fy = b[0] - a[0], b[1] - a[1], c[0] - b[0], c[1] - b[1]
             if ex * fy - ey * fx == 0 and ex * fx + ey * fy <= 0:
                 return False
@@ -150,8 +150,8 @@ def _edges_embedded(rings: dict[int, list[Point]], contacts: set[Point]) -> bool
                 continue
             shared = {a, b} & {c, d}
             if shared:
-                # Ortak uç yalnızca temas noktası olabilir; yön ayrılığı dönme
-                # sistemi denetiminde kanıtlanmıştır, başka ortak nokta kalmaz.
+                # A shared endpoint can only be a contact point; directional separation is
+                # proven by the rotation-system check, so no other common point remains.
                 if len(shared) != 1 or not shared <= contacts:
                     return False
                 continue
@@ -161,7 +161,7 @@ def _edges_embedded(rings: dict[int, list[Point]], contacts: set[Point]) -> bool
 
 
 def _groups(rings: dict[int, list[Point]], contacts: set[Point]) -> list[list[int]]:
-    """Ortak temas noktasıyla bağlı halka bileşenleri."""
+    """Ring components connected through shared contact points."""
     owner: dict[Point, int] = {}
     parent = {i: i for i in rings}
 
@@ -182,12 +182,12 @@ def _groups(rings: dict[int, list[Point]], contacts: set[Point]) -> list[list[in
 
 
 def _faces(system: dict, passes: dict[int, int]):
-    """Dönme sisteminden yüz sınıflarını kurar; (halka, yay, kenar) → sınıf temsilcisi.
+    """Builds face classes from the rotation system; (ring, arc, side) → class representative.
 
-    Yay k, halkanın k. temas geçişinden sonrakine kadar olan parçasıdır; kenar
-    0 yayın solu, 1 sağıdır. Bir temas noktasında ardışık iki ışın arasındaki
-    açı tek bir yüzün köşesidir: ilk ışının saat yönü tersindeki kenarı ile
-    ikincinin saat yönündeki kenarı aynı yüzdedir.
+    Arc k is the part of the ring from its k-th contact passage to the next; side
+    0 is the left of the arc, 1 the right. The angle between two consecutive rays at
+    a contact point is a corner of a single face: the counter-clockwise side of
+    the first ray and the clockwise side of the second lie in the same face.
     """
     parent: dict[tuple, tuple] = {}
 
@@ -213,13 +213,13 @@ def _faces(system: dict, passes: dict[int, int]):
 def _embedding(
     rings: dict[int, list[Point]], contacts: set[Point], groups: list[list[int]], find
 ) -> dict | None:
-    """Her bileşenin sınırsız yüzünü ve öbür bileşenleri içeren yüzünü döndürür.
+    """Returns the unbounded face of each component and the face containing each other component.
 
-    Halka listeleri (varsa) bir temas köşesiyle başlamalıdır. Sınırsız yüz,
-    bileşenin sözlük sırasıyla en küçük köşesindeki en sol (saat yönü tersine
-    en uç) ışının ötesindedir. Başka bir bileşeni içeren yüz, o bileşenin bir
-    kenar noktasından batıya atılan yatay ışının ilk kestiği kenarın doğu
-    yanıdır; ışın yüksekliği hiçbir köşeden geçmeyecek biçimde seçilir.
+    Ring lists (if any) must start at a contact vertex. The unbounded face lies
+    beyond the leftmost (most counter-clockwise) ray at the lexicographically
+    smallest vertex of the component. The face containing another component is the
+    east side of the first edge hit by a horizontal ray cast westward from an edge
+    point of that component; the ray height is chosen to avoid every vertex.
     """
     arcs = {}
     for i, vertices in rings.items():
@@ -283,13 +283,13 @@ def _embedding(
 
 
 def contact_polygon_proof(model: dict[int, list[Point]], reference: dict[int, list[Point]]) -> bool:
-    """Temaslı referans ile çokgen modelin aynı düzlem gömülmesine sahip olduğunu kanıtlar.
+    """Proves that a contact reference and a polygon model have the same plane embedding.
 
     Args:
-        model, reference: halka kimliği → tam rasyonel köşe listesi (kapanış tekrarsız).
+        model, reference: ring ID → exact rational vertex list (no closing repeat).
 
     Returns:
-        Dört yeter koşulun tamamı tam aritmetikte sağlanırsa True.
+        True if all four sufficient conditions hold in exact arithmetic.
     """
     if set(model) != set(reference):
         return False
@@ -306,7 +306,7 @@ def contact_polygon_proof(model: dict[int, list[Point]], reference: dict[int, li
             reference[i], contacts
         ):
             return False
-        # Model köşeleri arasında temas noktası dışında tekrar olmamalı.
+        # Model vertices must not repeat except at contact points.
         plain = [v for v in model[i] if v not in contacts]
         if len(plain) != len(set(plain)):
             return False
@@ -319,7 +319,7 @@ def contact_polygon_proof(model: dict[int, list[Point]], reference: dict[int, li
     target = _embedding(reference, contacts, groups, find)
     if target is None:
         return False
-    # Simetrik temas dizilerinde halkayı kendine taşıyan her etiketleme denenir.
+    # For symmetric contact sequences every labelling mapping the ring to itself is tried.
     options = {i: _canonical(v, contacts) for i, v in model.items()}
     total = 1
     for candidates in options.values():

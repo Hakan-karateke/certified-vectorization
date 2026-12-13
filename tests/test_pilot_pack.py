@@ -1,4 +1,4 @@
-"""Gerçek dokuz CAD dosyası, taşınabilir görevler ve başarısız yayımın kabul testleri."""
+"""Acceptance tests for nine real CAD files, portable tasks and failed publishing."""
 
 import json
 import shutil
@@ -18,15 +18,15 @@ ROOT = Path(__file__).parents[1]
 
 @pytest.fixture(scope="module")
 def pack(tmp_path_factory):
-    """Yerel CAD ekleri yoksa gerçek aktarım testini açıkça atlar."""
+    """Explicitly skips the real export test when local CAD add-ons are missing."""
     if not all(available_formats().values()):
-        pytest.skip("STEP/IGES/DXF CAD ekleri kurulu değil.")
+        pytest.skip("STEP/IGES/DXF CAD add-ons not installed.")
     directory = tmp_path_factory.mktemp("pilot-pack")
     return build_pack(ROOT / "examples/cad_product_validation", directory)
 
 
 def test_pack_real_formats_shared_targets_and_plans_are_not_observations(pack):
-    """Örnekler dosyadan yeniden açılır; her çiftin hedef/süre/kalite eşiği aynıdır."""
+    """Cases are reopened from file; each pair shares the same target/time/quality threshold."""
     plan = load_pack(pack)
     assert plan["observation_count"] == 0 and len(plan["tasks"]) == 54
     assert sum(t["task"] == "import" for t in plan["tasks"]) == 18
@@ -49,11 +49,11 @@ def test_pack_real_formats_shared_targets_and_plans_are_not_observations(pack):
         assert a["task"] == b["task"] and a["method"] != b["method"]
         assert a["target_tolerance_mm"] == b["target_tolerance_mm"]
         assert a["time_limit_seconds"] == b["time_limit_seconds"]
-        assert "Hazırlama süresi" in task_instructions(plan, plan["tasks"][0])
+        assert "Preparation time" in task_instructions(plan, plan["tasks"][0])
 
 
 def test_moved_pack_opens_and_changed_assets_or_tasks_rejected(pack, tmp_path):
-    """Paket tek klasörle taşınır; değişmiş hedef ve yol taşması sessizce açılmaz."""
+    """The pack moves as one folder; changed targets and path escapes are never opened silently."""
     moved = tmp_path / "moved"
     shutil.copytree(pack.parent, moved)
     path = moved / "plan.json"
@@ -62,17 +62,17 @@ def test_moved_pack_opens_and_changed_assets_or_tasks_rejected(pack, tmp_path):
     data = json.loads(raw)
     data["tasks"][0]["target_tolerance_mm"] = 99
     path.write_text(json.dumps(data), encoding="utf8")
-    with pytest.raises(ValueError, match="Görev sırası"):
+    with pytest.raises(ValueError, match="Task order"):
         load_pack(path)
     path.write_bytes(raw)
     data = json.loads(raw)
     data["cases"]["ring"]["hole_count"] = 0
     path.write_text(json.dumps(data), encoding="utf8")
-    with pytest.raises(ValueError, match="Görev hedefi"):
+    with pytest.raises(ValueError, match="Task target"):
         load_pack(path)
     path.write_bytes(raw)
     (moved / "circle/reconstruction.dxf").write_bytes(b"changed")
-    with pytest.raises(ValueError, match="değişmiş"):
+    with pytest.raises(ValueError, match="changed or missing"):
         load_pack(path)
     for relative in ["../plan.json", str(pack.resolve()), "C:/outside.exe", "circle\\model.json"]:
         with pytest.raises(ValueError):
@@ -80,7 +80,7 @@ def test_moved_pack_opens_and_changed_assets_or_tasks_rejected(pack, tmp_path):
 
 
 def test_cancelled_or_failed_pack_never_publishes_partial_or_overwrites_old(tmp_path, monkeypatch):
-    """İptal ve çekirdek hata çıktıları yalnız geçici klasörde kalır."""
+    """Cancellation and kernel-failure outputs stay only in the temporary folder."""
     source = ROOT / "examples/cad_product_validation"
     sentinel = tmp_path / "previous/keep.txt"
     sentinel.parent.mkdir()

@@ -1,10 +1,11 @@
-"""Yayına hazır, gereksiz dosyalardan arındırılmış depo klasörünü oluşturur.
+"""Builds a clean, publication-ready copy of the repository.
 
-Çalışma deposuna dokunmaz; yalnızca seçilen dosyaları hedef klasöre kopyalar ve
-lisans, atıf ve Zenodo üst verisi dosyalarını yazar. Hedef klasör varsa önce
-silinir (yalnızca bu betiğin daha önce oluşturduğu klasör kabul edilir).
+The working repository is not touched: only the selected files are copied to
+the target folder, and the license, citation and Zenodo metadata files are
+written. An existing target folder is cleared first (only a folder created
+earlier by this script is accepted).
 
-Kullanım (depo kökünden):
+Usage (from the repository root):
     python tools/build_release.py D:/Dev/Personal/certified-vectorization
 """
 
@@ -14,12 +15,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "3.1.0"
+VERSION = "3.2.0"
 AUTHOR = "Hakan KARATEKE"
 YEAR = "2026"
 MARKER = ".release-built-by-tools-build_release"
 
-# Kopyalanacak üst düzey dosya ve klasörler (depo köküne göre).
+# Top-level files and folders to copy (relative to the repository root).
 TOP = [
     "pyproject.toml",
     "requirements-cad-tested.txt",
@@ -54,8 +55,17 @@ EXAMPLE_SCRIPTS = [
     "cad_drawings/prepare_dataset.py",
     "cad_tables.py",
     "potrace_qa_drawings.py",
+    "cad_drawings/resolve_contacts.py",
+    "cad_drawings/preprocessing_sensitivity.py",
+    "greedy_line_arc.py",
+    "filter_validation.py",
+    "timing_repeats.py",
+    "filter_validation_long.py",
+    "potrace_sweep_drawings.py",
+    "synthetic_parts.py",
+    "cad_drawings/edit_evaluation.py",
 ]
-# Sonuç klasörleri: (kaynak, hedef). Yalnızca 3.0 koşuları ve çözünürlükten bağımsız deneyler.
+# Result folders: (source, target). Only the 3.0 runs and resolution-independent experiments.
 RESULTS = [
     ("examples/icon_dataset/manifest.json", "examples/icon_dataset/manifest.json"),
     ("examples/icon_dataset/sample200.json", "examples/icon_dataset/sample200.json"),
@@ -70,7 +80,7 @@ RESULTS = [
     ),
     ("examples/icon_dataset/clearance_contacts_3.0", "examples/icon_dataset/clearance_contacts"),
     ("examples/icon_dataset/clearance_sample_3.0", "examples/icon_dataset/clearance_sample"),
-    # Yeniden örnekleme sayımı yerel maske ile eski 1000 birimlik düzlemi karşılaştırır.
+    # The resampling count compares the native mask with the old 1000-unit plane.
     ("examples/icon_dataset/resampling_topology", "examples/icon_dataset/resampling_topology"),
     ("examples/icon_dataset/potrace_comparison_3.0", "examples/icon_dataset/potrace_comparison"),
     ("examples/icon_dataset/potrace_certified_3.0", "examples/icon_dataset/potrace_certified"),
@@ -82,12 +92,38 @@ RESULTS = [
     ("examples/cad_drawings/results", "examples/cad_drawings/results"),
     ("examples/cad_drawings/speedup.json", "examples/cad_drawings/speedup.json"),
     ("examples/cad_drawings/potrace_qa.json", "examples/cad_drawings/potrace_qa.json"),
+    ("examples/cad_drawings/png_resolved", "examples/cad_drawings/png_resolved"),
+    ("examples/cad_drawings/manifest_resolved.json", "examples/cad_drawings/manifest_resolved.json"),
+    ("examples/cad_drawings/resolve_report.json", "examples/cad_drawings/resolve_report.json"),
+    ("examples/cad_drawings/results_resolved", "examples/cad_drawings/results_resolved"),
+    ("examples/cad_drawings/resolved_facts.json", "examples/cad_drawings/resolved_facts.json"),
+    ("examples/cad_drawings/preprocessing_sensitivity.json", "examples/cad_drawings/preprocessing_sensitivity.json"),
+    ("examples/cad_drawings/results_greedy", "examples/cad_drawings/results_greedy"),
+    ("examples/cad_drawings/timing_repeats.json", "examples/cad_drawings/timing_repeats.json"),
+    ("examples/filter_validation.json", "examples/filter_validation.json"),
+    ("examples/filter_validation_long.json", "examples/filter_validation_long.json"),
+    ("examples/cad_drawings/png_split", "examples/cad_drawings/png_split"),
+    ("examples/cad_drawings/manifest_split.json", "examples/cad_drawings/manifest_split.json"),
+    ("examples/cad_drawings/edit_evaluation.json", "examples/cad_drawings/edit_evaluation.json"),
+    ("examples/cad_drawings/results_split", "examples/cad_drawings/results_split"),
+    ("examples/cad_drawings/potrace_sweep.json", "examples/cad_drawings/potrace_sweep.json"),
+    ("examples/cad_drawings/potrace_sweep_resolved.json", "examples/cad_drawings/potrace_sweep_resolved.json"),
+    ("examples/cad_drawings/gap_ids.json", "examples/cad_drawings/gap_ids.json"),
+    ("examples/cad_drawings/results_clearance015", "examples/cad_drawings/results_clearance015"),
+    ("examples/cad_drawings/results_clearance050", "examples/cad_drawings/results_clearance050"),
+    ("examples/cad_drawings/results_limit1000", "examples/cad_drawings/results_limit1000"),
+    ("examples/cad_drawings/results_limit3000", "examples/cad_drawings/results_limit3000"),
+    ("examples/cad_drawings/results_two", "examples/cad_drawings/results_two"),
+    ("examples/cad_drawings/results_resolved_two", "examples/cad_drawings/results_resolved_two"),
+    ("examples/synthetic_parts", "examples/synthetic_parts"),
+    ("tools/translate_saved_results.py", "tools/translate_saved_results.py"),
+    ("tools/translation_maps", "tools/translation_maps"),
     ("examples/icon_dataset/g1_ids.json", "examples/icon_dataset/g1_ids.json"),
     ("examples/icon_dataset/g1_subset", "examples/icon_dataset/g1_subset"),
     ("examples/native_inputs", "examples/native_inputs"),
     ("examples/real_scans/results", "examples/real_scans/results"),
 ]
-# Testlerin okuduğu örnek dosyalar (yalnızca gerekli olanlar).
+# Example files read by the tests (only those needed).
 FIXTURES = [
     "examples/square.png",
     "examples/validation/dataset",
@@ -247,10 +283,10 @@ def _copy(source: Path, target: Path, missing: list[str]) -> None:
 def main() -> None:
     target = Path(sys.argv[1]).resolve()
     if target == ROOT or ROOT in target.parents:
-        raise SystemExit("Hedef klasör çalışma deposunun içinde olamaz.")
+        raise SystemExit("The target folder cannot be inside the working repository.")
     if target.exists():
         if not (target / MARKER).exists():
-            raise SystemExit(f"{target} bu betiğin oluşturduğu bir klasör değil; silinmedi.")
+            raise SystemExit(f"{target} was not created by this script; not deleted.")
         # A git checkout of the published repository may live in the target:
         # its history (.git) is kept, everything else is rebuilt.
         for entry in target.iterdir():
@@ -273,7 +309,7 @@ def main() -> None:
         _copy(ROOT / name, target / name, missing)
     for name in PAPER:
         _copy(ROOT / "paper" / name, target / "paper" / name, missing)
-    # Türkçe uygulama kılavuzu korunur; kök README yayın için İngilizce yazılır.
+    # The Turkish user guide is kept as docs/README.tr.md; the root README is English.
     guide = (ROOT / "README.md").read_text(encoding="utf-8")
     note = """> **Not (3.0):** Bu belge 2.6 sürümünün Türkçe kullanım kılavuzudur ve geliştirme
 > deposundaki örnek klasörlerine bağlantılar içerir; o klasörler bu yayında yoktur.

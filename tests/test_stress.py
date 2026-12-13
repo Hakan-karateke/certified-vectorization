@@ -1,4 +1,4 @@
-"""Tarama süreci, veri bütünlüğü, devam ettirme ve iptal sözleşmesi."""
+"""Sweep process, data integrity, resume and cancellation contract."""
 
 import hashlib
 import json
@@ -12,7 +12,7 @@ from certified_vectorization.stress import run_grid
 
 
 def dataset(tmp_path):
-    """Tek analitik kare rasteriyle hash doğrulamalı küçük manifest üretir."""
+    """Produces a small hash-verified manifest with a single analytic square raster."""
     path = tmp_path / "square.png"
     Image.new("L", (100, 100), 0).save(path)
     manifest = tmp_path / "manifest.json"
@@ -35,7 +35,7 @@ def dataset(tmp_path):
 
 
 def test_real_isolated_worker_and_resume_without_refit(tmp_path, monkeypatch):
-    """Çocuk Python'da gerçek analizi ölçer; aynı tarama tekrar süreç başlatmaz."""
+    """Measures a real analysis in a child Python; the same sweep does not start a process again."""
     manifest = dataset(tmp_path)
     output = tmp_path / "results"
     result = run_grid(manifest, output, tolerances=(2,), workers=1, timeout=60)
@@ -45,15 +45,15 @@ def test_real_isolated_worker_and_resume_without_refit(tmp_path, monkeypatch):
     assert row["strict_selected"]["metrics"]["certification"]["status"] == "proven"
     assert row["selected"]["complexity"]["piece_count"] == 4
     monkeypatch.setattr(
-        "certified_vectorization.stress.subprocess.Popen", lambda *a, **k: pytest.fail("Yeniden analiz")
+        "certified_vectorization.stress.subprocess.Popen", lambda *a, **k: pytest.fail("Reanalysis")
     )
     run_grid(manifest, output, tolerances=(2,), workers=1, timeout=60)
-    with pytest.raises(ValueError, match="parmak izi"):
+    with pytest.raises(ValueError, match="fingerprint"):
         run_grid(manifest, output, tolerances=(3,), workers=1, timeout=60)
 
 
 def test_input_tampering_and_cancellation(tmp_path):
-    """Değişmiş girdi reddedilir; iptal tamamlanmış gibi bildirilmez."""
+    """A changed input is rejected; cancellation is not reported as completion."""
     manifest = dataset(tmp_path)
     cancel = Event()
     cancel.set()
@@ -65,12 +65,12 @@ def test_input_tampering_and_cancellation(tmp_path):
     data = json.loads(manifest.read_text(encoding="utf8"))
     data["assets"][0]["id"] = "../escape"
     manifest.write_text(json.dumps(data), encoding="utf8")
-    with pytest.raises(ValueError, match="girdi kimliği"):
+    with pytest.raises(ValueError, match="input ID"):
         run_grid(manifest, tmp_path / "escape", tolerances=(2,))
 
 
 def test_timeout_is_recorded_without_fabricated_measurements(tmp_path):
-    """Başlatma dahil süre sınırı aşılmışsa ölçüm alanları uydurulmaz."""
+    """If the time limit including startup is exceeded, measurement fields are not fabricated."""
     manifest = dataset(tmp_path)
     result = run_grid(manifest, tmp_path / "timeout", tolerances=(2,), workers=1, timeout=0.001)
     row = json.loads(result.read_text(encoding="utf8"))["records"][0]

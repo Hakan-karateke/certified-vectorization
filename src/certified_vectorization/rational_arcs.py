@@ -1,8 +1,8 @@
-"""Ortak dyadik uçlu, pozitif ağırlıklı rasyonel kuadratik konik yaylar.
+"""Positive-weight rational quadratic conic arcs with shared dyadic endpoints.
 
-Çemberde bulge=tan(yönlü merkez açısı/4); elipste üç kontrol ve orta ağırlık
-asıl katsayılardır. Merkez/açı önbelleği saklanmaz. Bütün koordinatlar çalışma
-düzlemindedir; artan [a,b] aralığı u=(t-a)/(b-a) ile [0,1]'e dönüştürülür.
+For a circle bulge=tan(signed central angle/4); for an ellipse three controls and the
+middle weight are the primary coefficients. No centre/angle cache is stored. All
+coordinates are in the working plane; an increasing interval [a,b] is mapped to [0,1] by u=(t-a)/(b-a).
 """
 
 from fractions import Fraction as Q
@@ -13,44 +13,44 @@ from .models import CurvePiece
 
 
 def is_rational_arc(piece: CurvePiece) -> bool:
-    """Tam halka ve eski açısal yaydan yeni rasyonel yay sözleşmesini ayırır."""
+    """Distinguishes the new rational arc contract from full rings and legacy angular arcs."""
     return piece.kind in {"circle", "ellipse"} and "arc" in piece.params
 
 
 def homogeneous_controls(piece: CurvePiece) -> list[tuple[Q, Q, Q]]:
-    """Katsayıları tam rasyonel (wx,wy,w) kontrollerine dönüştürür.
+    """Converts the coefficients into exact rational (wx,wy,w) controls.
 
-    Pozitif ağırlık, sonlu/dejenere olmayan yay ve tek yetkili parametre kümesi
-    zorunludur. Böylece payda [0,1]'de pozitiftir ve dışbükey zarf geçerlidir.
+    A positive weight, a finite/non-degenerate arc and a single authoritative parameter set
+    are required. Hence the denominator is positive on [0,1] and the convex hull is valid.
     """
     if not is_rational_arc(piece) or set(piece.params) != {"arc"}:
-        raise ValueError("Rasyonel yay yalnızca arc parametrelerini içermelidir.")
+        raise ValueError("Rational arc must contain only arc parameters.")
     arc = piece.params["arc"]
     if piece.kind == "circle":
         if set(arc) != {"a", "b", "bulge"}:
-            raise ValueError("Çember yayı a, b ve bulge içermelidir.")
+            raise ValueError("Circular arc must contain a, b and bulge.")
         if np.asarray([arc["a"], arc["b"]]).shape != (2, 2):
-            raise ValueError("Yay uçları iki boyutlu olmalıdır.")
+            raise ValueError("Arc endpoints must be two-dimensional.")
         a, b = [tuple(Q(float(x)) for x in arc[k]) for k in ("a", "b")]
         s = Q(float(arc["bulge"]))
         if a == b or not 0 < abs(s) < 1:
-            raise ValueError("Çember yayı farklı uçlar ve 0<|bulge|<1 gerektirir.")
+            raise ValueError("Circular arc requires distinct endpoints and 0<|bulge|<1.")
         w = (1 - s * s) / (1 + s * s)
         j = (a[1] - b[1], b[0] - a[0])
         interior = tuple(w * (a[k] + b[k]) / 2 - s * j[k] / (1 + s * s) for k in (0, 1))
         return [(*a, Q(1)), (*interior, w), (*b, Q(1))]
     if set(arc) != {"controls", "weight"} or np.asarray(arc["controls"]).shape != (3, 2):
-        raise ValueError("Elips yayı üç 2B kontrol ve weight içermelidir.")
+        raise ValueError("Elliptic arc must contain three 2D controls and weight.")
     a, p, b = [tuple(Q(float(x)) for x in row) for row in arc["controls"]]
     w = Q(float(arc["weight"]))
     cross = (p[0] - a[0]) * (b[1] - a[1]) - (p[1] - a[1]) * (b[0] - a[0])
     if not 0 < w < 1 or cross == 0:
-        raise ValueError("Eliptik yay 0<weight<1 ve doğrusal olmayan kontroller gerektirir.")
+        raise ValueError("Elliptic arc requires 0<weight<1 and non-collinear controls.")
     return [(*a, Q(1)), (w * p[0], w * p[1], w), (*b, Q(1))]
 
 
 def arc_evaluate(piece: CurvePiece, t: np.ndarray, derivative: bool = False) -> np.ndarray:
-    """Rasyonel Bernstein toplamını veya t'ye göre birinci türevini hesaplar."""
+    """Computes the rational Bernstein sum or its first derivative with respect to t."""
     h = np.asarray(homogeneous_controls(piece), dtype=float)
     a, b = piece.interval
     u = (t - a) / (b - a)
@@ -63,10 +63,10 @@ def arc_evaluate(piece: CurvePiece, t: np.ndarray, derivative: bool = False) -> 
 
 
 def arc_flatten(piece: CurvePiece, tolerance: float) -> np.ndarray:
-    """Homojen de Casteljau ve sonlu kiriş kapsülüyle kontrollü poligon üretir.
+    """Produces a controlled polygon via homogeneous de Casteljau and the finite chord capsule.
 
-    Bu hızlı yol float64 kullanır; bağımsız sertifika aynı bölmeyi tam rasyonel
-    katsayılarla tekrarlar. Derinlik/iş sınırında sessiz kabul yapılmaz.
+    This fast path uses float64; the independent certificate repeats the same
+    subdivision with exact rational coefficients. No silent acceptance at the depth/work limit.
     """
     original = np.asarray(homogeneous_controls(piece), dtype=float)
     output = [original[0, :2] / original[0, 2]]
@@ -90,12 +90,12 @@ def arc_flatten(piece: CurvePiece, tolerance: float) -> np.ndarray:
                 ]
             )
         else:
-            raise ValueError("Rasyonel yay değerlendirmesi kaynak sınırında yakınsamadı.")
+            raise ValueError("Rational arc evaluation did not converge within the resource limit.")
     return np.asarray(output)
 
 
 def arc_equation(piece: CurvePiece) -> str:
-    """Asıl katsayıları ve türetilen rasyonel formülü kayıpsız basamaklarla açıklar."""
+    """Explains the primary coefficients and the derived rational formula with lossless digits."""
     arc = piece.params["arc"]
     if piece.kind == "circle":
         definition = (

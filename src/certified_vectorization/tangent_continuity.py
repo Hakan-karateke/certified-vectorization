@@ -266,7 +266,15 @@ def _g1_once(
     alpha0 = 2 * np.arctan(np.asarray(original))
     before = turns(points, nodes, alpha0)
     if count < 3:
-        return {**result, "turns_before": before.tolist(), "turns_after": before.tolist()}
+        # Rings of two pieces are left as they are; their joints count as corners.
+        return {
+            **result,
+            "turns_before": before.tolist(),
+            "turns_after": before.tolist(),
+            "corners_after": [True] * count,
+            "node_shifts": 0,
+            "unverified_pieces": 0,
+        }
 
     def solve(nodes, alpha):
         lower, upper = _intervals(points, nodes, tolerance, alpha)

@@ -1,4 +1,4 @@
-"""Gerçek CAD okuyucularında geometri, birim, topoloji ve güvenli kayıt kabul testleri."""
+"""Acceptance tests for geometry, units, topology and safe saving with real CAD readers."""
 
 import copy
 import hashlib
@@ -20,7 +20,7 @@ from certified_vectorization.models import Candidate
 from certified_vectorization.project import load_project
 
 pytestmark = pytest.mark.skipif(
-    not all(available_formats().values()), reason="İsteğe bağlı CAD bağımlılıkları kurulu değil."
+    not all(available_formats().values()), reason="Optional CAD dependencies are not installed."
 )
 ROOT = Path(__file__).parents[1]
 SOURCES = {
@@ -35,14 +35,14 @@ SOURCES = {
 
 @lru_cache
 def source_result(name):
-    """Gerçek rasterden önceden üretilmiş projeyi uydurmadan açar ve modül boyunca paylaşır."""
+    """Opens a project pre-generated from a real raster without refitting and shares it across the module."""
     return load_project(ROOT / SOURCES[name])
 
 
 @pytest.mark.parametrize("name", list(SOURCES))
 @pytest.mark.parametrize("kind", ["dxf", "step", "iges"])
 def test_real_cad_geometry_roundtrip_and_parameter_record(tmp_path, name, kind):
-    """Altı gerçek modelin üç gerçek CAD dosyasında bütün sınırlarını tekrar denetler."""
+    """Re-checks all boundaries of six real models in three real CAD formats."""
     result = source_result(name)
     before = [asdict(p) for p in result.selected.pieces]
     path = export_cad(result, tmp_path / f"{name}.{kind}", kind, CadOptions(scale=0.1))
@@ -51,7 +51,7 @@ def test_real_cad_geometry_roundtrip_and_parameter_record(tmp_path, name, kind):
 
     schema = json.loads((ROOT / "docs/cad.schema.json").read_text(encoding="utf8"))
     jsonschema.Draft202012Validator(schema).validate(metadata)
-    with pytest.raises(ValueError, match="CAD eşleme"):
+    with pytest.raises(ValueError, match="CAD mapping"):
         load_project(path.with_name(path.name + ".cad.json"))
     assert metadata["cad_sha256"] == hashlib.sha256(path.read_bytes()).hexdigest()
     assert metadata["selected_model"]["pieces"] == before
@@ -87,7 +87,7 @@ def test_real_cad_geometry_roundtrip_and_parameter_record(tmp_path, name, kind):
 @pytest.mark.parametrize("unit", list(UNIT_MM))
 @pytest.mark.parametrize("kind", ["step", "iges"])
 def test_hole_area_and_physical_units_with_independent_surface_integral(tmp_path, unit, kind):
-    """CAD yüz integralinde deliğin dolmadığını ve mm/cm/m/in dönüşümünü doğrular."""
+    """Verifies that holes stay open in the CAD face integral and the mm/cm/m/in conversion."""
     from OCP.BRepCheck import BRepCheck_Analyzer
     from OCP.BRepGProp import BRepGProp
     from OCP.BRepPrimAPI import BRepPrimAPI_MakePrism
@@ -125,7 +125,7 @@ def test_hole_area_and_physical_units_with_independent_surface_integral(tmp_path
 
 @pytest.mark.parametrize("unit", list(UNIT_MM))
 def test_dxf_units_and_native_circle_radius(tmp_path, unit):
-    """DXF birim etiketi ile yerel yarıçapın farklı şeyler olduğunu bağımsız okur."""
+    """Independently checks that the DXF unit tag and the native radius are different things."""
     import ezdxf
 
     from certified_vectorization.cad_dxf import DXF_UNITS
@@ -143,7 +143,7 @@ def test_dxf_units_and_native_circle_radius(tmp_path, unit):
 
 
 def test_trimmed_spline_keeps_finite_domain_and_exact_bernstein_correspondence():
-    """DXF'de kırpma dışında kalan spline dalları taşınmaz; alt aralık eşlemesi korunur."""
+    """Spline branches outside the DXF trim are not carried; the sub-interval mapping is preserved."""
     from scipy.interpolate import BSpline
 
     piece = copy.deepcopy(source_result("spline").selected.pieces[0])
@@ -160,7 +160,7 @@ def test_trimmed_spline_keeps_finite_domain_and_exact_bernstein_correspondence()
 
 @pytest.mark.parametrize("direction", [-1, 1])
 def test_legacy_ellipse_arc_axis_swap_and_direction(tmp_path, direction):
-    """Büyük yarı eksen y'deyken dönme/faz düzeltmesini gerçek DXF yayında sınar."""
+    """Tests the rotation/phase correction on a real DXF arc when the major semi-axis lies along y."""
     from certified_vectorization.cad_dxf import read_dxf, write_dxf
     from certified_vectorization.cad_geometry import validate_roundtrip
     from certified_vectorization.curves import model_rings
@@ -188,7 +188,7 @@ def test_legacy_ellipse_arc_axis_swap_and_direction(tmp_path, direction):
 
 
 def test_atomic_pair_rollback_and_validation_failure_preserve_existing_files(tmp_path, monkeypatch):
-    """İkinci dosya kaydı veya yeniden açma başarısızsa eski CAD+JSON çifti korunur."""
+    """The old CAD+JSON pair is preserved if saving the second file or reopening fails."""
     result = source_result("circle")
     target = tmp_path / "circle.dxf"
     sidecar = tmp_path / "circle.dxf.cad.json"
@@ -200,7 +200,7 @@ def test_atomic_pair_rollback_and_validation_failure_preserve_existing_files(tmp
 
     def fail_metadata(source, destination):
         if Path(source).name == sidecar.name:
-            raise OSError("İkinci dosya yazma hatası")
+            raise OSError("Second file write error")
         return original(source, destination)
 
     with monkeypatch.context() as patch:
@@ -225,7 +225,7 @@ def test_atomic_pair_rollback_and_validation_failure_preserve_existing_files(tmp
 
 @pytest.mark.parametrize("kind", ["dxf", "step", "iges"])
 def test_fourier_requires_explicit_approximation_and_records_it(tmp_path, kind):
-    """Desteklenmeyen fonksiyonun otomatik poligonlaştırılması sessiz yapılmaz."""
+    """An unsupported function is never polygonized silently."""
     result = source_result("circle")
     p = result.selected.pieces[0].params
     piece = new_piece(
@@ -239,7 +239,7 @@ def test_fourier_requires_explicit_approximation_and_records_it(tmp_path, kind):
     candidate.complexity = complexity(candidate)
     result = replace(result, candidates=[candidate], selected_id="fourier")
     target = tmp_path / f"fourier.{kind}"
-    with pytest.raises(ValueError, match="kontrollü yaklaşımı"):
+    with pytest.raises(ValueError, match="controlled approximation"):
         export_cad(result, target, kind)
     assert not target.exists()
     export_cad(result, target, kind, CadOptions(scale=0.1, allow_approximation=True))
@@ -263,18 +263,18 @@ def test_missing_dependency_and_contact_profile_give_clear_errors(tmp_path, monk
     source = tmp_path / "contact.png"
     Image.fromarray(array).save(source)
     result = analyze(source, AnalysisConfig(padding=0))
-    with pytest.raises(ValueError, match="temas"):
+    with pytest.raises(ValueError, match="touch"):
         export_cad(result, tmp_path / "contact.dxf", "dxf")
     opened = copy.deepcopy(source_result("rounded"))
     line = next(p for p in opened.selected.pieces if p.kind == "line")
     line.params["b"][0] += 0.001
     line.end = evaluate(line, [line.interval[1]])[0].tolist()
-    with pytest.raises(ValueError, match="açık parça"):
+    with pytest.raises(ValueError, match="open piece"):
         export_cad(opened, tmp_path / "open.dxf", "dxf")
 
 
 def test_cli_can_export_all_three_cad_formats_without_other_outputs(tmp_path):
-    """CLI gerçek analiz ve üç yazıcıyla yalnız istenen dosya çiftlerini üretir."""
+    """The CLI produces only the requested file pairs with a real analysis and all three writers."""
     from certified_vectorization.cli import main
 
     code = main(
@@ -300,7 +300,7 @@ def test_cli_can_export_all_three_cad_formats_without_other_outputs(tmp_path):
 
 @pytest.mark.parametrize("kind", ["dxf", "step", "iges"])
 def test_nested_island_remains_a_separate_component_inside_a_hole(tmp_path, kind):
-    """Üç seviyeli gerçek rasterde ada/delik ilişkisi ve yüz alanı birlikte korunur."""
+    """In a real three-level raster, the island/hole relation and the face area are both preserved."""
     from PIL import Image, ImageDraw
 
     image = Image.new("L", (1000, 1000), 255)

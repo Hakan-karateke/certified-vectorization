@@ -69,7 +69,7 @@
       }
     ],
     "equations": [
-      "r(t)=(500.00188721096407, 500.00471456180327)+R(0)*(300.03543282325285 cos(-1φ), 300.03543282325285 sin(-1φ)); φ=2πt/(6.2831853071795862); tam kapalı halka; 0<=t<=6.2831853071795862; yön 0 -> 6.2831853071795862"
+      "r(t)=(500.00188721096407, 500.00471456180327)+R(0)*(300.03543282325285 cos(-1φ), 300.03543282325285 sin(-1φ)); φ=2πt/(6.2831853071795862); full closed ring; 0<=t<=6.2831853071795862; direction 0 -> 6.2831853071795862"
     ],
     "complexity": {
       "score_bits": 392,
@@ -80,10 +80,10 @@
       "control_points": 0,
       "knots": 0,
       "max_degree": 2,
-      "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+      "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
       "interval_constraints": 1,
       "encoding": "fixed64_v1",
-      "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+      "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
     },
     "metrics": {
       "sampled_hausdorff": 0.7254534345889198,
@@ -185,7 +185,7 @@
       0,
       1000
     ],
-    "coordinate_convention": "x sağa, y yukarı; piksel (r,c) = [c,c+1] × [999-r,1000-r]",
+    "coordinate_convention": "x right, y up; pixel (r,c) = [c,c+1] × [999-r,1000-r]",
     "foreground_pixels": 282790,
     "resampling": "threshold_then_nearest",
     "threshold_method": "global_inclusive",
@@ -301,7 +301,7 @@
     "reference_closure_roundoff": 0.0,
     "verified_numerical_certificate": false,
     "analytic_isotopy_proven_for_cad_file": false,
-    "scope": "CAD okuyucusundan tekrar alınan geometri; float64 kontrollü poligonlar. Kaynak model sertifikasından ayrıdır."
+    "scope": "Geometry re-read from the CAD reader; float64 controlled polygons. Separate from the source model certificate."
   },
   "physical_error_summary": {
     "unit": "mm",

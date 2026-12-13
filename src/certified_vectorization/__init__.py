@@ -1,4 +1,4 @@
-"""Görsel sınırlarını, öğrenilmiş model kullanmadan matematiksel eğrilere çevirir."""
+"""Converts image boundaries into mathematical curves without learned models."""
 
 from .models import AnalysisConfig, AnalysisResult
 from .pipeline import analyze

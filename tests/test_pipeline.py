@@ -1,4 +1,4 @@
-"""Normalizasyon, polinom, çıktı sözleşmesi ve kullanıcı hatası testleri."""
+"""Normalization, polynomial, output contract and user error tests."""
 
 import json
 import re
@@ -30,13 +30,13 @@ from certified_vectorization.polynomial import evaluate_polynomial, fit_polynomi
     ],
 )
 def test_invalid_settings(kwargs):
-    """Geçersiz sayısal ayarların algoritmaya ulaşmasını önler."""
+    """Prevents invalid numerical settings from reaching the algorithm."""
     with pytest.raises(ValueError):
         AnalysisConfig(**kwargs)
 
 
 def test_rectangle_normalization_and_exact_equations(tmp_path):
-    """Eski 1000 birimlik düzlemde oranı, koordinat yönünü ve dört kenarı doğrular."""
+    """Verifies aspect ratio, coordinate orientation and all four edges on the legacy 1000-unit plane."""
     path = tmp_path / "rectangle.png"
     Image.new("L", (200, 100), 0).save(path)
     result = analyze(path, AnalysisConfig(working_size=1000))
@@ -49,11 +49,11 @@ def test_rectangle_normalization_and_exact_equations(tmp_path):
     report = equation_report(result)
     assert "0≤t≤1" in report
     assert "G(x,y)=" in report
-    assert "YAKLAŞIK ÖRTÜK POLİNOM" not in report
+    assert "APPROXIMATE IMPLICIT POLYNOMIAL" not in report
 
 
 def test_native_plane_keeps_source_pixels(tmp_path):
-    """Varsayılan ayarda görsel yeniden örneklenmez; bir birim bir kaynak pikselidir."""
+    """With default settings the image is not resampled; one unit is one source pixel."""
     path = tmp_path / "rectangle.png"
     Image.new("L", (200, 100), 0).save(path)
     result = analyze(path)
@@ -67,7 +67,7 @@ def test_native_plane_keeps_source_pixels(tmp_path):
 
 
 def test_native_plane_preserves_thin_features_that_resampling_destroys(tmp_path):
-    """Yeniden örnekleme ince çizgileri koparır; yerel düzlem piksel topolojisini korur."""
+    """Resampling breaks thin lines; the native plane preserves pixel topology."""
     from certified_vectorization.evaluation import reference_topology
     from certified_vectorization.geometry import trace_boundaries
 
@@ -85,7 +85,7 @@ def test_native_plane_preserves_thin_features_that_resampling_destroys(tmp_path)
 
 
 def test_working_size_is_validated_and_old_projects_default_to_legacy_plane():
-    """Düzlem ayarı doğrulanır; mdl kod uzunluğu düzlemin kenarına göre büyür."""
+    """The plane setting is validated; the mdl code length grows with the plane side."""
     from certified_vectorization.evaluation import mdl_real_bits
 
     with pytest.raises(ValueError):
@@ -98,7 +98,7 @@ def test_working_size_is_validated_and_old_projects_default_to_legacy_plane():
 
 
 def test_transparency_is_white_and_threshold_is_inclusive(tmp_path):
-    """Saydam zemin ve eşik sınırındaki gri tonların sınıflandırılmasını doğrular."""
+    """Verifies classification of a transparent background and gray levels at the threshold."""
     source = Image.new("RGBA", (1000, 1000), (0, 0, 0, 0))
     source.putpixel((400, 600), (127, 127, 127, 255))
     source.putpixel((401, 600), (128, 128, 128, 255))
@@ -112,16 +112,16 @@ def test_transparency_is_white_and_threshold_is_inclusive(tmp_path):
 
 
 def test_white_image_and_missing_file_return_actionable_errors(tmp_path, capsys):
-    """Boş ve eksik görselde CLI'nin sıfır olmayan çıkış kodunu doğrular."""
+    """Verifies the CLI's non-zero exit code for a blank and a missing image."""
     path = tmp_path / "white.png"
     Image.new("L", (20, 20), 255).save(path)
     assert main([str(path)]) == 2
-    assert "siyah piksel" in capsys.readouterr().err
+    assert "black pixel" in capsys.readouterr().err
     assert main([str(tmp_path / "missing.png")]) == 2
 
 
 def test_quadratic_circle_has_nonzero_normalized_coefficients():
-    """Analitik çemberin ikinci derece polinomunu ve birim katsayı normunu doğrular."""
+    """Verifies the second-degree polynomial of an analytic circle and the unit coefficient norm."""
     t = np.linspace(0, 2 * np.pi, 400, endpoint=False)
     points = np.column_stack((500 + 300 * np.cos(t), 500 + 300 * np.sin(t)))
     fit = fit_polynomial(points, 2)
@@ -133,7 +133,7 @@ def test_quadratic_circle_has_nonzero_normalized_coefficients():
 
 
 def test_square_cannot_be_exact_quadratic():
-    """İkinci derecenin genel şekilleri tam temsil ettiği iddiasını engeller."""
+    """Prevents the claim that degree two represents general shapes exactly."""
     t = np.linspace(200, 800, 200)
     points = np.vstack(
         (
@@ -148,7 +148,7 @@ def test_square_cannot_be_exact_quadratic():
 
 
 def test_exports_are_parseable_and_pdf_is_a4(tmp_path):
-    """Gerçek analizden JSON, vektörel SVG ve A4 sayfa boyutlu PDF üretir."""
+    """Produces JSON, vector SVG and an A4-sized PDF from a real analysis."""
     image = Image.new("L", (100, 100), 255)
     draw = ImageDraw.Draw(image)
     draw.ellipse((10, 10, 89, 89), fill=0)
@@ -176,7 +176,7 @@ def test_exports_are_parseable_and_pdf_is_a4(tmp_path):
 
 
 def test_exif_and_coordinate_transform_roundtrip(tmp_path):
-    """Ham/yönlü boyutları ve iki yönlü kenar koordinatı dönüşümünü doğrular."""
+    """Verifies raw/oriented sizes and the bidirectional edge-coordinate transform."""
     image = Image.new("RGB", (120, 60), "black")
     exif = image.getexif()
     exif[274] = 6

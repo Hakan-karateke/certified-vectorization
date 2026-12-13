@@ -1,4 +1,4 @@
-"""D: kurulum yolları ve gerçek kullanıcı öncesi görev kartları için Türkçe masaüstü sekmesi."""
+"""Desktop tab for D: installation paths and task cards prepared before real users."""
 
 import json
 import tkinter as tk
@@ -24,10 +24,10 @@ from .pilot_pack import asset_path, build_pack, load_pack, task_instructions
 
 
 class PreparationPanel:
-    """Arka plan işçisini paylaşır; planı insan ölçümü veya uyumluluk sonucu saymaz."""
+    """Shares the background worker; never treats a plan as a human measurement or compatibility result."""
 
     def __init__(self, owner: Any, tab: ttk.Frame, workspace: Path) -> None:
-        """Proje içindeki ayarları okur; kendiliğinden program başlatmaz veya taramaz."""
+        """Reads settings inside the project; never launches or scans programs on its own."""
         self.owner, self.workspace = owner, workspace
         self.settings_path = workspace / "output/cad-programs.json"
         self.plan_path: Path | None = None
@@ -35,18 +35,18 @@ class PreparationPanel:
         self.paths = {p: tk.StringVar() for p in EXECUTABLES}
         self.versions = {p: tk.StringVar() for p in EXECUTABLES}
         self.confirmed = {p: tk.BooleanVar(value=False) for p in EXECUTABLES}
-        self.states = {p: tk.StringVar(value="Yol seçilmedi.") for p in EXECUTABLES}
+        self.states = {p: tk.StringVar(value="No path selected.") for p in EXECUTABLES}
         self._loading = False
         self._saved_settings = self._snapshot()
         heading = ttk.Label(
             tab,
-            text="1. Programları hazırlayın · 2. Aynı hedeflerle denemeye başlayın",
+            text="1. Prepare the programs · 2. Start trials with the same targets",
             font=("Segoe UI", 12, "bold"),
         )
         heading.pack(anchor="w")
         ttk.Label(
             tab,
-            text="AutoCAD ve SolidWorks'ü kendi lisans/erişiminizle D: üzerine kurabilirsiniz. Bulunan dosya, lisans veya içe alma başarısı anlamına gelmez. Gerçek sürümü ve ilk açılışı siz doğrulayın.",
+            text="You can install AutoCAD and SolidWorks on D: with your own license/access. A found file does not imply a license or import success. Verify the actual version and first launch yourself.",
             wraplength=1050,
         ).pack(anchor="w", pady=(6, 8))
         programs = ttk.Frame(tab)
@@ -57,10 +57,10 @@ class PreparationPanel:
             ttk.Entry(programs, textvariable=self.paths[product]).grid(
                 row=row * 2, column=1, sticky="ew", padx=5
             )
-            owner._button(programs, "Dosya seç", lambda p=product: self.pick(p)).grid(
+            owner._button(programs, "Select file", lambda p=product: self.pick(p)).grid(
                 row=row * 2, column=2, padx=3
             )
-            owner._button(programs, "Programı aç", lambda p=product: self.launch(p)).grid(
+            owner._button(programs, "Launch program", lambda p=product: self.launch(p)).grid(
                 row=row * 2, column=3, padx=3
             )
             ttk.Entry(programs, textvariable=self.versions[product], width=14).grid(
@@ -68,7 +68,7 @@ class PreparationPanel:
             )
             ttk.Checkbutton(
                 programs,
-                text="İlk açılışı yaptım",
+                text="First launch done",
                 variable=self.confirmed[product],
                 command=self.refresh,
             ).grid(row=row * 2, column=5)
@@ -79,29 +79,29 @@ class PreparationPanel:
         bar = ttk.Frame(tab)
         bar.pack(fill="x", pady=5)
         for label, command in [
-            ("Programları bul", self.scan),
-            ("Yolları ve sürümleri kaydet", self.save),
-            ("Hazırlık raporu kaydet", self.export_readiness),
+            ("Find programs", self.scan),
+            ("Save paths and versions", self.save),
+            ("Save readiness report", self.export_readiness),
         ]:
             owner._button(bar, label, command).pack(side="left", padx=(0, 5))
         ttk.Label(
             tab,
-            text="Sürüm kutusuna programın Hakkında ekranındaki gerçek sürümü yazın. Ayarlar: "
+            text="Enter the actual version from the program's About screen in the version box. Settings: "
             + str(self.settings_path),
             wraplength=1050,
         ).pack(anchor="w", pady=(0, 6))
         bar = ttk.Frame(tab)
         bar.pack(fill="x", pady=5)
         for label, command in [
-            ("Üç örnekli görev paketi oluştur", self.build),
-            ("Görev planı aç", self.open_plan),
-            ("Paket kılavuzunu aç", self.open_guide),
-            ("Görevi pilot formuna aktar", self.apply_task),
+            ("Build three-case task pack", self.build),
+            ("Open task plan", self.open_plan),
+            ("Open pack guide", self.open_guide),
+            ("Transfer task to pilot form", self.apply_task),
         ]:
             owner._button(bar, label, command).pack(side="left", padx=(0, 5))
         ttk.Label(
             tab,
-            text="İlk aşama: 18 içe alma görevi. Profil ve düzenlemeyle 54 planlı görev. Kişi ataması veya sonuç oluşmaz; başlangıç eğitim modudur.",
+            text="First stage: 18 import tasks. 54 planned tasks including profile and edit. No person assignment or result is created; the starting mode is training.",
             wraplength=1050,
         ).pack(anchor="w", pady=4)
         panes = ttk.Panedwindow(tab, orient="horizontal")
@@ -113,11 +113,11 @@ class PreparationPanel:
             left, columns=("order", "program", "case", "task", "method"), show="headings", height=9
         )
         for key, label, width in [
-            ("order", "Sıra", 40),
+            ("order", "Order", 40),
             ("program", "Program", 85),
-            ("case", "Örnek", 90),
-            ("task", "Görev", 90),
-            ("method", "Yöntem", 100),
+            ("case", "Case", 90),
+            ("task", "Task", 90),
+            ("method", "Method", 100),
         ]:
             self.tasks.heading(key, text=label)
             self.tasks.column(key, width=width, stretch=True)
@@ -136,11 +136,11 @@ class PreparationPanel:
         except (ValueError, OSError) as error:
             self.details.insert(
                 "1.0",
-                f"Kayıtlı program ayarları okunamadı: {error}\nDosya korunuyor. Yolları tekrar seçip açıkça kaydedebilirsiniz.",
+                f"Could not read saved program settings: {error}\nThe file is kept. You can reselect the paths and save them explicitly.",
             )
 
     def settings(self) -> ProgramSettings:
-        """Widget değerlerini doğrulanabilir, çalıştırılabilir içerik taşımayan kayda çevirir."""
+        """Converts widget values into a validatable record with no executable content."""
         return ProgramSettings(
             {
                 p: ProgramLocation(
@@ -153,7 +153,7 @@ class PreparationPanel:
         )
 
     def _snapshot(self) -> tuple:
-        """Kaydedilmemiş yol/sürüm beyanını doğrulama yapmadan karşılaştırır."""
+        """Compares unsaved path/version declarations without validation."""
         return tuple(
             (self.paths[p].get(), self.versions[p].get(), self.confirmed[p].get())
             for p in EXECUTABLES
@@ -161,11 +161,11 @@ class PreparationPanel:
 
     @property
     def dirty(self) -> bool:
-        """Program hazırlığı kaydedilmeden pencere kapanışında uyarılmasını sağlar."""
+        """Ensures a warning on window close while program preparation is unsaved."""
         return self._snapshot() != self._saved_settings
 
     def set_settings(self, settings: ProgramSettings) -> None:
-        """Yükleme sırasında operatörün eski ilk açılış beyanını yanlışlıkla silmez."""
+        """Does not accidentally clear the operator's earlier first-launch declaration while loading."""
         self._loading = True
         for product, location in settings.programs.items():
             self.paths[product].set(location.path)
@@ -178,7 +178,7 @@ class PreparationPanel:
             self.owner.freecad_path.set(freecad_command(settings))
 
     def _path_changed(self, product: str) -> None:
-        """Başka kuruluma geçildiğinde önceki sürüm/ilk açılış onayını taşımayı önler."""
+        """Prevents carrying over the previous version/first-launch confirmation when switching installations."""
         if not self._loading:
             self.confirmed[product].set(False)
             self.versions[product].set("")
@@ -187,41 +187,41 @@ class PreparationPanel:
             self.refresh()
 
     def refresh(self) -> None:
-        """Yalnız dosya varlığı ve operatör onayını gösterir; uyumluluk iddiası üretmez."""
+        """Shows only file existence and operator confirmation; makes no compatibility claim."""
         for product in EXECUTABLES:
             path = self.paths[product].get().strip()
             exists = bool(
                 path and Path(path).is_file() and Path(path).name.casefold() == EXECUTABLES[product]
             )
             text = (
-                "Dosya bulundu; ilk açılış/sürüm onayı bekleniyor."
+                "File found; awaiting first-launch/version confirmation."
                 if exists
-                else "Program yolu bulunamadı; kurulum veya Dosya seç gerekli."
+                else "Program path not found; install the program or use Select file."
             )
             if exists and self.confirmed[product].get() and self.versions[product].get().strip():
-                text = "Operatör açılışı onayladı; gerçek görev/uyumluluk henüz doğrulanmadı."
+                text = "Operator confirmed the launch; actual task/compatibility not yet verified."
             self.states[product].set(text)
 
     def pick(self, product: str) -> None:
-        """D: dahil kullanıcının kendi kurulumundaki GUI programını seçer."""
+        """Selects the GUI program from the user's own installation, including D:."""
         path = filedialog.askopenfilename(
             parent=self.owner.window,
-            title=f"{product}: {EXECUTABLES[product]} seçin",
+            title=f"{product}: select {EXECUTABLES[product]}",
             initialdir="D:/",
-            filetypes=[("CAD programı", "*.exe")],
+            filetypes=[("CAD program", "*.exe")],
         )
         if path:
             self.paths[product].set(path)
 
     def scan(self) -> None:
-        """Bilinen kurulum köklerini arka planda sınırlı tarar; dolu yolları değiştirmez."""
+        """Performs a bounded background scan of known install roots; does not change filled-in paths."""
 
         def done(found: dict) -> None:
             for product, paths in found.items():
                 if paths and not self.paths[product].get().strip():
                     self.paths[product].set(paths[-1])
             self.owner.status.set(
-                "Sınırlı tarama tamamlandı. Bulunamayan kurulumları Dosya seç ile gösterebilirsiniz."
+                "Bounded scan finished. Use Select file to point to installations that were not found."
             )
             self.details.delete("1.0", "end")
             self.details.insert("1.0", json.dumps(found, ensure_ascii=False, indent=2))
@@ -237,7 +237,7 @@ class PreparationPanel:
         )
 
     def save(self) -> None:
-        """Yol/sürüm beyanlarını proje içindeki yerel ayar dosyasına kaydeder."""
+        """Saves path/version declarations to the local settings file inside the project."""
         try:
             settings = self.settings()
             settings.validate()
@@ -256,10 +256,10 @@ class PreparationPanel:
                 done=done,
             )
         except ValueError as error:
-            messagebox.showerror("Program ayarları", str(error), parent=self.owner.window)
+            messagebox.showerror("Program settings", str(error), parent=self.owner.window)
 
     def export_readiness(self) -> None:
-        """Gerçek yerel dosya kontrolünü başarı/insan sonucu içermeyen JSON'a yazar."""
+        """Writes the actual local file check to JSON with no success/human result."""
         from .pilot import atomic_text
 
         try:
@@ -275,31 +275,31 @@ class PreparationPanel:
                     lambda p: json.loads(p.read_text(encoding="utf8")),
                 )
         except (ValueError, OSError) as error:
-            messagebox.showerror("Hazırlık raporu", str(error), parent=self.owner.window)
+            messagebox.showerror("Readiness report", str(error), parent=self.owner.window)
 
     def launch(self, product: str) -> None:
-        """Yalnız açık düğme eyleminde GUI'yi açar; belge, makro veya kurucu yüklemez."""
+        """Opens the GUI only on an explicit button action; loads no document, macro or installer."""
         try:
             launch_program(product, self.paths[product].get().strip())
             self.owner.status.set(
-                f"{product} başlatma isteği gönderildi. İlk açılışı ve gerçek sürümü program içinde kontrol edin."
+                f"{product} launch requested. Check the first launch and the actual version inside the program."
             )
         except (ValueError, OSError) as error:
-            messagebox.showerror("Program açılamadı", str(error), parent=self.owner.window)
+            messagebox.showerror("Could not launch program", str(error), parent=self.owner.window)
 
     def build(self) -> None:
-        """Aynı üç kayıtlı örnekten gerçek dokuz CAD dosyasını arka planda üretir."""
+        """Generates nine real CAD files from the same three saved cases in the background."""
         source = self.workspace / "examples/cad_product_validation"
         if not source.is_dir():
             selected = filedialog.askdirectory(
                 parent=self.owner.window,
-                title="circle, ring, mixed model.json örneklerinin klasörü",
+                title="Folder containing the circle, ring, mixed model.json cases",
             )
             if not selected:
                 return
             source = Path(selected)
         target = filedialog.askdirectory(
-            parent=self.owner.window, title="Yeni görev paketi için çıktı klasörü"
+            parent=self.owner.window, title="Output folder for the new task pack"
         )
         if target:
             self.owner.job(
@@ -311,21 +311,21 @@ class PreparationPanel:
             )
 
     def _built(self, path: Path) -> None:
-        """İşçinin doğruladığı planı ana olay döngüsünde yüklemeye alır."""
+        """Schedules loading of the worker-validated plan on the main event loop."""
         self.owner.job(load_pack, path, done=lambda data: self.set_plan(path, data))
 
     def open_plan(self) -> None:
-        """Taşınmış paketin bağıl yollarını/hash'lerini doğrular; önceki planı korur."""
+        """Validates relative paths/hashes of a moved pack; keeps the previous plan."""
         path = filedialog.askopenfilename(
             parent=self.owner.window,
-            title="plan.json görev planını açın",
-            filetypes=[("Görev planı", "*.json")],
+            title="Open the plan.json task plan",
+            filetypes=[("Task plan", "*.json")],
         )
         if path:
             self.owner.job(load_pack, path, done=lambda data: self.set_plan(Path(path), data))
 
     def set_plan(self, path: Path, plan: dict) -> None:
-        """Gözlem sayısını değiştirmeden görevleri gösterir."""
+        """Shows tasks without changing the observation count."""
         self.plan_path, self.plan = Path(path), plan
         self.tasks.delete(*self.tasks.get_children())
         for task in plan["tasks"]:
@@ -343,10 +343,10 @@ class PreparationPanel:
             )
         self.tasks.selection_set(plan["tasks"][0]["id"])
         self.describe_task()
-        self.owner.status.set(f"54 planlı görev yüklendi; insan sonucu oluşmadı. {path}")
+        self.owner.status.set(f"54 planned tasks loaded; no human result created. {path}")
 
     def selected_task(self) -> dict | None:
-        """Seçili plan görevini döndürür; otomatik deneme veya başarı oluşturmaz."""
+        """Returns the selected plan task; creates no automatic trial or success."""
         selected = self.tasks.selection()
         return (
             next((t for t in self.plan["tasks"] if t["id"] == selected[0]), None)
@@ -355,22 +355,22 @@ class PreparationPanel:
         )
 
     def describe_task(self, *_: Any) -> None:
-        """Denklem/katsayı dosyası ile ölçüm kapsamını seçili görevde gösterir."""
+        """Shows the equation/coefficient files and measurement scope for the selected task."""
         if (task := self.selected_task()) and self.plan is not None:
             case = self.plan["cases"][task["case"]]
             self.details.delete("1.0", "end")
             self.details.insert(
                 "1.0",
                 task_instructions(self.plan, task)
-                + "\n\nCAD dosyası: "
+                + "\n\nCAD file: "
                 + case["cad"][task["format"]]
-                + "\nHedef katsayıları: "
+                + "\nTarget coefficients: "
                 + case["parameters"]
-                + "\nTüm denklemler, model/kaynak önizlemesi ve dosya bağlantıları Paket kılavuzunu aç düğmesindedir.",
+                + "\nAll equations, model/source previews and file links are available via Open pack guide.",
             )
 
     def apply_task(self) -> None:
-        """Hash'leri tekrar işçide denetleyip yalnız ardından ölçüm formunu doldurur."""
+        """Re-checks hashes in the worker and only then fills the measurement form."""
         task = self.selected_task()
         if task and self.plan_path:
             path, task_id = self.plan_path, task["id"]
@@ -382,7 +382,7 @@ class PreparationPanel:
             self.owner.job(load_pack, path, done=done)
 
     def open_guide(self) -> None:
-        """Değiştirilmiş HTML'i açmadan önce paket hash'lerini arka planda kontrol eder."""
+        """Checks pack hashes in the background so that modified HTML is never opened."""
         if self.plan_path:
             path = self.plan_path
             self.owner.job(

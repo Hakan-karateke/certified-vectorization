@@ -1,0 +1,8 @@
+{
+ "Çember/elips: örtük konik derecesi; diğerleri: parça polinom derecesi.": "Circle/ellipse: implicit conic degree; others: piece polynomial degree.",
+ "Özgün SVG korunur; PNG dönüşümü ayrı render betiğiyle yapılır.": "The original SVG is kept; the PNG conversion is done by a separate render script.",
+ "Eğri topolojisi tolerans kontrollü poligonunda denetlenir; analitik izotopi kanıtı değildir.": "Curve topology is checked on its tolerance-controlled polygon; this is not an analytic isotopy proof.",
+ "Normalize raster piksel sınırı; ideal sürekli referans bu 40 görsel için bilinmiyor.": "Normalized raster pixel boundary; the ideal continuous reference is unknown for these 40 images.",
+ "İdeal sürekli referans bilinmiyor; hata normalize piksel sınırına göredir. Eğri topolojisi kontrollü poligonda denetlenir.": "The ideal continuous reference is unknown; the error is relative to the normalized pixel boundary. Curve topology is checked on the controlled polygon.",
+ "Dört eşzamanlı süreç; p50/p95 tek etkileşimli analiz süresi veya hızlanma katsayısı değildir. İş süresi başlatma ve sıkı seçimi de içerir.": "Four concurrent processes; p50/p95 is neither a single interactive analysis time nor a speed-up factor. The job time also includes start-up and the strict selection."
+}

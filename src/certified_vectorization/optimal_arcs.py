@@ -1,27 +1,27 @@
-"""Kapalı piksel sınırı için düğüm kısıtlı en az parçalı doğru + çember yayı halkası.
+"""Node-constrained minimum-piece line + circular-arc ring for a closed pixel boundary.
 
-Sınıf: halkanın düğümleri P'nin alt dizisidir; ardışık iki seçili düğüm a, b
-arasındaki parça ya [a, b] doğru parçası ya da a'dan b'ye, bulge β = tan(θ/4),
-0 < |β| ≤ β_max < 1 olan küçük çember yayıdır (θ yönlü merkez açısı). Bir parça,
-atladığı alt zincirin **bütün düğümleri** parçaya en çok τ uzaktaysa geçerlidir.
-β = 0 doğru parçasıdır; o durumda ölçüt kiriş kapsülü ölçütüyle aynıdır, yani
-sınıf düğüm kısıtlı çokgenleri kapsar. Yaylar en çok max_span düğüm atlar.
+Class: the nodes of the ring are a subsequence of P; between two consecutive chosen
+nodes a, b the piece is either the segment [a, b] or a small circular arc from a to b
+with bulge β = tan(θ/4), 0 < |β| ≤ β_max < 1 (θ the signed central angle). A piece
+is valid if **all nodes** of the sub-chain it skips are within τ of the piece.
+β = 0 is the segment; in that case the criterion equals the chord-capsule criterion,
+so the class contains the node-constrained polygons. Arcs skip at most max_span nodes.
 
-Yöntem: a ve b'den geçen küçük yaylar, çapı [a, b] olan diski β'ya göre
-monoton biçimde yapraklar. Bu yüzden bir p düğümü için dist(p, yay_β) ≤ τ
-koşulunu sağlayan β kümesi bir aralıktır ve sonlu uçları, a ile b'den geçip
-(p, τ) çemberine teğet olan iki çemberin bulge değerleridir (kapalı biçimli
-ikinci derece denklem). Bir (a, b) çifti, bütün ara düğümlerin aralıkları
-kesişiyorsa geçerlidir. Aralıklar float64 ile τ'nun **üst kümesinde** bulunur;
-en kısa tur seçildikten sonra her parça tam rasyonel aritmetikle yeniden
-denetlenir. Denetim tutmazsa parça grafikten çıkarılır ve tur yeniden aranır.
-İlk turun uzunluğu kanıtlı alt sınırdır; doğrulanan tur aynı uzunluktaysa
-sonuç bu sınıfta optimumdur.
+Method: the small arcs through a and b foliate the disc with diameter [a, b]
+monotonically in β. Hence for a node p the set of β satisfying dist(p, arc_β) ≤ τ
+is an interval, and its finite endpoints are the bulge values of the two circles
+through a and b tangent to the circle (p, τ) (a closed-form quadratic
+equation). A pair (a, b) is valid if the intervals of all intermediate nodes
+intersect. The intervals are found in float64 for a **superset** of τ; after the
+shortest tour is chosen every piece is re-checked with exact rational
+arithmetic. If a check fails the piece is removed from the graph and the tour is searched again.
+The length of the first tour is a proven lower bound; if the verified tour has the same
+length the result is optimal in this class.
 
-Düğümler zincir boyunca en çok `spacing` aralıklı olmalıdır (dense_nodes):
-ölçüt yalnızca düğümleri denetler, seyrek düğümlü uzun bir kenardan yay
-serbestçe uzaklaşabilir. Sürekli Hausdorff hatası ve topoloji bağımsız
-sertifikayla ayrıca kanıtlanmalıdır.
+Nodes must be at most `spacing` apart along the chain (dense_nodes):
+the criterion checks only nodes, so an arc may drift freely away from a long
+edge with sparse nodes. Continuous Hausdorff error and topology must be proven
+separately by an independent certificate.
 """
 
 from fractions import Fraction as Q
@@ -39,9 +39,9 @@ _LINE_BETA = 1e-7
 
 
 def dense_nodes(boundary: Boundary, spacing: float = 0.5) -> np.ndarray:
-    """Halka köşelerini ve her kenarın en çok `spacing` aralıklı iç noktalarını döndürür."""
+    """Returns the ring vertices and the interior points of each edge at most `spacing` apart."""
     if not np.isfinite(spacing) or spacing <= 0:
-        raise ValueError("Düğüm aralığı pozitif ve sonlu olmalıdır.")
+        raise ValueError("Node spacing must be positive and finite.")
     vertices = np.asarray(boundary.vertices, dtype=float)
     rows = []
     for a, b in zip(vertices, np.roll(vertices, -1, axis=0), strict=True):
@@ -51,7 +51,7 @@ def dense_nodes(boundary: Boundary, spacing: float = 0.5) -> np.ndarray:
 
 
 def _arc_distance(xi: np.ndarray, eta: np.ndarray, h: np.ndarray, beta: np.ndarray) -> np.ndarray:
-    """Yerel (ξ, η) noktasının bulge β yayına uzaklığı; β'nın yönü +η'dır."""
+    """Distance from the local point (ξ, η) to the bulge-β arc; the direction of β is +η."""
     ends = np.hypot(np.abs(xi) - h, eta)
     straight = np.abs(beta) < _LINE_BETA
     safe = np.where(straight, 1.0, beta)
@@ -60,7 +60,7 @@ def _arc_distance(xi: np.ndarray, eta: np.ndarray, h: np.ndarray, beta: np.ndarr
     rho = np.hypot(xi, eta - t)
     inside = np.sign(safe) * (eta - t) * radius >= rho * np.abs(t)
     with np.errstate(divide="ignore", invalid="ignore"):
-        # Nokta çemberin merkezindeyse ve yarıçap sıfırsa 0/0 oluşur; o dal seçilmez.
+        # If the point is at the circle centre and the radius is zero, 0/0 occurs; that branch is not selected.
         radial = np.abs(xi * xi + eta * eta - h * h - 2 * eta * t) / (rho + radius)
     curved = np.where(inside, radial, ends)
     flat = np.where(np.abs(xi) <= h, np.abs(eta), ends)
@@ -70,10 +70,10 @@ def _arc_distance(xi: np.ndarray, eta: np.ndarray, h: np.ndarray, beta: np.ndarr
 def _bulge_intervals(
     a: np.ndarray, b: np.ndarray, points: np.ndarray, tolerance: float
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Her (a_n, b_n) çifti için ara düğümlerin ortak geçerli β aralığı [lo, hi].
+    """For each pair (a_n, b_n), the common valid β interval [lo, hi] of the intermediate nodes.
 
-    a, b: (N, 2); points: (N, P, 2). lo > hi boş aralıktır. Sonuç τ + pay için
-    hesaplandığından gerçek geçerli kümenin üst kümesidir.
+    a, b: (N, 2); points: (N, P, 2). lo > hi is an empty interval. Since the result is
+    computed for τ + margin, it is a superset of the true valid set.
     """
     tol = tolerance + _MARGIN
     u = b - a
@@ -123,15 +123,15 @@ def _arc_steps(
     refine: int = 64,
     full_below: int = 128,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """valid[d-1, i]: p_i → p_{i+d} için τ⁺-geçerli bir küçük yay olabilir (üst küme).
+    """valid[d-1, i]: p_i → p_{i+d} may be a τ⁺-valid small arc (superset).
 
-    Ara düğümlerin eşit aralıklı bir alt kümesi sınanır (önce `probe`, geçenlerde
-    `refine` düğüm); daha az kısıt daha büyük küme verdiğinden sonuç gerçek geçerli
-    kümenin üst kümesidir. En çok `full_below` düğüm atlayan çiftler burada bütün
-    ara düğümlerle sınanır ve ikinci dönen matriste işaretlenir; daha uzun
-    çiftlerin tam denetimi tur aranırken, yalnızca kullanıldıkları yerde yapılır.
-    Doğru parçası zaten geçerli olan çiftler atlanır: β = 0 aynı aralıktadır ve
-    tur uzunluğunu değiştirmez.
+    An evenly spaced subset of the intermediate nodes is tested (first `probe`, then
+    `refine` nodes for those that pass); fewer constraints give a larger set, so the result
+    is a superset of the true valid set. Pairs skipping at most `full_below` nodes are
+    tested here against all intermediate nodes and marked in the second returned
+    matrix; the full check of longer pairs is done during the tour search, only
+    where they are used. Pairs whose segment is already valid are skipped: β = 0
+    lies in the same interval and does not change the tour length.
     """
     m = len(points)
     depth = max(0, min(max_span, m - 1))
@@ -159,7 +159,7 @@ def _arc_steps(
         for stage in stages:
             if stage <= len(offsets):
                 continue
-            # Seyrek ön elemeyi geçen çiftler daha sık bir alt kümeyle yeniden sınanır.
+            # Pairs passing the sparse pre-filter are re-tested with a denser subset.
             passing = np.flatnonzero(row)
             every = np.unique(np.round(np.linspace(1, d - 1, min(d - 1, stage))).astype(int))
             offsets = every
@@ -179,11 +179,11 @@ def _arc_steps(
 
 
 def _layered_cycle(valid: np.ndarray, start: int, limit: int) -> list[int] | None:
-    """start'tan bir tam tur atan en az parçalı yolu genişlik öncelikli arar.
+    """Breadth-first search for the minimum-piece path making one full tour from start.
 
-    valid[d-1, i] adım matrisidir. Her konum bir kez genişletilir; `limit`
-    parçadan uzun turlar aranmaz. Tur yoksa None, üç parçadan kısa bir tur varsa
-    boş liste döner (o durumda çağıran tam katmanlı yola başvurur).
+    valid[d-1, i] is the step matrix. Each position is expanded once; tours longer
+    than `limit` pieces are not searched. Returns None if there is no tour, and an
+    empty list if a tour with fewer than three pieces exists (the caller then falls back to the full layered path).
     """
     depth, m = valid.shape
     parent = np.full(m + 1, -1, dtype=np.int64)
@@ -206,7 +206,7 @@ def _layered_cycle(valid: np.ndarray, start: int, limit: int) -> list[int] | Non
         seen[frontier] = True
         if seen[m]:
             if count < 3:
-                # Üç parçadan kısa tur: genişlik öncelikli arama üç parçalıyı göremez.
+                # Tour with fewer than three pieces: breadth-first search cannot see the three-piece one.
                 return []
             path, position = [], m
             while position:
@@ -218,15 +218,15 @@ def _layered_cycle(valid: np.ndarray, start: int, limit: int) -> list[int] | Non
 
 
 def _fast_cycle(valid: np.ndarray) -> list[int] | None:
-    """Adım matrisinde en az parçalı kapalı turu (artan düğüm sırası) bulur.
+    """Finds the minimum-piece closed tour (increasing node order) in the step matrix.
 
-    Her tur, hiçbir adımın üzerinden atlayamadığı pencerenin bir düğümüne uğrar.
-    Pencerenin her düğümü için ucuz bir alt sınır hesaplanır: q ≤ p konumlarından
-    tek adımda ulaşılan en uzak konumun önek maksimumuyla atlayarak bir turu
-    tamamlamak için gereken adım sayısı, o düğümden geçen hiçbir turdan büyük
-    değildir. Katmanlı arama alt sınırı küçük olandan başlar ve alt sınırı eldeki
-    en iyi turdan küçük olmayan düğümlerde yapılmaz. Üç parçadan kısa turlu çok
-    küçük halkalarda optimal_polygon'daki katmanlı yola dönülür.
+    Every tour visits a node of the window that no step can jump over.
+    For each window node a cheap lower bound is computed: the number of steps
+    needed to complete a tour by jumping with the prefix maximum of the farthest
+    position reachable in one step from positions q ≤ p is no larger than any tour
+    through that node. The layered search starts from the smallest lower bound and is
+    skipped at nodes whose lower bound is not smaller than the best tour so far. For very
+    small rings with tours of fewer than three pieces, the layered path in optimal_polygon is used.
     """
     depth, m = valid.shape
     reach = np.where(valid.any(0), depth - np.argmax(valid[::-1], axis=0), 0)
@@ -267,7 +267,7 @@ def _fast_cycle(valid: np.ndarray) -> list[int] | None:
 
 
 def arc_exact(points: np.ndarray, i: int, d: int, bulge: float, tolerance: float) -> bool:
-    """p_i → p_{i+d} yayının bütün ara düğümlere uzaklığını tam aritmetikle sınar."""
+    """Tests the distance of the arc p_i → p_{i+d} to all intermediate nodes with exact arithmetic."""
     m = len(points)
     beta = Q(float(bulge))
     a = tuple(Q(float(x)) for x in points[i])
@@ -275,8 +275,8 @@ def arc_exact(points: np.ndarray, i: int, d: int, bulge: float, tolerance: float
     if a == b or not 0 < abs(beta) < 1:
         return False
     limit = Q(float(tolerance)) ** 2
-    # Pozitif bulge sağa bombelenir, merkez soldadır: orta nokta + (1-β²)/(4β) · j,
-    # j = (a_y-b_y, b_x-a_x) sol normal (boyu |ab|).
+    # A positive bulge bulges to the right, the centre is on the left: midpoint + (1-β²)/(4β) · j,
+    # j = (a_y-b_y, b_x-a_x) left normal (length |ab|).
     factor = (1 - beta * beta) / (4 * beta)
     c = (
         (a[0] + b[0]) / 2 + factor * (a[1] - b[1]),
@@ -305,6 +305,90 @@ def arc_exact(points: np.ndarray, i: int, d: int, bulge: float, tolerance: float
     return True
 
 
+def _segment_area(a: np.ndarray, b: np.ndarray, beta: float) -> float:
+    """Signed area between the chord a→b and the arc of bulge beta (positive bulges right)."""
+    if not beta:
+        return 0.0
+    chord = float(np.hypot(*(b - a)))
+    theta = 4.0 * np.arctan(abs(beta))
+    radius = chord / (2.0 * np.sin(theta / 2.0))
+    return float(np.sign(beta)) * radius * radius / 2.0 * (theta - np.sin(theta))
+
+
+def _choose_bulge(points: np.ndarray, i: int, d: int, tolerance: float) -> float | None:
+    """Midpoint of the admissible bulge interval if that arc passes the exact test, else None."""
+    m = len(points)
+    inner = points[(i + np.arange(1, d)) % m][None, :, :]
+    ends = points[[i]], points[[(i + d) % m]]
+    lo, hi = _bulge_intervals(*ends, inner, tolerance)
+    if lo[0] > hi[0]:
+        return None
+    safe_lo, safe_hi = _bulge_intervals(*ends, inner, tolerance - 2 * _MARGIN)
+    if safe_lo[0] <= safe_hi[0]:
+        lo, hi = safe_lo, safe_hi
+    beta = float((lo[0] + hi[0]) / 2)
+    if abs(beta) >= _LINE_BETA and arc_exact(points, i, d, beta, tolerance):
+        return beta
+    return None
+
+
+def _two_piece_ring(
+    points: np.ndarray,
+    tolerance: float,
+    candidates: np.ndarray,
+    lines: np.ndarray,
+    attempts: int = 64,
+) -> tuple[bool, dict | None]:
+    """Searches a closed ring of two pieces p_i → p_j → p_i with at least one arc.
+
+    candidates[d-1, i] marks pieces of the superset graph (allowed lines and arcs,
+    including pieces rejected in exact arithmetic); lines marks the straight ones.
+    Two pieces on the same chord meet only at its end points unless they coincide,
+    so the ring is simple if its signed area is non-zero; it must also have the
+    orientation of the node sequence. Returns (exists in the superset, verified ring).
+    """
+    m = len(points)
+    depth = candidates.shape[0]
+    orientation = np.sign(
+        np.sum(points[:, 0] * np.roll(points[:, 1], -1) - np.roll(points[:, 0], -1) * points[:, 1])
+    )
+    exists = False
+    tried = 0
+    for d in range(1, depth + 1):
+        e = m - d
+        if e < d or e > depth:
+            continue
+        first = candidates[d - 1]
+        second = np.roll(candidates[e - 1], -d)
+        straight = lines[d - 1] & np.roll(lines[e - 1], -d)
+        for i in np.flatnonzero(first & second & ~straight):
+            exists = True
+            if tried >= attempts:
+                return exists, None
+            tried += 1
+            j = (i + d) % m
+            bulges = []
+            for start, span in ((int(i), d), (int(j), e)):
+                beta = None
+                if lines[span - 1, start] and _edge_exact(points, start, span, tolerance):
+                    beta = 0.0
+                if beta is None:
+                    beta = _choose_bulge(points, start, span, tolerance)
+                bulges.append(beta)
+            if None in bulges or not any(bulges):
+                continue
+            area = _segment_area(points[i], points[j], bulges[0]) + _segment_area(
+                points[j], points[i], bulges[1]
+            )
+            if abs(area) < 1e-9 or np.sign(area) != orientation:
+                continue
+            nodes, order = [int(i), int(j)], [bulges[0], bulges[1]]
+            if j < i:
+                nodes, order = [int(j), int(i)], [bulges[1], bulges[0]]
+            return exists, {"nodes": nodes, "bulges": order}
+    return exists, None
+
+
 def min_piece_ring(
     points: np.ndarray,
     tolerance: float,
@@ -313,28 +397,32 @@ def min_piece_ring(
     radius: int = 24,
     forbidden: set[tuple[int, int]] | None = None,
     graph: dict | None = None,
+    two_pieces: bool = False,
 ) -> dict:
-    """Sıralı kapalı düğüm dizisinde en az parçalı doğru + yay halkasını bulur.
+    """Finds the minimum-piece line + arc ring on an ordered closed node sequence.
 
-    forbidden: grafikten çıkarılan (başlangıç düğümü, adım) parçaları (açıklık
-    onarımı). Verilirse alt sınır yalnızca bu kısıtlı sınıf için geçerlidir.
-    graph: aynı düğüm ve toleransla yinelenen çağrılar için aday grafiği önbelleği.
+    two_pieces: also admit rings of two pieces (at least one of them an arc);
+    otherwise every ring has at least three pieces, as in the polygon class.
+
+    forbidden: (start node, step) pieces removed from the graph (clearance
+    repair). If given, the lower bound is valid only for this restricted class.
+    graph: candidate graph cache for repeated calls with the same nodes and tolerance.
 
     Returns:
-        nodes: seçilen düğüm indeksleri (artan); bulges: nodes[k] → nodes[k+1]
-        parçasının bulge değeri (0 doğru parçası); piece_count; arc_count;
-        lower_bound: τ için kanıtlı alt sınır; optimal: piece_count == lower_bound;
-        pruned: bütün ara düğümlerle denetimde geçersiz çıkan (alt sınırı bozmayan)
-        parça sayısı; repairs: üst kümede geçerli görünüp tam aritmetikte
-        doğrulanamayan parça sayısı; alt sınır o parçaları da içeren üst küme
-        grafiğinde hesaplanır.
+        nodes: chosen node indices (increasing); bulges: bulge value of the piece
+        nodes[k] → nodes[k+1] (0 for a segment); piece_count; arc_count;
+        lower_bound: proven lower bound for τ; optimal: piece_count == lower_bound;
+        pruned: number of pieces found invalid when checked against all intermediate nodes
+        (not affecting the lower bound); repairs: number of pieces that looked valid in the
+        superset but could not be verified in exact arithmetic; the lower bound is computed
+        on the superset graph that also contains those pieces.
     """
     points = np.asarray(points, dtype=float)
     m = len(points)
     if m < 3 or points.shape != (m, 2) or not np.isfinite(points).all():
-        raise ValueError("Min-# araması en az üç sonlu düzlem noktası gerektirir.")
+        raise ValueError("Min-# search requires at least three finite plane points.")
     if not np.isfinite(tolerance) or tolerance <= 0:
-        raise ValueError("Min-# toleransı pozitif ve sonlu olmalıdır.")
+        raise ValueError("Min-# tolerance must be positive and finite.")
     if graph is not None and graph.get("key") == (m, float(tolerance), max_span):
         # Same nodes and tolerance: reuse the candidate graph and every exact
         # check made so far (removals are proofs of invalidity and stay valid).
@@ -344,9 +432,9 @@ def min_piece_ring(
         line_ok, chosen, reach = graph["line_ok"], graph["chosen"], graph["reach"]
     else:
         line_steps = _shortcut_steps(points, tolerance)
-        # Sıkı toleransta sahte uygun çiftler çoktur ve baştan elemek ucuzdur; gevşek
-        # toleransta uzun gerçek yaylar çoktur ve yalnızca kullanılanı sınamak ucuzdur.
-        # Bu seçim yalnızca süreyi etkiler: iki yol da aynı üst kümeden başlar.
+        # At tight tolerance there are many spurious feasible pairs and pre-filtering is cheap; at loose
+        # tolerance there are many long true arcs and testing only the used ones is cheap.
+        # This choice only affects run time: both paths start from the same superset.
         eager = tolerance < 1.5
         arcs_valid, arcs_complete = _arc_steps(
             points,
@@ -386,11 +474,11 @@ def min_piece_ring(
             allowed[d - 1, i % m] = False
 
     def verify_block(i: int, d: int) -> int:
-        """(i, d) çevresindeki aday yayları bütün ara düğümlerle sınar; düşen sayısını döndürür."""
+        """Tests candidate arcs around (i, d) against all intermediate nodes; returns the number dropped."""
         removed = 0
         offsets = np.arange(-radius, radius + 1)
         for step in range(max(2, d - 2 * radius), min(reach, d + 2 * radius) + 1):
-            # Başlangıç i+s, bitiş i+d+e: adım = d + e - s, |s|, |e| ≤ radius.
+            # Start i+s, end i+d+e: step = d + e - s, |s|, |e| ≤ radius.
             shift = offsets[np.abs(step - d + offsets) <= radius]
             index = (i + shift) % m
             index = index[arcs[step - 1, index] & ~verified[step - 1, index]]
@@ -410,9 +498,9 @@ def min_piece_ring(
     while True:
         cycle = _fast_cycle((lines | arcs) & allowed)
         if cycle is None:
-            raise ValueError("Min-# grafiğinde kapalı tur bulunamadı.")
+            raise ValueError("No closed tour found in the min-# graph.")
         if not repairs:
-            # Yalnızca kanıtlı geçersiz parçalar çıkarıldı: grafik hâlâ üst kümedir.
+            # Only provably invalid pieces were removed: the graph is still a superset.
             lower = len(cycle)
         failed = False
         bulges = []
@@ -461,10 +549,10 @@ def min_piece_ring(
         if not failed:
             break
         if repairs > max_repairs:
-            raise ValueError("Doğru + yay turu tam aritmetikte doğrulanamadı.")
+            raise ValueError("Line + arc tour could not be verified in exact arithmetic.")
     while repairs:
-        # Alt sınır, tam aritmetikte reddedilen parçaları da içeren üst küme grafiğinde
-        # aranır; yalnızca bütün ara düğümlerle geçersizliği gösterilen yaylar çıkarılır.
+        # The lower bound is searched on the superset graph that also contains pieces rejected in
+        # exact arithmetic; only arcs shown invalid against all intermediate nodes are removed.
         bound = _fast_cycle((lines | arcs | rejected) & allowed)
         changed = False
         for i, j in zip(bound, bound[1:] + bound[:1], strict=True):
@@ -477,6 +565,16 @@ def min_piece_ring(
         if not changed:
             lower = len(bound)
             break
+    if two_pieces and len(cycle) > 2:
+        # Rings of two pieces (at least one arc) are admitted as well; the search above
+        # only sees tours of three or more pieces.
+        exists, ring = _two_piece_ring(
+            points, tolerance, (lines | arcs | rejected) & allowed, lines
+        )
+        if ring is not None:
+            cycle, bulges, lower = ring["nodes"], ring["bulges"], 2
+        elif exists:
+            lower = 2
     return {
         "nodes": cycle,
         "bulges": bulges,
@@ -495,13 +593,13 @@ def min_piece_ring(
 def line_arc_pieces(
     points: np.ndarray, result: dict, boundary_id: int, component_id: int
 ) -> list[CurvePiece]:
-    """min_piece_ring sonucunu doğru ve rasyonel çember yayı parçalarına dönüştürür."""
+    """Converts a min_piece_ring result into line and rational circular-arc pieces."""
     nodes = result["nodes"]
     pieces = []
     for i, j, beta in zip(nodes, nodes[1:] + nodes[:1], result["bulges"], strict=True):
         a, b = points[i].tolist(), points[j].tolist()
         if beta:
-            # rational_arcs sözleşmesinde pozitif bulge a→b'nin sağına bombelenir.
+            # In the rational_arcs contract a positive bulge bulges to the right of a→b.
             params = {"arc": {"a": a, "b": b, "bulge": float(beta)}}
             pieces.append(new_piece("circle", params, [0.0, 1.0], boundary_id, component_id))
         else:
@@ -512,8 +610,8 @@ def line_arc_pieces(
 
 
 def _ring_job(job: tuple) -> dict:
-    points, tolerance, max_span = job
-    return min_piece_ring(points, tolerance, max_span)
+    points, tolerance, max_span, *rest = job
+    return min_piece_ring(points, tolerance, max_span, two_pieces=bool(rest and rest[0]))
 
 
 def min_piece_boundaries(
@@ -523,19 +621,20 @@ def min_piece_boundaries(
     spacing: float = 0.5,
     max_span: int = 512,
     workers: int = 1,
+    two_pieces: bool = False,
 ) -> tuple[list[CurvePiece], dict]:
-    """Bütün halkaları ayrı ayrı çözer; temas ve açıklık kısıtı uygulanmaz.
+    """Solves all rings separately; no contact or clearance constraint is applied.
 
-    Halkalar birbirinden bağımsız olduğundan workers > 1 iken ayrı süreçlerde
-    çözülür; sonuç (düğümler, bulge'lar) sıralı çözümle bit düzeyinde aynıdır.
+    Since the rings are independent of each other they are solved in separate processes
+    when workers > 1; the result (nodes, bulges) is bit-identical to the sequential solution.
     """
     pieces: list[CurvePiece] = []
     point_sets = [dense_nodes(boundary, spacing) for boundary in boundaries]
-    jobs = [(points, tolerance, max_span) for points in point_sets]
+    jobs = [(points, tolerance, max_span, two_pieces) for points in point_sets]
     if workers > 1 and len(jobs) > 1:
         from concurrent.futures import ProcessPoolExecutor
 
-        # En uzun halkalar önce gönderilir; sonuçlar özgün sırayla toplanır.
+        # Longest rings are submitted first; results are collected in the original order.
         order = sorted(range(len(jobs)), key=lambda k: -len(point_sets[k]))
         with ProcessPoolExecutor(min(workers, len(jobs))) as pool:
             futures = {k: pool.submit(_ring_job, jobs[k]) for k in order}
@@ -558,11 +657,11 @@ def min_piece_boundaries(
 
 
 def joint_kinks(points: np.ndarray, nodes: list[int], bulges: list[float]) -> np.ndarray:
-    """Ardışık parçalar arasındaki teğet dönüşlerini (radyan, (-π, π]) döndürür.
+    """Returns the tangent turns (radians, (-π, π]) between consecutive pieces.
 
-    Bulge β olan yay, kirişine göre başlangıçta -α, bitişte +α döner; α = 2·atan β
-    ve pozitif β sağa bombeli olduğundan açı saat yönüne doğrudur. k. değer,
-    k. parçanın bitişi ile (k+1). parçanın başlangıcı arasındaki dönüştür.
+    An arc with bulge β turns by -α at its start and +α at its end relative to its chord;
+    α = 2·atan β, and since positive β bulges to the right the angle is clockwise. The k-th
+    value is the turn between the end of piece k and the start of piece k+1.
     """
     ends = points[nodes]
     chord = np.roll(ends, -1, axis=0) - ends
@@ -575,14 +674,14 @@ def joint_kinks(points: np.ndarray, nodes: list[int], bulges: list[float]) -> np
 def smooth_joints(
     points: np.ndarray, result: dict, tolerance: float, corner: float = np.radians(30)
 ) -> dict:
-    """Yay bulge'larını geçerli aralıkları içinde değiştirerek teğet kırılmalarını azaltır.
+    """Reduces tangent breaks by changing arc bulges within their valid intervals.
 
-    Düğümler, parça sayısı ve doğru parçaları değişmez; yalnızca yayların β değeri,
-    bütün ara düğümler için geçerli aralık [lo, hi] içinde yeniden seçilir. α = 2·atan β
-    cinsinden her birleşimdeki dönüş doğrusaldır, dolayısıyla kutu kısıtlı en küçük
-    kareler problemidir. `corner` değerinden büyük dönüşler gerçek köşe sayılır ve
-    amaçtan çıkarılır. Her yeni yay tam aritmetikle yeniden denetlenir; denetimi
-    geçemeyen yay eski değerine döner. Sonuç yeni bir kayıt olarak döndürülür.
+    Nodes, piece count and segments are unchanged; only the β value of arcs is
+    re-chosen within the interval [lo, hi] valid for all intermediate nodes. In terms of
+    α = 2·atan β the turn at each join is linear, so this is a box-constrained least
+    squares problem. Turns larger than `corner` count as true corners and are
+    removed from the objective. Every new arc is re-checked with exact arithmetic; an
+    arc failing the check reverts to its old value. The result is returned as a new record.
     """
     from scipy.optimize import lsq_linear
 
@@ -605,7 +704,7 @@ def smooth_joints(
             points[(i + np.arange(1, d)) % m][None, :, :],
             tolerance - 2 * _MARGIN,
         )
-        # Aralık boşsa (sınırda) yay olduğu gibi bırakılır.
+        # If the interval is empty (at the boundary) the arc is left as is.
         low = min(float(lo[0]), bulges[k]) if lo[0] <= hi[0] else bulges[k]
         high = max(float(hi[0]), bulges[k]) if lo[0] <= hi[0] else bulges[k]
         lower[k], upper[k] = 2 * np.arctan(low), 2 * np.arctan(high)
@@ -613,7 +712,7 @@ def smooth_joints(
     chord = np.roll(ends, -1, axis=0) - ends
     direction = np.arctan2(chord[:, 1], chord[:, 0])
     base = (np.roll(direction, -1) - direction + np.pi) % (2 * np.pi) - np.pi
-    # dönüş_k = base_k - α_k - α_{k+1}; yalnızca köşe olmayan birleşimler amaçtadır.
+    # turn_k = base_k - α_k - α_{k+1}; only non-corner joins are in the objective.
     rows = np.flatnonzero(np.abs(before) < corner)
     matrix = np.zeros((len(rows), len(arcs)))
     column = {k: c for c, k in enumerate(arcs)}
@@ -714,14 +813,15 @@ def piece_conflicts(
                 tuple(np.round(c, 12)) for c in lines[y].coords[:: len(lines[y].coords) - 1]
             }
             if common:
-                node = next(iter(common))
-                if _leaves_together(lines[x], lines[y], node):
+                # A ring of two pieces shares both end nodes; every common node is excluded.
+                if any(_leaves_together(lines[x], lines[y], node) for node in common):
                     # Both pieces leave the node in nearly the same direction: a
                     # zero-width spike, which no disc test can see on short pieces.
                     bad.add(keys[x])
                     bad.add(keys[y])
                     continue
-                disc = shapely.Point(node).buffer(2 * clearance)
+                discs = [shapely.Point(node).buffer(2 * clearance) for node in common]
+                disc = discs[0] if len(discs) == 1 else shapely.union_all(discs)
                 far_x, far_y = lines[x].difference(disc), lines[y].difference(disc)
                 if far_x.is_empty or far_y.is_empty or far_x.distance(far_y) >= clearance:
                     continue
@@ -739,6 +839,7 @@ def clear_line_arc_rings(
     window: int = 2,
     max_span: int = 512,
     escalate: int = 1,
+    two_pieces: bool = False,
 ) -> tuple[list[dict], dict]:
     """Ring-wise minimal line-arc rings with a greedy clearance repair.
 
@@ -753,7 +854,8 @@ def clear_line_arc_rings(
         list(results)
         if results
         else [
-            min_piece_ring(p, tolerance, graph=g) for p, g in zip(point_sets, graphs, strict=True)
+            min_piece_ring(p, tolerance, graph=g, two_pieces=two_pieces)
+            for p, g in zip(point_sets, graphs, strict=True)
         ]
     )
     unrestricted = sum(r["lower_bound"] for r in rings)
@@ -780,7 +882,11 @@ def clear_line_arc_rings(
             break
         for r in touched:
             rings[r] = min_piece_ring(
-                point_sets[r], tolerance, forbidden=forbidden[r], graph=graphs[r]
+                point_sets[r],
+                tolerance,
+                forbidden=forbidden[r],
+                graph=graphs[r],
+                two_pieces=two_pieces,
             )
         conflicts = piece_conflicts(list(zip(point_sets, rings, strict=True)), clearance)
     pieces = sum(r["piece_count"] for r in rings)

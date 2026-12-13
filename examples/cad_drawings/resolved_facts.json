@@ -1,0 +1,73 @@
+{
+ "added_pixels_total": 1166,
+ "added_pixels_median": 4,
+ "added_pixels_max": 723,
+ "drawings_without_edit": 4,
+ "max_share_of_ink": 0.04637290744660381,
+ "contacts_after": 0,
+ "pinches_after": 0,
+ "eps1": {
+  "inputs": 19,
+  "polygon_optimal": 19,
+  "polygon_proven": 19,
+  "polygon_edges": 18162,
+  "line_arc_proven": 19,
+  "line_arc_pieces": 12223,
+  "line_arc_lower": 12027,
+  "line_arc_gap_share": 0.016296665835204123,
+  "line_arc_arc_share": 0.7246993373148981,
+  "line_arc_bounds": [
+   0.9789463649524891,
+   0.9888865676399611
+  ],
+  "g1_proven": 16,
+  "g1_refused": [
+   {
+    "id": "piston_face",
+    "bound": 1.0176416903714938,
+    "reasons": [
+     "Certified error upper bound exceeds the user tolerance."
+    ]
+   },
+   {
+    "id": "piston_section",
+    "bound": 0.9889225018609806,
+    "reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ]
+   },
+   {
+    "id": "steam_cylinder_end",
+    "bound": 1.0176392316184266,
+    "reasons": [
+     "Certified error upper bound exceeds the user tolerance."
+    ]
+   }
+  ],
+  "g1_reverted_rings": 146,
+  "rings": 2316,
+  "line_arc_median_seconds": 73.77997719999985,
+  "max_dxf_deviation": 7.275957614183426e-12
+ },
+ "eps2": {
+  "inputs": 19,
+  "polygon_optimal": 19,
+  "polygon_proven": 19,
+  "polygon_edges": 11780,
+  "line_arc_proven": 19,
+  "line_arc_pieces": 10583,
+  "line_arc_lower": 9272,
+  "line_arc_gap_share": 0.1413934426229508,
+  "line_arc_arc_share": 0.5415288670509307,
+  "line_arc_bounds": [
+   1.9768632821474834,
+   1.98444568180743
+  ],
+  "g1_proven": 19,
+  "g1_refused": [],
+  "g1_reverted_rings": 1019,
+  "rings": 2316,
+  "line_arc_median_seconds": 69.93055479999748,
+  "max_dxf_deviation": 3.637978807091713e-12
+ }
+}

@@ -1,4 +1,4 @@
-"""İkili piksel birleşiminin sınırlarını deterministik olarak izler."""
+"""Deterministically traces the boundaries of a binary pixel union."""
 
 from collections import defaultdict
 
@@ -11,22 +11,22 @@ Point = tuple[int, int]
 
 
 def trace_boundaries(mask: NDArray[np.bool_], max_edges: int = 400_000) -> list[Boundary]:
-    """Siyah birim karelerin dışarı bakan kenarlarını kapalı halkalara dönüştürür.
+    """Turns the outward-facing edges of black unit squares into closed rings.
 
     Args:
-        mask: İki boyutlu boolean dizi; True şeklin içidir.
-        max_edges: İzin verilen en çok birim sınır kenarı; etkileşimli kullanımda
-            gürültülü girdilere karşı korur, büyük girdi deneylerinde yükseltilir.
+        mask: Two-dimensional boolean array; True is inside the shape.
+        max_edges: Maximum allowed number of unit boundary edges; guards interactive
+            use against noisy inputs and is raised for large-input experiments.
 
     Returns:
-        Kartezyen koordinatlı dış ve iç sınırlar. Köşeden temas eden pikseller
-        dört-komşuluk kuralıyla ayrı halkalarda kalır. Boş maskede boş liste döner.
+        Outer and inner boundaries in Cartesian coordinates. Pixels touching at a
+        corner stay in separate rings under the 4-connectivity rule. An empty mask yields an empty list.
 
     Raises:
-        ValueError: Girdi iki boyutlu boolean dizi değilse.
+        ValueError: If the input is not a two-dimensional boolean array.
     """
     if mask.ndim != 2 or mask.dtype != np.bool_:
-        raise ValueError("Maske iki boyutlu boolean dizi olmalıdır.")
+        raise ValueError("Mask must be a two-dimensional boolean array.")
     height, _ = mask.shape
     padded = np.pad(mask, 1)
     exposed = (
@@ -37,11 +37,11 @@ def trace_boundaries(mask: NDArray[np.bool_], max_edges: int = 400_000) -> list[
     )
     if sum(int(side.sum()) for side in exposed) > max_edges:
         raise ValueError(
-            f"Görsel {max_edges:,}'den fazla birim sınır kenarı içeriyor. ".replace(",", ".")
-            + "Gürültüyü temizleyin veya daha sade bir görsel kullanın."
+            f"Image contains more than {max_edges:,} unit boundary edges. "
+            + "Remove noise or use a simpler image."
         )
     adjacency: dict[Point, set[Point]] = defaultdict(set)
-    # Görsel koordinatlarında saat yönü; içerideki siyah alan sağda kalır.
+    # Clockwise in image coordinates; the black interior stays on the right.
     offsets = ((0, 0, 1, 0), (1, 0, 1, 1), (1, 1, 0, 1), (0, 1, 0, 0))
     for exposed_side, (ax, ay, bx, by) in zip(exposed, offsets, strict=True):
         rows, cols = np.nonzero(exposed_side)
@@ -66,7 +66,7 @@ def trace_boundaries(mask: NDArray[np.bool_], max_edges: int = 400_000) -> list[
                 def priority(
                     point: Point, origin: Point = current, heading: int = previous_direction
                 ) -> int:
-                    """Aday kenarın sağa dönüş önceliğini tam sayı olarak döndürür."""
+                    """Returns the right-turn priority of a candidate edge as an integer."""
                     direction = directions[(point[0] - origin[0], point[1] - origin[1])]
                     return turn_order[(direction - heading) % 4]
 
@@ -81,7 +81,7 @@ def trace_boundaries(mask: NDArray[np.bool_], max_edges: int = 400_000) -> list[
         cartesian = np.array([(x, height - y) for x, y in ring], dtype=np.int64)
         incoming = cartesian - np.roll(cartesian, 1, axis=0)
         outgoing = np.roll(cartesian, -1, axis=0) - cartesian
-        # Eşdoğrusal komşuları kaldırmak eğriyi değiştirmez.
+        # Removing collinear neighbours does not change the curve.
         turns = incoming[:, 0] * outgoing[:, 1] - incoming[:, 1] * outgoing[:, 0]
         vertices = cartesian[turns != 0]
         area2 = np.sum(
@@ -94,7 +94,7 @@ def trace_boundaries(mask: NDArray[np.bool_], max_edges: int = 400_000) -> list[
 
 
 def _rdp(points: NDArray[np.float64], tolerance: float) -> NDArray[np.float64]:
-    """Açık nokta zincirini iteratif RDP ile sadeleştirip kalan noktaları döndürür."""
+    """Simplifies an open point chain with iterative RDP and returns the remaining points."""
     keep = {0, len(points) - 1}
     pending = [(0, len(points) - 1)]
     while pending:
@@ -119,14 +119,14 @@ def _rdp(points: NDArray[np.float64], tolerance: float) -> NDArray[np.float64]:
 
 
 def simplify_boundary(boundary: Boundary, tolerance: float) -> Boundary:
-    """Kapalı sınırı verilen piksel toleransıyla sadeleştirip yeni Boundary döndürür.
+    """Simplifies a closed boundary with the given pixel tolerance and returns a new Boundary.
 
     Args:
-        boundary: Kesin piksel sınırı.
-        tolerance: Sıfırsa aynı nesne döner; pozitifse RDP uygulanır.
+        boundary: Exact pixel boundary.
+        tolerance: If zero the same object is returned; if positive RDP is applied.
 
     Returns:
-        En az üç köşeli sınır. Pozitif toleransta topoloji korunma garantisi yoktur.
+        A boundary with at least three vertices. No topology preservation guarantee at positive tolerance.
     """
     if tolerance == 0:
         return boundary
@@ -145,21 +145,21 @@ def simplify_boundary(boundary: Boundary, tolerance: float) -> Boundary:
 
 
 def sample_boundaries(boundaries: list[Boundary], count: int) -> NDArray[np.float64]:
-    """Sınır birleşimini eşit yay uzunluğu aralıklarıyla örnekler.
+    """Samples the boundary union at equal arc-length spacing.
 
     Args:
-        boundaries: Örnek alınacak kapalı poligonlar.
-        count: Döndürülecek toplam örnek sayısı.
+        boundaries: Closed polygons to sample.
+        count: Total number of samples to return.
 
     Returns:
-        (N, 2) koordinat dizisi. Her halkaya en az 8 örnek ayrılır; count bu
-        minimumdan küçükse N=8*halka sayısı olur. Hiçbir bileşen atlanmaz.
+        (N, 2) coordinate array. Each ring gets at least 8 samples; if count is below
+        this minimum, N=8*ring count. No component is skipped.
 
     Raises:
-        ValueError: Sınır listesi boşsa veya count pozitif değilse.
+        ValueError: If the boundary list is empty or count is not positive.
     """
     if not boundaries or count <= 0:
-        raise ValueError("Örnekleme için sınırlar ve pozitif örnek sayısı gereklidir.")
+        raise ValueError("Sampling requires boundaries and a positive sample count.")
     if len(boundaries) > 1:
         perimeters = np.array(
             [

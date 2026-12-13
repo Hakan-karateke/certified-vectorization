@@ -1,0 +1,1151 @@
+{
+ "rings": [
+  {
+   "pairs": 113,
+   "admissible": 9,
+   "confirmed_exactly": 9,
+   "missing": 0,
+   "id": "piston_face",
+   "epsilon": 1.0,
+   "nodes": 376,
+   "seconds": 0.7471874000038952
+  },
+  {
+   "pairs": 113,
+   "admissible": 9,
+   "confirmed_exactly": 9,
+   "missing": 0,
+   "id": "piston_face",
+   "epsilon": 1.0,
+   "nodes": 132,
+   "seconds": 0.2555378999968525
+  },
+  {
+   "pairs": 116,
+   "admissible": 7,
+   "confirmed_exactly": 7,
+   "missing": 0,
+   "id": "piston_face",
+   "epsilon": 1.0,
+   "nodes": 156,
+   "seconds": 0.3534536000006483
+  },
+  {
+   "pairs": 126,
+   "admissible": 11,
+   "confirmed_exactly": 11,
+   "missing": 0,
+   "id": "piston_face",
+   "epsilon": 2.0,
+   "nodes": 376,
+   "seconds": 0.9858699999967939
+  },
+  {
+   "pairs": 114,
+   "admissible": 17,
+   "confirmed_exactly": 17,
+   "missing": 0,
+   "id": "piston_face",
+   "epsilon": 2.0,
+   "nodes": 132,
+   "seconds": 0.3792209999955958
+  },
+  {
+   "pairs": 112,
+   "admissible": 9,
+   "confirmed_exactly": 9,
+   "missing": 0,
+   "id": "piston_face",
+   "epsilon": 2.0,
+   "nodes": 156,
+   "seconds": 0.4049827999988338
+  },
+  {
+   "pairs": 84,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "packing_ring",
+   "epsilon": 1.0,
+   "nodes": 216,
+   "seconds": 0.3744477000000188
+  },
+  {
+   "pairs": 96,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "packing_ring",
+   "epsilon": 1.0,
+   "nodes": 192,
+   "seconds": 0.3415303000001586
+  },
+  {
+   "pairs": 96,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "packing_ring",
+   "epsilon": 1.0,
+   "nodes": 200,
+   "seconds": 0.3857279000003473
+  },
+  {
+   "pairs": 91,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "packing_ring",
+   "epsilon": 2.0,
+   "nodes": 216,
+   "seconds": 0.3663499999966007
+  },
+  {
+   "pairs": 89,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "packing_ring",
+   "epsilon": 2.0,
+   "nodes": 192,
+   "seconds": 0.34294080000108806
+  },
+  {
+   "pairs": 85,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "packing_ring",
+   "epsilon": 2.0,
+   "nodes": 200,
+   "seconds": 0.3787372000006144
+  },
+  {
+   "pairs": 119,
+   "admissible": 18,
+   "confirmed_exactly": 18,
+   "missing": 0,
+   "id": "piston_section",
+   "epsilon": 1.0,
+   "nodes": 1916,
+   "seconds": 8.872700100000657
+  },
+  {
+   "pairs": 100,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "piston_section",
+   "epsilon": 1.0,
+   "nodes": 168,
+   "seconds": 0.2798750999936601
+  },
+  {
+   "pairs": 98,
+   "admissible": 4,
+   "confirmed_exactly": 4,
+   "missing": 0,
+   "id": "piston_section",
+   "epsilon": 1.0,
+   "nodes": 320,
+   "seconds": 0.9826889999967534
+  },
+  {
+   "pairs": 74,
+   "admissible": 6,
+   "confirmed_exactly": 6,
+   "missing": 0,
+   "id": "piston_section",
+   "epsilon": 2.0,
+   "nodes": 1916,
+   "seconds": 6.699983099999372
+  },
+  {
+   "pairs": 103,
+   "admissible": 7,
+   "confirmed_exactly": 7,
+   "missing": 0,
+   "id": "piston_section",
+   "epsilon": 2.0,
+   "nodes": 168,
+   "seconds": 0.41034639999998035
+  },
+  {
+   "pairs": 106,
+   "admissible": 11,
+   "confirmed_exactly": 11,
+   "missing": 0,
+   "id": "piston_section",
+   "epsilon": 2.0,
+   "nodes": 320,
+   "seconds": 0.8931414999970002
+  },
+  {
+   "pairs": 97,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "spool",
+   "epsilon": 1.0,
+   "nodes": 108,
+   "seconds": 0.11845760000142036
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "spool",
+   "epsilon": 1.0,
+   "nodes": 100,
+   "seconds": 0.1391418999992311
+  },
+  {
+   "pairs": 99,
+   "admissible": 1,
+   "confirmed_exactly": 1,
+   "missing": 0,
+   "id": "spool",
+   "epsilon": 1.0,
+   "nodes": 156,
+   "seconds": 0.307949699999881
+  },
+  {
+   "pairs": 100,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "spool",
+   "epsilon": 2.0,
+   "nodes": 108,
+   "seconds": 0.20120550000137882
+  },
+  {
+   "pairs": 108,
+   "admissible": 7,
+   "confirmed_exactly": 7,
+   "missing": 0,
+   "id": "spool",
+   "epsilon": 2.0,
+   "nodes": 100,
+   "seconds": 0.21922410000115633
+  },
+  {
+   "pairs": 108,
+   "admissible": 12,
+   "confirmed_exactly": 12,
+   "missing": 0,
+   "id": "spool",
+   "epsilon": 2.0,
+   "nodes": 156,
+   "seconds": 0.42318109999905573
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "valve_stem_head",
+   "epsilon": 1.0,
+   "nodes": 140,
+   "seconds": 0.18058259999816073
+  },
+  {
+   "pairs": 100,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "valve_stem_head",
+   "epsilon": 1.0,
+   "nodes": 204,
+   "seconds": 0.33220389999769395
+  },
+  {
+   "pairs": 100,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "valve_stem_head",
+   "epsilon": 1.0,
+   "nodes": 116,
+   "seconds": 0.23899909999454394
+  },
+  {
+   "pairs": 98,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "valve_stem_head",
+   "epsilon": 2.0,
+   "nodes": 140,
+   "seconds": 0.2966355000025942
+  },
+  {
+   "pairs": 117,
+   "admissible": 10,
+   "confirmed_exactly": 10,
+   "missing": 0,
+   "id": "valve_stem_head",
+   "epsilon": 2.0,
+   "nodes": 204,
+   "seconds": 0.4420599000004586
+  },
+  {
+   "pairs": 108,
+   "admissible": 7,
+   "confirmed_exactly": 7,
+   "missing": 0,
+   "id": "valve_stem_head",
+   "epsilon": 2.0,
+   "nodes": 116,
+   "seconds": 0.30214279999927385
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "short_rocker_arm",
+   "epsilon": 1.0,
+   "nodes": 156,
+   "seconds": 0.218667799999821
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "short_rocker_arm",
+   "epsilon": 1.0,
+   "nodes": 276,
+   "seconds": 0.4465438000042923
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "short_rocker_arm",
+   "epsilon": 1.0,
+   "nodes": 144,
+   "seconds": 0.21391909999510972
+  },
+  {
+   "pairs": 100,
+   "admissible": 1,
+   "confirmed_exactly": 1,
+   "missing": 0,
+   "id": "short_rocker_arm",
+   "epsilon": 2.0,
+   "nodes": 156,
+   "seconds": 0.3608840000015334
+  },
+  {
+   "pairs": 102,
+   "admissible": 4,
+   "confirmed_exactly": 4,
+   "missing": 0,
+   "id": "short_rocker_arm",
+   "epsilon": 2.0,
+   "nodes": 276,
+   "seconds": 0.6122714999946766
+  },
+  {
+   "pairs": 109,
+   "admissible": 7,
+   "confirmed_exactly": 7,
+   "missing": 0,
+   "id": "short_rocker_arm",
+   "epsilon": 2.0,
+   "nodes": 144,
+   "seconds": 0.3718439000003855
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "long_rocker_arm",
+   "epsilon": 1.0,
+   "nodes": 104,
+   "seconds": 0.17456010000023525
+  },
+  {
+   "pairs": 215,
+   "admissible": 51,
+   "confirmed_exactly": 51,
+   "missing": 0,
+   "id": "long_rocker_arm",
+   "epsilon": 1.0,
+   "nodes": 3188,
+   "seconds": 10.837738399997761
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "long_rocker_arm",
+   "epsilon": 1.0,
+   "nodes": 124,
+   "seconds": 0.1942739000005531
+  },
+  {
+   "pairs": 100,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "long_rocker_arm",
+   "epsilon": 2.0,
+   "nodes": 104,
+   "seconds": 0.19898180000018328
+  },
+  {
+   "pairs": 231,
+   "admissible": 86,
+   "confirmed_exactly": 86,
+   "missing": 0,
+   "id": "long_rocker_arm",
+   "epsilon": 2.0,
+   "nodes": 3188,
+   "seconds": 11.18583409999701
+  },
+  {
+   "pairs": 98,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "long_rocker_arm",
+   "epsilon": 2.0,
+   "nodes": 124,
+   "seconds": 0.2666888000021572
+  },
+  {
+   "pairs": 100,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "valve_stem_link",
+   "epsilon": 1.0,
+   "nodes": 220,
+   "seconds": 0.39438540000264766
+  },
+  {
+   "pairs": 88,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "valve_stem_link",
+   "epsilon": 1.0,
+   "nodes": 232,
+   "seconds": 0.3600300999969477
+  },
+  {
+   "pairs": 95,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "valve_stem_link",
+   "epsilon": 1.0,
+   "nodes": 180,
+   "seconds": 0.2952043000041158
+  },
+  {
+   "pairs": 109,
+   "admissible": 6,
+   "confirmed_exactly": 6,
+   "missing": 0,
+   "id": "valve_stem_link",
+   "epsilon": 2.0,
+   "nodes": 220,
+   "seconds": 0.5041268000059063
+  },
+  {
+   "pairs": 88,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "valve_stem_link",
+   "epsilon": 2.0,
+   "nodes": 232,
+   "seconds": 0.3726606000054744
+  },
+  {
+   "pairs": 97,
+   "admissible": 3,
+   "confirmed_exactly": 3,
+   "missing": 0,
+   "id": "valve_stem_link",
+   "epsilon": 2.0,
+   "nodes": 180,
+   "seconds": 0.34723079999821493
+  },
+  {
+   "pairs": 368,
+   "admissible": 62,
+   "confirmed_exactly": 62,
+   "missing": 0,
+   "id": "plunger_end_view",
+   "epsilon": 1.0,
+   "nodes": 4464,
+   "seconds": 46.90885449999769
+  },
+  {
+   "pairs": 192,
+   "admissible": 23,
+   "confirmed_exactly": 23,
+   "missing": 0,
+   "id": "plunger_end_view",
+   "epsilon": 1.0,
+   "nodes": 1404,
+   "seconds": 11.251471499999752
+  },
+  {
+   "pairs": 426,
+   "admissible": 88,
+   "confirmed_exactly": 88,
+   "missing": 0,
+   "id": "plunger_end_view",
+   "epsilon": 1.0,
+   "nodes": 5232,
+   "seconds": 45.42539340000076
+  },
+  {
+   "pairs": 153,
+   "admissible": 92,
+   "confirmed_exactly": 92,
+   "missing": 0,
+   "id": "plunger_end_view",
+   "epsilon": 2.0,
+   "nodes": 4464,
+   "seconds": 15.008642500004498
+  },
+  {
+   "pairs": 160,
+   "admissible": 71,
+   "confirmed_exactly": 71,
+   "missing": 0,
+   "id": "plunger_end_view",
+   "epsilon": 2.0,
+   "nodes": 1404,
+   "seconds": 6.940791299995908
+  },
+  {
+   "pairs": 307,
+   "admissible": 143,
+   "confirmed_exactly": 143,
+   "missing": 0,
+   "id": "plunger_end_view",
+   "epsilon": 2.0,
+   "nodes": 5232,
+   "seconds": 21.886735299995053
+  },
+  {
+   "pairs": 110,
+   "admissible": 10,
+   "confirmed_exactly": 10,
+   "missing": 0,
+   "id": "plunger_section",
+   "epsilon": 1.0,
+   "nodes": 228,
+   "seconds": 0.5643245999963256
+  },
+  {
+   "pairs": 111,
+   "admissible": 9,
+   "confirmed_exactly": 9,
+   "missing": 0,
+   "id": "plunger_section",
+   "epsilon": 1.0,
+   "nodes": 344,
+   "seconds": 1.0522039999996196
+  },
+  {
+   "pairs": 105,
+   "admissible": 5,
+   "confirmed_exactly": 5,
+   "missing": 0,
+   "id": "plunger_section",
+   "epsilon": 1.0,
+   "nodes": 368,
+   "seconds": 1.1631683000014164
+  },
+  {
+   "pairs": 102,
+   "admissible": 14,
+   "confirmed_exactly": 14,
+   "missing": 0,
+   "id": "plunger_section",
+   "epsilon": 2.0,
+   "nodes": 228,
+   "seconds": 0.689812599994184
+  },
+  {
+   "pairs": 100,
+   "admissible": 6,
+   "confirmed_exactly": 6,
+   "missing": 0,
+   "id": "plunger_section",
+   "epsilon": 2.0,
+   "nodes": 344,
+   "seconds": 1.0276716000007582
+  },
+  {
+   "pairs": 103,
+   "admissible": 10,
+   "confirmed_exactly": 10,
+   "missing": 0,
+   "id": "plunger_section",
+   "epsilon": 2.0,
+   "nodes": 368,
+   "seconds": 1.1475435999964247
+  },
+  {
+   "pairs": 359,
+   "admissible": 75,
+   "confirmed_exactly": 75,
+   "missing": 0,
+   "id": "cylinder_head",
+   "epsilon": 1.0,
+   "nodes": 4120,
+   "seconds": 55.18734879999829
+  },
+  {
+   "pairs": 271,
+   "admissible": 39,
+   "confirmed_exactly": 39,
+   "missing": 0,
+   "id": "cylinder_head",
+   "epsilon": 1.0,
+   "nodes": 3228,
+   "seconds": 31.89741150000191
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "cylinder_head",
+   "epsilon": 1.0,
+   "nodes": 128,
+   "seconds": 0.19243550000101095
+  },
+  {
+   "pairs": 154,
+   "admissible": 98,
+   "confirmed_exactly": 98,
+   "missing": 0,
+   "id": "cylinder_head",
+   "epsilon": 2.0,
+   "nodes": 4120,
+   "seconds": 58.628044500001124
+  },
+  {
+   "pairs": 217,
+   "admissible": 111,
+   "confirmed_exactly": 111,
+   "missing": 0,
+   "id": "cylinder_head",
+   "epsilon": 2.0,
+   "nodes": 3228,
+   "seconds": 29.99182290000317
+  },
+  {
+   "pairs": 108,
+   "admissible": 12,
+   "confirmed_exactly": 12,
+   "missing": 0,
+   "id": "cylinder_head",
+   "epsilon": 2.0,
+   "nodes": 128,
+   "seconds": 0.35684990000299877
+  },
+  {
+   "pairs": 94,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "cylinder_head_section",
+   "epsilon": 1.0,
+   "nodes": 328,
+   "seconds": 0.5491445000006934
+  },
+  {
+   "pairs": 100,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "cylinder_head_section",
+   "epsilon": 1.0,
+   "nodes": 100,
+   "seconds": 0.14491139999881852
+  },
+  {
+   "pairs": 96,
+   "admissible": 6,
+   "confirmed_exactly": 6,
+   "missing": 0,
+   "id": "cylinder_head_section",
+   "epsilon": 1.0,
+   "nodes": 232,
+   "seconds": 0.5064778000014485
+  },
+  {
+   "pairs": 109,
+   "admissible": 13,
+   "confirmed_exactly": 13,
+   "missing": 0,
+   "id": "cylinder_head_section",
+   "epsilon": 2.0,
+   "nodes": 328,
+   "seconds": 0.7370241999960854
+  },
+  {
+   "pairs": 95,
+   "admissible": 3,
+   "confirmed_exactly": 3,
+   "missing": 0,
+   "id": "cylinder_head_section",
+   "epsilon": 2.0,
+   "nodes": 100,
+   "seconds": 0.13553549999778625
+  },
+  {
+   "pairs": 109,
+   "admissible": 12,
+   "confirmed_exactly": 12,
+   "missing": 0,
+   "id": "cylinder_head_section",
+   "epsilon": 2.0,
+   "nodes": 232,
+   "seconds": 0.562986799995997
+  },
+  {
+   "pairs": 109,
+   "admissible": 4,
+   "confirmed_exactly": 4,
+   "missing": 0,
+   "id": "valve_port_face",
+   "epsilon": 1.0,
+   "nodes": 316,
+   "seconds": 0.6209300999980769
+  },
+  {
+   "pairs": 174,
+   "admissible": 26,
+   "confirmed_exactly": 26,
+   "missing": 0,
+   "id": "valve_port_face",
+   "epsilon": 1.0,
+   "nodes": 4708,
+   "seconds": 9.943242900000769
+  },
+  {
+   "pairs": 126,
+   "admissible": 11,
+   "confirmed_exactly": 11,
+   "missing": 0,
+   "id": "valve_port_face",
+   "epsilon": 1.0,
+   "nodes": 860,
+   "seconds": 1.7715642000039225
+  },
+  {
+   "pairs": 89,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "valve_port_face",
+   "epsilon": 2.0,
+   "nodes": 316,
+   "seconds": 0.472111600000062
+  },
+  {
+   "pairs": 382,
+   "admissible": 169,
+   "confirmed_exactly": 169,
+   "missing": 0,
+   "id": "valve_port_face",
+   "epsilon": 2.0,
+   "nodes": 4708,
+   "seconds": 11.256282599999395
+  },
+  {
+   "pairs": 105,
+   "admissible": 6,
+   "confirmed_exactly": 6,
+   "missing": 0,
+   "id": "valve_port_face",
+   "epsilon": 2.0,
+   "nodes": 860,
+   "seconds": 1.5400588999982574
+  },
+  {
+   "pairs": 106,
+   "admissible": 2,
+   "confirmed_exactly": 2,
+   "missing": 0,
+   "id": "bolted_flange",
+   "epsilon": 1.0,
+   "nodes": 156,
+   "seconds": 0.25932430000102613
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "bolted_flange",
+   "epsilon": 1.0,
+   "nodes": 124,
+   "seconds": 0.13536390000081155
+  },
+  {
+   "pairs": 242,
+   "admissible": 38,
+   "confirmed_exactly": 38,
+   "missing": 0,
+   "id": "bolted_flange",
+   "epsilon": 1.0,
+   "nodes": 2392,
+   "seconds": 16.041143499998725
+  },
+  {
+   "pairs": 91,
+   "admissible": 5,
+   "confirmed_exactly": 5,
+   "missing": 0,
+   "id": "bolted_flange",
+   "epsilon": 2.0,
+   "nodes": 156,
+   "seconds": 0.2097966000001179
+  },
+  {
+   "pairs": 108,
+   "admissible": 5,
+   "confirmed_exactly": 5,
+   "missing": 0,
+   "id": "bolted_flange",
+   "epsilon": 2.0,
+   "nodes": 124,
+   "seconds": 0.19780890000401996
+  },
+  {
+   "pairs": 136,
+   "admissible": 71,
+   "confirmed_exactly": 71,
+   "missing": 0,
+   "id": "bolted_flange",
+   "epsilon": 2.0,
+   "nodes": 2392,
+   "seconds": 6.171478399999614
+  },
+  {
+   "pairs": 127,
+   "admissible": 9,
+   "confirmed_exactly": 9,
+   "missing": 0,
+   "id": "small_flange",
+   "epsilon": 1.0,
+   "nodes": 468,
+   "seconds": 0.8305029000039212
+  },
+  {
+   "pairs": 99,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "small_flange",
+   "epsilon": 1.0,
+   "nodes": 364,
+   "seconds": 0.45403470000019297
+  },
+  {
+   "pairs": 135,
+   "admissible": 18,
+   "confirmed_exactly": 18,
+   "missing": 0,
+   "id": "small_flange",
+   "epsilon": 1.0,
+   "nodes": 1336,
+   "seconds": 2.1578242000032333
+  },
+  {
+   "pairs": 136,
+   "admissible": 23,
+   "confirmed_exactly": 23,
+   "missing": 0,
+   "id": "small_flange",
+   "epsilon": 2.0,
+   "nodes": 468,
+   "seconds": 1.1293886999992537
+  },
+  {
+   "pairs": 131,
+   "admissible": 27,
+   "confirmed_exactly": 27,
+   "missing": 0,
+   "id": "small_flange",
+   "epsilon": 2.0,
+   "nodes": 364,
+   "seconds": 0.691940099997737
+  },
+  {
+   "pairs": 168,
+   "admissible": 47,
+   "confirmed_exactly": 47,
+   "missing": 0,
+   "id": "small_flange",
+   "epsilon": 2.0,
+   "nodes": 1336,
+   "seconds": 2.813119899998128
+  },
+  {
+   "pairs": 100,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "gland",
+   "epsilon": 1.0,
+   "nodes": 308,
+   "seconds": 0.35201219999726163
+  },
+  {
+   "pairs": 118,
+   "admissible": 16,
+   "confirmed_exactly": 16,
+   "missing": 0,
+   "id": "gland",
+   "epsilon": 1.0,
+   "nodes": 204,
+   "seconds": 0.3308843999984674
+  },
+  {
+   "pairs": 94,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "gland",
+   "epsilon": 1.0,
+   "nodes": 168,
+   "seconds": 0.1624604000026011
+  },
+  {
+   "pairs": 115,
+   "admissible": 11,
+   "confirmed_exactly": 11,
+   "missing": 0,
+   "id": "gland",
+   "epsilon": 2.0,
+   "nodes": 308,
+   "seconds": 0.563364299996465
+  },
+  {
+   "pairs": 101,
+   "admissible": 4,
+   "confirmed_exactly": 4,
+   "missing": 0,
+   "id": "gland",
+   "epsilon": 2.0,
+   "nodes": 204,
+   "seconds": 0.32294220000039786
+  },
+  {
+   "pairs": 95,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "gland",
+   "epsilon": 2.0,
+   "nodes": 168,
+   "seconds": 0.21828919999825303
+  },
+  {
+   "pairs": 113,
+   "admissible": 6,
+   "confirmed_exactly": 6,
+   "missing": 0,
+   "id": "steam_cylinder_end",
+   "epsilon": 1.0,
+   "nodes": 524,
+   "seconds": 0.8317416999998386
+  },
+  {
+   "pairs": 109,
+   "admissible": 3,
+   "confirmed_exactly": 3,
+   "missing": 0,
+   "id": "steam_cylinder_end",
+   "epsilon": 1.0,
+   "nodes": 444,
+   "seconds": 0.7310926999998628
+  },
+  {
+   "pairs": 110,
+   "admissible": 9,
+   "confirmed_exactly": 9,
+   "missing": 0,
+   "id": "steam_cylinder_end",
+   "epsilon": 1.0,
+   "nodes": 188,
+   "seconds": 0.328202800003055
+  },
+  {
+   "pairs": 105,
+   "admissible": 5,
+   "confirmed_exactly": 5,
+   "missing": 0,
+   "id": "steam_cylinder_end",
+   "epsilon": 2.0,
+   "nodes": 524,
+   "seconds": 0.9285761000064667
+  },
+  {
+   "pairs": 106,
+   "admissible": 3,
+   "confirmed_exactly": 3,
+   "missing": 0,
+   "id": "steam_cylinder_end",
+   "epsilon": 2.0,
+   "nodes": 444,
+   "seconds": 0.6998234999991837
+  },
+  {
+   "pairs": 91,
+   "admissible": 1,
+   "confirmed_exactly": 1,
+   "missing": 0,
+   "id": "steam_cylinder_end",
+   "epsilon": 2.0,
+   "nodes": 188,
+   "seconds": 0.2356117000017548
+  },
+  {
+   "pairs": 100,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "crank_and_eccentric_1",
+   "epsilon": 1.0,
+   "nodes": 152,
+   "seconds": 0.14134320000448497
+  },
+  {
+   "pairs": 108,
+   "admissible": 6,
+   "confirmed_exactly": 6,
+   "missing": 0,
+   "id": "crank_and_eccentric_1",
+   "epsilon": 1.0,
+   "nodes": 260,
+   "seconds": 0.305195900000399
+  },
+  {
+   "pairs": 118,
+   "admissible": 11,
+   "confirmed_exactly": 11,
+   "missing": 0,
+   "id": "crank_and_eccentric_1",
+   "epsilon": 1.0,
+   "nodes": 300,
+   "seconds": 0.5619933999987552
+  },
+  {
+   "pairs": 104,
+   "admissible": 3,
+   "confirmed_exactly": 3,
+   "missing": 0,
+   "id": "crank_and_eccentric_1",
+   "epsilon": 2.0,
+   "nodes": 152,
+   "seconds": 0.20747940000001108
+  },
+  {
+   "pairs": 109,
+   "admissible": 7,
+   "confirmed_exactly": 7,
+   "missing": 0,
+   "id": "crank_and_eccentric_1",
+   "epsilon": 2.0,
+   "nodes": 260,
+   "seconds": 0.41634999999951106
+  },
+  {
+   "pairs": 92,
+   "admissible": 3,
+   "confirmed_exactly": 3,
+   "missing": 0,
+   "id": "crank_and_eccentric_1",
+   "epsilon": 2.0,
+   "nodes": 300,
+   "seconds": 0.4797051999994437
+  },
+  {
+   "pairs": 181,
+   "admissible": 23,
+   "confirmed_exactly": 23,
+   "missing": 0,
+   "id": "crank_and_eccentric_2",
+   "epsilon": 1.0,
+   "nodes": 1612,
+   "seconds": 4.836635999999999
+  },
+  {
+   "pairs": 86,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "crank_and_eccentric_2",
+   "epsilon": 1.0,
+   "nodes": 328,
+   "seconds": 0.40579199999774573
+  },
+  {
+   "pairs": 385,
+   "admissible": 99,
+   "confirmed_exactly": 99,
+   "missing": 0,
+   "id": "crank_and_eccentric_2",
+   "epsilon": 1.0,
+   "nodes": 6152,
+   "seconds": 24.937246100002085
+  },
+  {
+   "pairs": 122,
+   "admissible": 32,
+   "confirmed_exactly": 32,
+   "missing": 0,
+   "id": "crank_and_eccentric_2",
+   "epsilon": 2.0,
+   "nodes": 1612,
+   "seconds": 5.415140099998098
+  },
+  {
+   "pairs": 90,
+   "admissible": 0,
+   "confirmed_exactly": 0,
+   "missing": 0,
+   "id": "crank_and_eccentric_2",
+   "epsilon": 2.0,
+   "nodes": 328,
+   "seconds": 0.41819479999685427
+  },
+  {
+   "pairs": 241,
+   "admissible": 105,
+   "confirmed_exactly": 105,
+   "missing": 0,
+   "id": "crank_and_eccentric_2",
+   "epsilon": 2.0,
+   "nodes": 6152,
+   "seconds": 14.566963599994779
+  }
+ ],
+ "totals": {
+  "pairs": 14699,
+  "admissible": 2013,
+  "confirmed_exactly": 2013,
+  "missing": 0,
+  "rings": 114
+ }
+}

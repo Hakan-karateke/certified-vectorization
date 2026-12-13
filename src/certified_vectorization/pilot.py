@@ -1,8 +1,8 @@
-"""Yerel CAD pilot kayıtları; insan verisi, eğitim denemesi ve eşli ölçüm ayrımı.
+"""Local CAD pilot records; separates human data, training trials and paired measurements.
 
-Süreler saniyedir. Kalite kutuları operatör beyanıdır; bağımsız geometri
-sertifikası değildir. Eşli karşılaştırma aynı kişi/ürün/sürüm/işletim sistemi,
-şekil, görev ve tekrar kodunda iki yöntem de kalite koşullarını sağlarsa yapılır.
+Durations are in seconds. Quality boxes are operator declarations, not an
+independent geometry certificate. A paired comparison is made only when, for the
+same person/product/version/OS, shape, task and repeat code, both methods pass the quality checks.
 """
 
 import csv
@@ -22,21 +22,21 @@ from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-TASKS = {"import": "İçe alma", "profile": "Profil ve 5 mm ekstrüzyon", "edit": "Eğri düzenleme"}
+TASKS = {"import": "Import", "profile": "Profile and 5 mm extrusion", "edit": "Curve edit"}
 TASK_INSTRUCTIONS = {
-    "import": "Dosya seçimini başlatmadan önce sayacı başlatın; doğru fiziksel ölçekte geometri göründüğünde durdurun.",
-    "profile": "İçe alınmış geometriden kapalı profil oluşturun ve 5 mm ekstrüzyon yapın. Birleştirme/onarma işlemlerini sayın.",
-    "edit": "Çemberde yarıçapı %10 artırın; spline'da seçilen kontrol noktasını +X yönünde 0.1 mm taşıyın. İki yöntemde aynı hedefi kullanın; sketch/kısıt kurulumunu düzeltme türüne yazın.",
+    "import": "Start the timer before starting file selection; stop it when the geometry appears at the correct physical scale.",
+    "profile": "Create a closed profile from the imported geometry and extrude it by 5 mm. Count join/repair operations.",
+    "edit": "For the circle, increase the radius by 10%; for the spline, move the selected control point by 0.1 mm in +X. Use the same target in both methods; record sketch/constraint setup under repair types.",
 }
-METHODS = {"generated": "Üretilen CAD", "baseline": "Mevcut yöntem"}
+METHODS = {"generated": "Generated CAD", "baseline": "Existing method"}
 CHECKS = {
-    "units": "Fiziksel birim doğru",
-    "dimensions": "Boyutlar hedefe uygun",
-    "components": "Bileşen sayısı doğru",
-    "holes": "Delik sayısı doğru",
-    "closed_profile": "Kapalı profil kullanılabilir",
-    "extrusion": "5 mm ekstrüzyon başarılı",
-    "edit": "İstenen eğri düzenlemesi başarılı",
+    "units": "Physical unit correct",
+    "dimensions": "Dimensions match target",
+    "components": "Component count correct",
+    "holes": "Hole count correct",
+    "closed_profile": "Closed profile usable",
+    "extrusion": "5 mm extrusion succeeded",
+    "edit": "Requested curve edit succeeded",
 }
 REQUIRED = {
     "import": ("units", "dimensions", "components", "holes"),
@@ -46,29 +46,29 @@ REQUIRED = {
 
 
 def utc_now() -> str:
-    """Saat dilimi açık bir UTC zaman damgası üretir."""
+    """Returns a timezone-aware UTC timestamp."""
     return datetime.now(timezone.utc).isoformat()
 
 
 @dataclass
 class Stopwatch:
-    """Monotonik saatle etkin süreyi ölçer; bekleme/duraklama süresini eklemez."""
+    """Measures active time with a monotonic clock; excludes waiting/paused time."""
 
     clock: Callable[[], float] = time.monotonic
     accumulated: float = 0.0
     started: float | None = None
 
     def start(self) -> None:
-        """Duran sayacı sürdürür; çalışan sayacı yeniden başlatmaz."""
+        """Resumes a stopped timer; does not restart a running one."""
         if self.started is None:
             self.started = self.clock()
 
     def elapsed(self) -> float:
-        """Şu ana kadarki etkin süreyi saniye olarak döndürür."""
+        """Returns the active time so far in seconds."""
         return self.accumulated + (self.clock() - self.started if self.started is not None else 0)
 
     def pause(self) -> float:
-        """Süreyi sabitler; art arda duraklatma ek süre yazmaz."""
+        """Freezes the time; repeated pauses add no time."""
         self.accumulated = self.elapsed()
         self.started = None
         return self.accumulated
@@ -76,7 +76,7 @@ class Stopwatch:
 
 @dataclass
 class PilotTrial:
-    """Tek kişi/görev/yöntem denemesi; gözlem ile yazılım kontrolünü karıştırmaz."""
+    """A single person/task/method trial; keeps observation separate from software checks."""
 
     participant: str
     product: str
@@ -106,7 +106,7 @@ class PilotTrial:
     recorded_at: str = field(default_factory=utc_now)
 
     def validate(self) -> None:
-        """Sonlu süreyi, onayı ve göreve özgü başarı koşullarını doğrular."""
+        """Validates finite duration, consent and task-specific success conditions."""
         for key in (
             "participant",
             "product",
@@ -120,20 +120,20 @@ class PilotTrial:
         ):
             value = getattr(self, key)
             if not isinstance(value, str) or not value.strip() or len(value) > 300:
-                raise ValueError(f"Pilot alanı boş veya çok uzun: {key}.")
+                raise ValueError(f"Pilot field empty or too long: {key}.")
         for key, limit in [("notes", 5000), ("repair_types", 1000)]:
             if not isinstance(getattr(self, key), str) or len(getattr(self, key)) > limit:
-                raise ValueError(f"Pilot metni geçersiz: {key}.")
+                raise ValueError(f"Invalid pilot text: {key}.")
         if self.task not in TASKS or self.method not in METHODS:
-            raise ValueError("Pilot görev/yöntem değeri bilinmiyor.")
+            raise ValueError("Unknown pilot task/method value.")
         if self.kind not in {"human", "training_demo"} or type(self.consent) is not bool:
-            raise ValueError("Pilot veri türü/onay değeri geçersiz.")
+            raise ValueError("Invalid pilot data kind/consent value.")
         if self.kind == "human" and not self.consent:
-            raise ValueError("İnsan pilot kaydı için katılımcı onayı kaydedilmelidir.")
+            raise ValueError("Participant consent must be recorded for a human pilot record.")
         if self.status not in {"completed", "failed", "timeout"}:
-            raise ValueError("Görev durumu completed, failed veya timeout olmalıdır.")
+            raise ValueError("Task status must be completed, failed or timeout.")
         if self.timing not in {"stopwatch", "manual"}:
-            raise ValueError("Süre kaynağı kronometre veya elle ölçüm olmalıdır.")
+            raise ValueError("Timing source must be stopwatch or manual.")
         for key in ("target_tolerance_mm", "time_limit_seconds"):
             value = getattr(self, key)
             if (
@@ -142,95 +142,95 @@ class PilotTrial:
                 or value <= 0
                 or value > 86400
             ):
-                raise ValueError("Kalite toleransı ve görev süre sınırı pozitif sonlu olmalıdır.")
+                raise ValueError("Quality tolerance and task time limit must be positive and finite.")
         if (
             type(self.seconds) not in {int, float}
             or not math.isfinite(self.seconds)
             or not 0 <= self.seconds <= 86400
         ):
-            raise ValueError("Süre 0–86400 saniye arasında sonlu sayı olmalıdır.")
+            raise ValueError("Duration must be a finite number between 0 and 86400 seconds.")
         if (
             type(self.repairs) is not int
             or not 0 <= self.repairs <= 10000
             or type(self.order) is not int
             or not 1 <= self.order <= 10000
         ):
-            raise ValueError("Düzeltme sayısı veya uygulama sırası geçersiz.")
+            raise ValueError("Invalid repair count or execution order.")
         if (
             not isinstance(self.checks, dict)
             or set(self.checks) != set(CHECKS)
             or any(v is not None and type(v) is not bool for v in self.checks.values())
         ):
-            raise ValueError("Kalite kontrolü evet/hayır/bilinmiyor değerlerini içermelidir.")
+            raise ValueError("Quality checks must contain yes/no/unknown values.")
         if self.status == "completed" and any(
             self.checks[k] is not True for k in REQUIRED[self.task]
         ):
             raise ValueError(
-                "Başarılı görev için gerekli kalite kontrollerinin tümü Evet olmalıdır."
+                "All required quality checks must be Yes for a completed task."
             )
         if self.status == "completed" and self.seconds > self.time_limit_seconds:
-            raise ValueError("Görev süre sınırını aştı; tamamlandı olarak kaydedilemez.")
+            raise ValueError("Task exceeded the time limit; it cannot be recorded as completed.")
         if self.status == "completed" and self.seconds <= 0:
-            raise ValueError("Başarılı görev için pozitif ölçülmüş süre gereklidir.")
+            raise ValueError("A completed task requires a positive measured duration.")
         if self.format not in {"step", "iges", "dxf", "other"}:
-            raise ValueError("Pilot dosya biçimi bilinmiyor.")
+            raise ValueError("Unknown pilot file format.")
         if (
             not isinstance(self.evidence, dict)
             or set(self.evidence) - {"path", "sha256", "cad_sha256"}
             or any(not isinstance(v, str) or len(v) > 2000 for v in self.evidence.values())
         ):
-            raise ValueError("Kanıt dosyası kaydı geçersiz.")
+            raise ValueError("Invalid evidence file record.")
         for key in ("sha256", "cad_sha256"):
             if key in self.evidence and (
                 len(self.evidence[key]) != 64
                 or any(c not in "0123456789abcdef" for c in self.evidence[key])
             ):
-                raise ValueError("Kanıt SHA-256 değeri geçersiz.")
+                raise ValueError("Invalid evidence SHA-256 value.")
         try:
             if datetime.fromisoformat(self.recorded_at).tzinfo is None:
-                raise ValueError("Saat dilimi eksik.")
+                raise ValueError("Missing timezone.")
         except (TypeError, ValueError) as error:
-            raise ValueError("Pilot zaman damgası geçersiz.") from error
+            raise ValueError("Invalid pilot timestamp.") from error
 
 
 @dataclass
 class PilotStudy:
-    """Sürümlü yerel çalışma; eğitim denemeleri insan sayısına dahil edilmez."""
+    """Versioned local study; training trials are not counted as human data."""
 
-    title: str = "Üç CAD programında ilk kullanım pilotu"
+    title: str = "First-use pilot in three CAD programs"
     trials: list[PilotTrial] = field(default_factory=list)
     created_at: str = field(default_factory=utc_now)
 
     def validate(self) -> None:
-        """Çalışmayı ve kimlik/tekrar çakışmalarını dosya yazmadan önce denetler."""
+        """Checks the study and id/repeat collisions before writing a file."""
         if not isinstance(self.title, str) or not self.title.strip() or len(self.title) > 300:
-            raise ValueError("Çalışma başlığı geçersiz.")
+            raise ValueError("Invalid study title.")
         if len(self.trials) > 10000:
-            raise ValueError("Pilot çalışma 10.000 kayıt sınırını aşıyor.")
+            raise ValueError("Pilot study exceeds the 10,000-record limit.")
         try:
             if datetime.fromisoformat(self.created_at).tzinfo is None:
-                raise ValueError("Saat dilimi eksik.")
+                raise ValueError("Missing timezone.")
         except (TypeError, ValueError) as error:
-            raise ValueError("Çalışma zaman damgası geçersiz.") from error
+            raise ValueError("Invalid study timestamp.") from error
         ids, attempts = set(), set()
         for trial in self.trials:
             trial.validate()
             key = (*pair_key(trial), trial.method)
             if trial.id in ids or key in attempts:
                 raise ValueError(
-                    "Aynı kişi/görev/yöntem/tekrar için çift kayıt var; tekrar kodunu değiştirin."
+                    "Duplicate record for the same person/task/method/repeat; change the repeat code."
                 )
             ids.add(trial.id)
             attempts.add(key)
 
     def to_dict(self) -> dict[str, Any]:
-        """Şema 1.0 sözleşmesini üretir; özet sayıları ham denemelerden türetilir."""
+        """Produces the schema 1.0 contract; summary counts are derived from raw trials."""
         self.validate()
         return {"schema_version": "1.0", "protocol_version": "1.1", **asdict(self)}
 
 
 def pair_key(trial: PilotTrial) -> tuple[str, ...]:
-    """Ürün/sürüm/OS ve tekrar farklıysa aynı eşte havuzlamayı önler."""
+    """Prevents pooling into one pair when product/version/OS or repeat differ."""
     return (
         trial.kind,
         trial.participant,
@@ -247,41 +247,41 @@ def pair_key(trial: PilotTrial) -> tuple[str, ...]:
 
 
 def study_from_dict(data: dict[str, Any]) -> PilotStudy:
-    """Bilinmeyen sürümü veya bozuk alanları açıklayıcı hatayla reddeder."""
+    """Rejects unknown versions or corrupt fields with an explanatory error."""
     try:
         if data["schema_version"] != "1.0" or data["protocol_version"] != "1.1":
-            raise ValueError("Pilot şema/protokol sürümü desteklenmiyor.")
+            raise ValueError("Unsupported pilot schema/protocol version.")
         if set(data) != {"schema_version", "protocol_version", "title", "trials", "created_at"}:
-            raise ValueError("Pilot dosyası eksik veya bilinmeyen alan içeriyor.")
+            raise ValueError("Pilot file has missing or unknown fields.")
         if not isinstance(data["trials"], list) or any(
             not isinstance(t, dict) or set(t) != set(PilotTrial.__dataclass_fields__)
             for t in data["trials"]
         ):
-            raise ValueError("Pilot denemesi eksik veya bilinmeyen alan içeriyor.")
+            raise ValueError("Pilot trial has missing or unknown fields.")
         study = PilotStudy(
             data["title"], [PilotTrial(**t) for t in data["trials"]], data["created_at"]
         )
         study.validate()
         return study
     except (KeyError, TypeError, AttributeError) as error:
-        raise ValueError("Geçerli pilot çalışma dosyası okunamadı.") from error
+        raise ValueError("Could not read a valid pilot study file.") from error
 
 
 def load_study(path: str | Path) -> PilotStudy:
-    """En çok 20 MB UTF-8 JSON okur; CAD dosyası veya program yürütmez."""
+    """Reads at most 20 MB of UTF-8 JSON; never executes CAD files or programs."""
     path = Path(path)
     if path.stat().st_size > 20_000_000:
-        raise ValueError("Pilot çalışma 20 MB sınırını aşıyor.")
+        raise ValueError("Pilot study exceeds the 20 MB limit.")
     try:
         return study_from_dict(json.loads(path.read_text(encoding="utf8")))
     except (UnicodeError, json.JSONDecodeError) as error:
-        raise ValueError("Pilot dosyası geçerli UTF-8 JSON değil.") from error
+        raise ValueError("Pilot file is not valid UTF-8 JSON.") from error
 
 
 def atomic_text(
     path: str | Path, content: str, validator: Callable[[Path], Any] | None = None
 ) -> Path:
-    """Aynı dizinde geçici dosya oluşturur; denetimden sonra atomik değiştirir."""
+    """Creates a temporary file in the same directory; replaces atomically after validation."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     descriptor, name = tempfile.mkstemp(prefix=".pilot-", suffix=path.suffix, dir=path.parent)
@@ -298,25 +298,25 @@ def atomic_text(
 
 
 def save_study(study: PilotStudy, path: str | Path) -> Path:
-    """Kayıtlı denemeleri yeniden okuyup doğrular; hata eski hedefi korur."""
+    """Re-reads and validates the saved trials; on error the old target is kept."""
     return atomic_text(
         path, json.dumps(study.to_dict(), ensure_ascii=False, allow_nan=False, indent=2), load_study
     )
 
 
 def evidence_file(path: str | Path) -> dict[str, str]:
-    """Kullanıcının seçtiği kanıtın byte hash'ini alır; dosyayı çalıştırmaz."""
+    """Hashes the bytes of the user-selected evidence; never executes the file."""
     path = Path(path)
     if path.stat().st_size > 150_000_000:
-        raise ValueError("Kanıt dosyası 150 MB sınırını aşıyor.")
+        raise ValueError("Evidence file exceeds the 150 MB limit.")
     return {"path": str(path.resolve()), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
 
 def summarize(study: PilotStudy) -> dict[str, Any]:
-    """Yalnız başarılı insan eşlerini karşılaştırır; sansürlü/eksik çiftleri sayar.
+    """Compares only successful human pairs; counts censored/incomplete pairs.
 
-    Fark üretilen CAD eksi mevcut yöntemdir; negatif süre daha hızlıdır.
-    Eğitim kayıtları, başarısızlık ve süre aşımı medyana başarı gibi sokulmaz.
+    The difference is generated CAD minus existing method; a negative time is faster.
+    Training records, failures and timeouts are never fed into the median as successes.
     """
     study.validate()
     humans = [t for t in study.trials if t.kind == "human"]
@@ -388,7 +388,7 @@ def summarize(study: PilotStudy) -> dict[str, Any]:
 
 
 def _table(headers: list[str], rows: list[list[Any]]) -> str:
-    """Bütün hücreleri kaçırılmış, yerel HTML tablosu üretir."""
+    """Builds a local HTML table with every cell escaped."""
     return (
         '<div class="table-wrap"><table><thead><tr>'
         + "".join(f"<th>{html.escape(h)}</th>" for h in headers)
@@ -402,9 +402,9 @@ def _table(headers: list[str], rows: list[list[Any]]) -> str:
 
 
 def html_page(title: str, body: str) -> str:
-    """Harici ağ veya betik içermeyen Türkçe rapor sayfası oluşturur."""
+    """Builds a report page with no external network resources or scripts."""
     return (
-        '<!doctype html><html lang="tr"><meta charset="utf-8"><title>'
+        '<!doctype html><html lang="en"><meta charset="utf-8"><title>'
         + html.escape(title)
         + "</title><style>body{font:16px system-ui;max-width:1200px;margin:32px auto;padding:20px;color:#173142}table{border-collapse:collapse;width:100%;margin:20px 0}td,th{border:1px solid #ccd6dd;padding:8px;text-align:left}th{background:#eef3f6}pre{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%}</style><h1>"
         + html.escape(title)
@@ -415,7 +415,7 @@ def html_page(title: str, body: str) -> str:
 
 
 def export_study(study: PilotStudy, directory: str | Path) -> list[Path]:
-    """Ham JSON, güvenli CSV ve eşli karşılaştırmalı HTML raporunu üretir."""
+    """Writes raw JSON, safe CSV and an HTML report with paired comparisons."""
     import io
 
     directory = Path(directory)
@@ -438,20 +438,20 @@ def export_study(study: PilotStudy, directory: str | Path) -> list[Path]:
             ]
         )
     paths.append(atomic_text(directory / "pilot.csv", "\ufeff" + stream.getvalue()))
-    body = f"<p>İnsan katılımcı: {summary['human_participants']}; insan denemesi: {summary['human_trials']}; eğitim/deneme: {summary['training_trials']}.</p><p>Fark = üretilen CAD − mevcut yöntem. Negatif değer daha az süre/düzeltmedir. Yalnız iki yöntemi de kalite koşullarını sağlayan insan çiftleri karşılaştırılır. Eğitim kayıtları ve başarısız/süre aşan görevler medyana katılmaz. Ürün/sürüm/OS ayrı tutulur; bu sonuçlar genel verimlilik veya nedensellik kanıtı değildir.</p>"
+    body = f"<p>Human participants: {summary['human_participants']}; human trials: {summary['human_trials']}; training/demo: {summary['training_trials']}.</p><p>Difference = generated CAD − existing method. A negative value means less time/fewer repairs. Only human pairs in which both methods pass the quality checks are compared. Training records and failed/timed-out tasks are excluded from the median. Product/version/OS are kept separate; these results are not evidence of general efficiency or causality.</p>"
     body += _table(
         [
-            "Ürün",
-            "Sürüm",
+            "Product",
+            "Version",
             "OS",
-            "Şekil",
-            "Görev",
-            "Tolerans mm",
-            "Sınır s",
-            "Çift",
-            "Kişi",
-            "Medyan Δ saniye",
-            "Medyan Δ düzeltme",
+            "Shape",
+            "Task",
+            "Tolerance mm",
+            "Limit s",
+            "Pairs",
+            "People",
+            "Median Δ seconds",
+            "Median Δ repairs",
         ],
         [
             [
@@ -473,18 +473,18 @@ def export_study(study: PilotStudy, directory: str | Path) -> list[Path]:
             for r in summary["by_product"]
         ],
     )
-    body += "<h2>Bütün ham denemeler</h2>" + _table(
+    body += "<h2>All raw trials</h2>" + _table(
         [
-            "Kod",
-            "Tür",
+            "Code",
+            "Kind",
             "Program",
-            "Şekil",
-            "Görev",
-            "Yöntem",
-            "Durum",
-            "Saniye",
-            "Düzeltme",
-            "Gözlem",
+            "Shape",
+            "Task",
+            "Method",
+            "Status",
+            "Seconds",
+            "Repairs",
+            "Observation",
         ],
         [
             [
@@ -503,7 +503,7 @@ def export_study(study: PilotStudy, directory: str | Path) -> list[Path]:
         ],
     )
     body += (
-        "<h2>Eşler ve dışarıda kalan kayıtlar</h2><pre>"
+        "<h2>Pairs and excluded records</h2><pre>"
         + html.escape(json.dumps(summary, ensure_ascii=False, indent=2))
         + "</pre>"
     )

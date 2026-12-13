@@ -1,4 +1,4 @@
-"""Temas korumalı, açıklık kısıtlı min-# çokgeni ve tam temas sertifikası testleri."""
+"""Tests for the contact-preserving, clearance-constrained min-# polygon and the exact contact certificate."""
 
 from fractions import Fraction as Q
 from itertools import combinations
@@ -22,7 +22,7 @@ def _q(points):
 
 
 def test_unconstrained_case_matches_independent_ring_optimum():
-    """Çakışma yoksa ortak çözüm, halkaların bağımsız optimumlarının toplamıdır."""
+    """Without conflicts the joint solution is the sum of the independent ring optima."""
     angles = np.linspace(0, 2 * np.pi, 80, endpoint=False)
     outer = np.round(np.c_[500 + 300 * np.cos(angles), 500 + 300 * np.sin(angles)])
     inner = np.round(np.c_[500 + 100 * np.cos(-angles), 500 + 100 * np.sin(-angles)])
@@ -34,9 +34,9 @@ def test_unconstrained_case_matches_independent_ring_optimum():
 
 
 def test_branch_and_bound_matches_brute_force_on_conflicting_rings():
-    """İnce bir aralıkta kesişen bağımsız optimumlar için dal-sınır = kaba kuvvet."""
-    # Dış halkanın çentiğinde küçük bir halka durur; çentiği kesen kiriş
-    # tolerans içindedir ama iç halkaya açıklıktan fazla yaklaşır.
+    """Branch-and-bound = brute force for independent optima intersecting in a thin gap."""
+    # A small ring sits in the notch of the outer ring; the chord cutting the notch
+    # is within tolerance but comes closer than the clearance to the inner ring.
     left = np.array(
         [[0, 0], [20, 0], [20, 10], [11, 10], [11, 9], [9, 9], [9, 10], [0, 10]], dtype=float
     )
@@ -73,7 +73,7 @@ def test_branch_and_bound_matches_brute_force_on_conflicting_rings():
 
 
 def test_contact_point_is_pinned_and_certified_exactly():
-    """Çapraz iki piksel bloğu köşede dokunur; temas köşesi korunur ve kanıtlanır."""
+    """Two diagonal pixel blocks touch at a corner; the contact vertex is preserved and proven."""
     mask = np.zeros((40, 40), dtype=bool)
     mask[5:20, 5:20] = True
     mask[20:35, 20:35] = True
@@ -92,7 +92,7 @@ def test_contact_point_is_pinned_and_certified_exactly():
 
 
 def test_loop_arc_keeps_three_edges_and_matches_brute_force():
-    """Köşeden dokunan tek piksel iki kenara çökemez; sonuç kaba kuvvetle aynıdır."""
+    """A single pixel touching at a corner cannot collapse to two edges; result equals brute force."""
     mask = np.zeros((12, 12), dtype=bool)
     mask[2:4, 2:4] = True
     mask[4, 4] = True
@@ -137,12 +137,12 @@ def test_loop_arc_keeps_three_edges_and_matches_brute_force():
 
 
 def test_contact_certificate_rejects_swapped_outer_face():
-    """Üç diskli halkada orta yüz ile dış yüz yer değiştirirse kanıt verilmez.
+    """No proof if the middle face and the outer face are swapped in a three-disc ring.
 
-    İçi dışına çevrilmiş modelde dönme sistemi, alan işaretleri ve içerilme
-    referansla aynıdır; yalnız sınırsız yüz farklıdır. Disklerin orta yüz
-    çevresindeki sırası ters döndüğü için yönü koruyan düzlem homeomorfizması
-    yoktur.
+    In the inside-out model the rotation system, area signs and containment
+    equal the reference; only the unbounded face differs. Since the order of the discs
+    around the middle face is reversed, there is no orientation-preserving plane
+    homeomorphism.
     """
     x, y, z = (0, 0), (4, 0), (2, 3)
     half, fifth = Q(1, 2), Q(1, 5)
@@ -167,7 +167,7 @@ def test_contact_certificate_rejects_swapped_outer_face():
 
 
 def test_contact_certificate_checks_face_of_separate_component():
-    """Temassız bir halka, temaslı bileşenin başka bir yüzüne taşınırsa kanıt verilmez."""
+    """No proof if a contact-free ring is moved into another face of the contact component."""
     x, y, z = (0, 0), (40, 0), (20, 30)
     reference = {
         0: _q([x, (20, -10), y, (20, 5)]),
@@ -185,7 +185,7 @@ def test_contact_certificate_checks_face_of_separate_component():
 
 
 def test_contact_certificate_rejects_crossing_and_lost_contact():
-    """Temas noktasında geçiş sırası değişirse veya temas kaybolursa kanıt verilmez."""
+    """No proof if the passage order at a contact point changes or the contact disappears."""
     reference = {
         0: _q([(0, 0), (10, 0), (10, 10), (0, 10)]),
         1: _q([(10, 10), (20, 10), (20, 20), (10, 20)]),

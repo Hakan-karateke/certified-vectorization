@@ -3322,7 +3322,7 @@
   "scope": "Separate FreeCAD application with shared OCCT kernel family; no native CAD GUI or human usability claim.",
   "legacy_2_4_iges_regression": {
     "status": "failed",
-    "reason": "FreeCAD içe alıcısı geometri oluşturmadı.",
+    "reason": "FreeCAD importer created no geometry.",
     "report": "legacy-2.4-iges/freecad-qbbj3l1m/compatibility.json"
   }
 }

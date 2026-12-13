@@ -1,0 +1,12 @@
+{
+ "epsilon": 1.5,
+ "rings": 2,
+ "contacts": 1,
+ "ringwise_edges": 12,
+ "joint_edges": 14,
+ "joint_optimal": true,
+ "bulge_interval": [
+  0.27999979900000005,
+  0.600000201
+ ]
+}

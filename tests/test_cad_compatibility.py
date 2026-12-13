@@ -1,4 +1,4 @@
-"""Ürün deneyinin hata yakalama sözleşmesi ve varsa gerçek FreeCAD kabul testleri."""
+"""Error-handling contract of the product trial and, when available, real FreeCAD acceptance tests."""
 
 import json
 import os
@@ -59,7 +59,7 @@ def test_product_scale_holes_and_nonfinite_measurements_cannot_pass():
     measured["bounding_box_mm"][3] += 1
     assert evaluate_product(data, reference, measured)["checks"]["dimensions_mm"] is False
     measured["profile_area_mm2"] = float("nan")
-    with pytest.raises(ValueError, match="sonlu"):
+    with pytest.raises(ValueError, match="Non-finite"):
         evaluate_product(data, reference, measured)
 
 
@@ -72,13 +72,13 @@ def freecad_command():
         else sorted((ROOT / ".tmp/freecad").glob("*/bin/freecadcmd.exe"))
     )
     if not candidates or not candidates[-1].is_file():
-        pytest.skip("Ayrı FreeCADCmd kurulumu yok; ürün entegrasyon testi çalıştırılmadı.")
+        pytest.skip("No separate FreeCADCmd installation; product integration test not run.")
     return candidates[-1]
 
 
 @pytest.mark.parametrize("kind", ["dxf", "step", "iges"])
 def test_real_freecad_product_import_holes_and_extrusion(tmp_path, freecad_command, kind):
-    """Gerçek ürün süreci; uygulamanın OCP/ezdxf okuyucularından farklı adaptör."""
+    """Real product process; an adapter different from the application's OCP/ezdxf readers."""
     result = load_project(ROOT / "examples/cad_validation/ring/model.json")
     target = export_cad(result, tmp_path / f"ring.{kind}", kind, CadOptions(scale=0.1))
     path = run_freecad_check(freecad_command, target, tmp_path / "product")
@@ -93,7 +93,7 @@ def test_real_freecad_product_import_holes_and_extrusion(tmp_path, freecad_comma
 
 @pytest.mark.parametrize("kind", ["step", "iges"])
 def test_disconnected_iges_exports_root_faces_for_freecad(tmp_path, freecad_command, kind):
-    """402 grup regresyonu: ayrı yüz kökleri iki bileşeni üründe kullanılabilir kılar."""
+    """Type-402 group regression: separate face roots keep both components usable in the product."""
     result = load_project(ROOT / "examples/cad_validation/components/model.json")
     target = export_cad(
         result,
@@ -124,7 +124,7 @@ def test_bspline_extrusion_uses_two_mesh_refinements_and_keeps_native_volume(
 def test_cancellation_kills_only_its_product_process_and_does_not_publish_success(
     tmp_path, monkeypatch
 ):
-    """Süreç taklidinde iptal yolu; gerçek ürün testleri yukarıda ayrıca çalışır."""
+    """Cancellation path with a mocked process; real product tests run separately above."""
     executable = tmp_path / "FreeCADCmd.exe"
     executable.write_text("process-test-placeholder")
     stopped = []

@@ -540,18 +540,18 @@
       }
     ],
     "equations": [
-      "r(t)=(240, 850)+(t-(0))/(1)*(350, 0); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(590, 850)+(t-(0))/(1)*(175.49572649572656, -1); 0<=t<=1; yön 0 -> 1",
-      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[765.4957264957266, 849.0]; B=[850.0, 760.0]; s=-0.33380172930350815; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(850, 760)+(t-(0))/(1)*(0, -350); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(850, 410)+(t-(0))/(1)*(-1, -175.49572649572656); 0<=t<=1; yön 0 -> 1",
-      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[849.0, 234.50427350427344]; B=[760.0, 150.0]; s=-0.33380172935790242; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(760, 150)+(t-(0))/(1)*(-350, 0); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(410, 150)+(t-(0))/(1)*(-175.49572649572656, 1); 0<=t<=1; yön 0 -> 1",
-      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[234.50427350427344, 151.0]; B=[150.0, 240.0]; s=-0.33380172924055385; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(150, 240)+(t-(0))/(1)*(0, 350); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(150, 590)+(t-(0))/(1)*(1, 175.49572649572656); 0<=t<=1; yön 0 -> 1",
-      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[151.0, 765.4957264957266]; B=[240.0, 850.0]; s=-0.33380172932223218; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; yön 0 -> 1"
+      "r(t)=(240, 850)+(t-(0))/(1)*(350, 0); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(590, 850)+(t-(0))/(1)*(175.49572649572656, -1); 0<=t<=1; direction 0 -> 1",
+      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[765.4957264957266, 849.0]; B=[850.0, 760.0]; s=-0.33380172930350815; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(850, 760)+(t-(0))/(1)*(0, -350); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(850, 410)+(t-(0))/(1)*(-1, -175.49572649572656); 0<=t<=1; direction 0 -> 1",
+      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[849.0, 234.50427350427344]; B=[760.0, 150.0]; s=-0.33380172935790242; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(760, 150)+(t-(0))/(1)*(-350, 0); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(410, 150)+(t-(0))/(1)*(-175.49572649572656, 1); 0<=t<=1; direction 0 -> 1",
+      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[234.50427350427344, 151.0]; B=[150.0, 240.0]; s=-0.33380172924055385; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(150, 240)+(t-(0))/(1)*(0, 350); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(150, 590)+(t-(0))/(1)*(1, 175.49572649572656); 0<=t<=1; direction 0 -> 1",
+      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[151.0, 765.4957264957266]; B=[240.0, 850.0]; s=-0.33380172932223218; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; direction 0 -> 1"
     ],
     "complexity": {
       "score_bits": 5344,
@@ -562,10 +562,10 @@
       "control_points": 12,
       "knots": 0,
       "max_degree": 2,
-      "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+      "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
       "interval_constraints": 12,
       "encoding": "fixed64_v1",
-      "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+      "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
     },
     "metrics": {
       "sampled_hausdorff": 0.9910306550475344,
@@ -667,7 +667,7 @@
       0,
       1000
     ],
-    "coordinate_convention": "x sağa, y yukarı; piksel (r,c) = [c,c+1] × [999-r,1000-r]",
+    "coordinate_convention": "x right, y up; pixel (r,c) = [c,c+1] × [999-r,1000-r]",
     "foreground_pixels": 481428,
     "resampling": "threshold_then_nearest",
     "threshold_method": "global_inclusive",
@@ -1119,7 +1119,7 @@
     "reference_closure_roundoff": 0.0,
     "verified_numerical_certificate": false,
     "analytic_isotopy_proven_for_cad_file": false,
-    "scope": "CAD okuyucusundan tekrar alınan geometri; float64 kontrollü poligonlar. Kaynak model sertifikasından ayrıdır."
+    "scope": "Geometry re-read from the CAD reader; float64 controlled polygons. Separate from the source model certificate."
   },
   "physical_error_summary": {
     "unit": "mm",

@@ -151,7 +151,7 @@
   "certified_upper_bound": 2.881071665080454,
   "topology_method": null,
   "certificate_reasons": [
-   "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+   "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
   ],
   "certify_seconds": 7.50840170000447,
   "id": "valve_stem_head",
@@ -247,7 +247,7 @@
   "certified_upper_bound": 1.8804305420544978,
   "topology_method": null,
   "certificate_reasons": [
-   "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+   "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
   ],
   "certify_seconds": 5.0916388000187,
   "id": "valve_stem_link",
@@ -314,7 +314,7 @@
   "certified_upper_bound": 2.2843209754034013,
   "topology_method": null,
   "certificate_reasons": [
-   "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+   "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
   ],
   "certify_seconds": 34.00985870001023,
   "id": "plunger_section",
@@ -394,7 +394,7 @@
   "certified_upper_bound": 1.72796833776608,
   "topology_method": null,
   "certificate_reasons": [
-   "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+   "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
   ],
   "certify_seconds": 8.431420300010359,
   "id": "valve_port_face",
@@ -419,7 +419,7 @@
   "certified_upper_bound": 1.72796833776608,
   "topology_method": null,
   "certificate_reasons": [
-   "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+   "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
   ],
   "certify_seconds": 7.817718199978117,
   "id": "valve_port_face",
@@ -585,7 +585,7 @@
   "certified_upper_bound": 31.675711978097222,
   "topology_method": null,
   "certificate_reasons": [
-   "Bernstein/Jordan yeter ko\u015fullar\u0131 sa\u011flanamad\u0131; genel topoloji sonucu \u00e7\u0131kar\u0131lmaz."
+   "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
   ],
   "certify_seconds": 8.47807380001177,
   "id": "crank_and_eccentric_1",

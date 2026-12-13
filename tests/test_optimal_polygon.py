@@ -1,4 +1,4 @@
-"""Düğüm kısıtlı min-# çokgeninin kaba kuvvet ve yapısal sınamaları."""
+"""Brute-force and structural tests of the node-constrained min-# polygon."""
 
 from itertools import combinations
 
@@ -16,7 +16,7 @@ from certified_vectorization.optimal_polygon import (
 
 
 def _brute_force(points: np.ndarray, tolerance: float) -> int:
-    """Bütün köşe alt kümelerini deneyerek en küçük geçerli çokgeni bulur."""
+    """Finds the smallest valid polygon by trying all vertex subsets."""
     m = len(points)
     for size in range(3, m + 1):
         for nodes in combinations(range(m), size):
@@ -25,7 +25,7 @@ def _brute_force(points: np.ndarray, tolerance: float) -> int:
                 for a, b in zip(nodes, nodes[1:] + nodes[:1], strict=True)
             ):
                 return size
-    raise AssertionError("Bütün köşeleri kullanan çokgen her zaman geçerlidir.")
+    raise AssertionError("The polygon using all vertices is always valid.")
 
 
 def _disc(radius: int) -> Boundary:
@@ -88,8 +88,8 @@ def test_square_is_already_minimal_and_inputs_are_validated() -> None:
 
 
 def test_boundary_tolerance_falls_back_to_exactly_verified_cycle() -> None:
-    # 3-4-5 üçgenleri 0.6 uzaklığını tam üretir; float(0.6) < 3/5 olduğundan
-    # üst küme grafiğinin turu tam aritmetikte reddedilir ve güvenli tura dönülür.
+    # 3-4-5 triangles produce the distance 0.6 exactly; since float(0.6) < 3/5
+    # the tour of the superset graph is rejected in exact arithmetic and the safe tour is used.
     points = node_sequence(_disc(30), 2)
     result = min_link_ring(points, 0.6)
     nodes = result["nodes"]

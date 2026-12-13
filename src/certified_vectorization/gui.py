@@ -1,4 +1,4 @@
-"""Türkçe Tkinter çalışma alanı; analiz ve kayıt işlerini arka planda yürütür."""
+"""Tkinter workspace; runs analysis and save jobs in the background."""
 
 import gc
 import json
@@ -26,46 +26,46 @@ from .pipeline import analyze
 from .project import choose_candidate, load_project, save_project
 
 FAMILIES = {
-    "Otomatik karma model": "auto",
-    "Kesin piksel sınırı": "exact",
-    "Çokgen sadeleştirme": "polygon",
-    "Çember": "circle",
-    "Elips": "ellipse",
-    "Kübik Bézier": "bezier",
-    "Kübik B-spline": "bspline",
-    "Konik yaylı karma": "mixed",
-    "Köşe farkındalıklı karma": "adaptive",
-    "Kapalı Fourier serisi": "fourier",
-    "Temasları koruyan çokgen": "topology",
-    "En az kenarlı çokgen (kanıtlı)": "minlink",
-    "En az parçalı doğru + yay (kanıtlı)": "linearc",
+    "Automatic mixed model": "auto",
+    "Exact pixel boundary": "exact",
+    "Polygon simplification": "polygon",
+    "Circle": "circle",
+    "Ellipse": "ellipse",
+    "Cubic Bézier": "bezier",
+    "Cubic B-spline": "bspline",
+    "Mixed with conic arcs": "mixed",
+    "Corner-aware mixed": "adaptive",
+    "Closed Fourier series": "fourier",
+    "Contact-preserving polygon": "topology",
+    "Minimum-edge polygon (proven)": "minlink",
+    "Minimum-piece line + arc (proven)": "linearc",
 }
-SEARCHES = {"Deterministik aday grafiği": "deterministic", "Bütçeli simüle tavlama": "annealing"}
+SEARCHES = {"Deterministic candidate graph": "deterministic", "Budgeted simulated annealing": "annealing"}
 CERTIFICATES = {
-    "Seçili modeli kanıtlamayı dene": "selected",
-    "Sertifikalı sonuç zorunlu": "strict",
-    "Yalnızca sayısal ölçüm": "off",
+    "Try to certify the selected model": "selected",
+    "Certified result required": "strict",
+    "Numerical measurement only": "off",
 }
-PREFERENCES = {"Dengeli": "balanced", "Daha sade": "simple", "Daha yüksek doğruluk": "accurate"}
+PREFERENCES = {"Balanced": "balanced", "Simpler": "simple", "Higher accuracy": "accurate"}
 VIEWS = {
-    "Üst üste karşılaştırma": "overlay",
-    "Kaynak görsel": "source",
-    "Normalize görsel": "normalized",
-    "Referans sınır": "reference",
-    "Matematiksel model": "model",
-    "Hata dağılımı": "error",
+    "Overlay comparison": "overlay",
+    "Source image": "source",
+    "Normalized image": "normalized",
+    "Reference boundary": "reference",
+    "Mathematical model": "model",
+    "Error distribution": "error",
 }
 
 
 class AnalysisWindow:
-    """Tek işçili, iptal edilebilir masaüstü analiz ve yeniden açma akışını yönetir.
+    """Manages the single-worker, cancellable desktop analysis and reopen workflow.
 
-    Widget erişimi yalnızca ana iş parçacığındadır. İşçi sonuçları poll üzerinden
-    atomik yayımlanır; iptal/başarısızlık son başarılı projeyi değiştirmez.
+    Widgets are accessed only on the main thread. Worker results are published
+    atomically via poll; cancellation/failure leaves the last successful project unchanged.
     """
 
     def __init__(self, root: tk.Tk) -> None:
-        """Pencereyi ve başlangıç durumunu oluşturur; yerel analiz başlatmaz."""
+        """Builds the window and initial state; does not start a local analysis."""
         self.root = root
         self.result: AnalysisResult | None = None
         self.executor = ThreadPoolExecutor(max_workers=1)
@@ -80,20 +80,20 @@ class AnalysisWindow:
         self.threshold = tk.StringVar(value="127")
         self.padding = tk.StringVar(value="20")
         self.tolerance = tk.StringVar(value="2")
-        self.family = tk.StringVar(value="Otomatik karma model")
-        self.preference = tk.StringVar(value="Dengeli")
-        self.degree = tk.StringVar(value="Kapalı")
+        self.family = tk.StringVar(value="Automatic mixed model")
+        self.preference = tk.StringVar(value="Balanced")
+        self.degree = tk.StringVar(value="Off")
         self.spacing = tk.StringVar(value="1")
         self.embed = tk.BooleanVar(value=False)
-        self.search = tk.StringVar(value="Deterministik aday grafiği")
-        self.certificate = tk.StringVar(value="Seçili modeli kanıtlamayı dene")
+        self.search = tk.StringVar(value="Deterministic candidate graph")
+        self.certificate = tk.StringVar(value="Try to certify the selected model")
         self.search_budget = tk.StringVar(value="20")
         self.seed = tk.StringVar(value="20261015")
         self.workers = tk.StringVar(value="1")
-        self.view = tk.StringVar(value="Üst üste karşılaştırma")
-        self.status = tk.StringVar(value="Görsel açın, ön işlemeyi inceleyin ve modeli hesaplayın.")
+        self.view = tk.StringVar(value="Overlay comparison")
+        self.status = tk.StringVar(value="Open an image, review preprocessing and compute the model.")
         self.controls = []
-        root.title("Certified Vectorization · Araştırma çalışma alanı")
+        root.title("Certified Vectorization · Research workspace")
         initial_width = min(1380, root.winfo_screenwidth() - 60)
         initial_height = min(900, root.winfo_screenheight() - 100)
         root.geometry(f"{initial_width}x{initial_height}")
@@ -111,16 +111,16 @@ class AnalysisWindow:
         ttk.Label(frame, text="Certified Vectorization", style="Title.TLabel").pack(anchor="w")
         ttk.Label(
             frame,
-            text="Yerel geometrik analiz  /  kaynak piksel birimi  /  ölçülmüş hata ve model karmaşıklığı",
+            text="Local geometric analysis  /  source pixel units  /  measured error and model complexity",
             style="Hint.TLabel",
         ).pack(anchor="w", pady=(2, 12))
         top = ttk.Frame(frame)
         top.pack(fill="x", pady=(0, 12))
         ttk.Entry(top, textvariable=self.image).pack(side="left", fill="x", expand=True)
         for label, command in [
-            ("Görsel aç", self.choose_image),
-            ("Proje aç", self.open_project),
-            ("Projeyi kaydet", self.save_project_dialog),
+            ("Open image", self.choose_image),
+            ("Open project", self.open_project),
+            ("Save project", self.save_project_dialog),
         ]:
             button = ttk.Button(top, text=label, command=command)
             button.pack(side="left", padx=(8, 0))
@@ -148,7 +148,7 @@ class AnalysisWindow:
         )
 
         def scroll_sidebar(event: tk.Event) -> None:
-            """Yalnızca ayarlar alanındaki fare tekerleğini kaydırmaya yönlendirir."""
+            """Routes mouse-wheel events over the settings panel to scrolling."""
             if str(event.widget).startswith(str(sidehost)):
                 sidecanvas.yview_scroll(-int(event.delta / 120), "units")
 
@@ -156,22 +156,22 @@ class AnalysisWindow:
         content = ttk.Frame(panes)
         panes.add(sidehost, weight=0)
         panes.add(content, weight=1)
-        ttk.Label(sidebar, text="Analiz ayarları", font=("Segoe UI", 12, "bold")).pack(
+        ttk.Label(sidebar, text="Analysis settings", font=("Segoe UI", 12, "bold")).pack(
             anchor="w", pady=(0, 8)
         )
         for label, var, values in [
-            ("Siyah eşiği (0..254)", self.threshold, None),
-            ("Kenar boşluğu (birim)", self.padding, None),
-            ("Geometrik hata toleransı ε (birim)", self.tolerance, None),
-            ("Model ailesi", self.family, list(FAMILIES)),
-            ("Sadelik / doğruluk tercihi", self.preference, list(PREFERENCES)),
-            ("En büyük ölçüm aralığı (birim)", self.spacing, None),
-            ("Keşif: örtük polinom derecesi", self.degree, ["Kapalı", *map(str, range(2, 13))]),
-            ("Arama stratejisi", self.search, list(SEARCHES)),
-            ("Tavlama aday bütçesi (4..100)", self.search_budget, None),
-            ("Rastgelelik tohumu", self.seed, None),
-            ("CPU değerlendirme işçileri", self.workers, ["1", "2", "4", "8"]),
-            ("Hata ve topoloji sertifikası", self.certificate, list(CERTIFICATES)),
+            ("Black threshold (0..254)", self.threshold, None),
+            ("Padding (units)", self.padding, None),
+            ("Geometric error tolerance ε (units)", self.tolerance, None),
+            ("Model family", self.family, list(FAMILIES)),
+            ("Simplicity / accuracy preference", self.preference, list(PREFERENCES)),
+            ("Maximum measurement spacing (units)", self.spacing, None),
+            ("Exploration: implicit polynomial degree", self.degree, ["Off", *map(str, range(2, 13))]),
+            ("Search strategy", self.search, list(SEARCHES)),
+            ("Annealing candidate budget (4..100)", self.search_budget, None),
+            ("Random seed", self.seed, None),
+            ("CPU evaluation workers", self.workers, ["1", "2", "4", "8"]),
+            ("Error and topology certificate", self.certificate, list(CERTIFICATES)),
         ]:
             ttk.Label(sidebar, text=label).pack(anchor="w", pady=(5, 2))
             widget = (
@@ -180,21 +180,21 @@ class AnalysisWindow:
                 else ttk.Entry(sidebar, textvariable=var)
             )
             widget.pack(fill="x")
-        ttk.Checkbutton(sidebar, text="Kaynak görseli projeye göm", variable=self.embed).pack(
+        ttk.Checkbutton(sidebar, text="Embed source image in project", variable=self.embed).pack(
             anchor="w", pady=9
         )
         self.preview_button = ttk.Button(
-            sidebar, text="Ön işleme önizlemesi", command=self.preview_preprocessing
+            sidebar, text="Preprocessing preview", command=self.preview_preprocessing
         )
         self.preview_button.pack(fill="x", pady=3)
-        self.run_button = ttk.Button(sidebar, text="Modelleri hesapla", command=self.run)
+        self.run_button = ttk.Button(sidebar, text="Compute models", command=self.run)
         self.run_button.pack(fill="x", pady=3)
         self.cancel_button = ttk.Button(
-            sidebar, text="İptal", command=self.cancel, state="disabled"
+            sidebar, text="Cancel", command=self.cancel, state="disabled"
         )
         self.cancel_button.pack(fill="x", pady=3)
         self.save_button = ttk.Button(
-            sidebar, text="PDF · PNG · JPEG · SVG dışa aktar", command=self.save, state="disabled"
+            sidebar, text="Export PDF · PNG · JPEG · SVG", command=self.save, state="disabled"
         )
         self.save_button.pack(fill="x", pady=3)
         self.cad_button = ttk.Button(
@@ -202,19 +202,19 @@ class AnalysisWindow:
         )
         self.cad_button.pack(fill="x", pady=3)
         pilot_button = ttk.Button(
-            sidebar, text="Araştırma · üç CAD pilotu", command=self.open_pilot
+            sidebar, text="Research · three-CAD pilot", command=self.open_pilot
         )
         pilot_button.pack(fill="x", pady=3)
         self.controls.append(pilot_button)
         ttk.Button(
-            sidebar, text="Doğrulama veri kümesini çalıştır", command=self.run_benchmark
+            sidebar, text="Run validation dataset", command=self.run_benchmark
         ).pack(fill="x", pady=3)
         ttk.Button(
-            sidebar, text="Karmaşık veri · 40 × 4 tolerans taraması", command=self.run_stress
+            sidebar, text="Complex data · 40 × 4 tolerance sweep", command=self.run_stress
         ).pack(fill="x", pady=3)
         ttk.Label(
             sidebar,
-            text="ε=0: kesin piksel sınırı.\n\nYaklaşık model, ölçülen mesafe ve hesaplanan üst sınırla değerlendirilir. Eğri topolojisi kontrollü poligonda denetlenir.\n\nKalın çizginin alan sınırı çıkarılır. Merkez hattı ve isteğe bağlı morfoloji bu sürümde yoktur.",
+            text="ε=0: exact pixel boundary.\n\nApproximate models are evaluated by measured distance and a computed upper bound. Curve topology is checked on a controlled polygon.\n\nThick strokes yield their area boundary. Centerline extraction and optional morphology are not available in this version.",
             wraplength=280,
             style="Hint.TLabel",
         ).pack(anchor="w", pady=14)
@@ -224,13 +224,13 @@ class AnalysisWindow:
         candidates_tab = ttk.Frame(self.notebook, padding=8)
         parts_tab = ttk.Frame(self.notebook, padding=8)
         report_tab = ttk.Frame(self.notebook)
-        self.notebook.add(chart, text="Görsel çalışma alanı")
-        self.notebook.add(candidates_tab, text="Aday karşılaştırması")
-        self.notebook.add(parts_tab, text="Parçalar ve denklemler")
-        self.notebook.add(report_tab, text="Akademik rapor")
+        self.notebook.add(chart, text="Visual workspace")
+        self.notebook.add(candidates_tab, text="Candidate comparison")
+        self.notebook.add(parts_tab, text="Pieces and equations")
+        self.notebook.add(report_tab, text="Academic report")
         viewbar = ttk.Frame(chart, padding=6)
         viewbar.pack(fill="x")
-        ttk.Label(viewbar, text="Görünüm").pack(side="left", padx=(0, 8))
+        ttk.Label(viewbar, text="View").pack(side="left", padx=(0, 8))
         combo = ttk.Combobox(
             viewbar, textvariable=self.view, values=list(VIEWS), state="readonly", width=30
         )
@@ -245,14 +245,14 @@ class AnalysisWindow:
             height=13,
         )
         for key, label, width in [
-            ("id", "Aday", 130),
-            ("pieces", "Parça", 60),
-            ("bits", "Bit", 80),
-            ("upper", "H üst sınır", 90),
+            ("id", "Candidate", 130),
+            ("pieces", "Piece", 60),
+            ("bits", "Bits", 80),
+            ("upper", "H upper bound", 90),
             ("rms", "RMS", 80),
-            ("topology", "Topoloji*", 85),
+            ("topology", "Topology*", 85),
             ("pareto", "Pareto", 65),
-            ("accept", "Durum", 65),
+            ("accept", "Status", 65),
         ]:
             self.candidate_tree.heading(key, text=label)
             self.candidate_tree.column(key, width=width, stretch=True)
@@ -260,7 +260,7 @@ class AnalysisWindow:
         self.candidate_tree.bind("<<TreeviewSelect>>", self.inspect_candidate)
         self.candidate_tree.bind("<Double-1>", lambda _: self.use_candidate())
         ttk.Button(
-            candidates_tab, text="Seçili kabul edilmiş modeli kullan", command=self.use_candidate
+            candidates_tab, text="Use selected accepted model", command=self.use_candidate
         ).pack(anchor="w", pady=8)
         self.candidate_detail = tk.Text(
             candidates_tab, height=10, wrap="word", font=("Consolas", 10)
@@ -268,7 +268,7 @@ class AnalysisWindow:
         self.candidate_detail.pack(fill="x")
         ttk.Label(
             candidates_tab,
-            text="* Geçti: kontrollü poligon. Kanıt: analitik topoloji yeter koşulları sağlandı. Hata sertifikası ayrı raporlanır.",
+            text="* Passed: controlled polygon. Proof: analytic topology sufficient conditions hold. The error certificate is reported separately.",
             wraplength=850,
             style="Hint.TLabel",
         ).pack(anchor="w", pady=4)
@@ -279,11 +279,11 @@ class AnalysisWindow:
             height=8,
         )
         for key, label in [
-            ("index", "Parça"),
-            ("kind", "Tür"),
-            ("boundary", "Sınır / bileşen"),
-            ("interval", "Parametre aralığı"),
-            ("error", "Halka H üst"),
+            ("index", "Piece"),
+            ("kind", "Kind"),
+            ("boundary", "Boundary / component"),
+            ("interval", "Parameter interval"),
+            ("error", "Ring H upper"),
         ]:
             self.piece_tree.heading(key, text=label)
             self.piece_tree.column(key, width=130)
@@ -304,12 +304,12 @@ class AnalysisWindow:
         ttk.Label(frame, textvariable=self.status, wraplength=1250).pack(anchor="w")
 
     def config(self) -> AnalysisConfig:
-        """Widget değerlerinin tek bir doğrulanmış analiz anlık görüntüsünü alır."""
+        """Takes a single validated analysis snapshot of the widget values."""
         return AnalysisConfig(
             threshold=int(self.threshold.get()),
             padding=int(self.padding.get()),
             tolerance=float(self.tolerance.get()),
-            degree=None if self.degree.get() == "Kapalı" else int(self.degree.get()),
+            degree=None if self.degree.get() == "Off" else int(self.degree.get()),
             family=FAMILIES[self.family.get()],
             preference=PREFERENCES[self.preference.get()],
             evaluation_spacing=float(self.spacing.get()),
@@ -322,11 +322,11 @@ class AnalysisWindow:
         )
 
     def choose_image(self) -> None:
-        """Yerel raster dosyasını seçer; kaynak yolu proje modelinden bağımsızdır."""
+        """Selects a local raster file; the source path is independent of the project model."""
         path = filedialog.askopenfilename(
             filetypes=[
-                ("Raster görseller", "*.png *.jpg *.jpeg *.bmp *.tif *.tiff *.webp"),
-                ("Tüm dosyalar", "*"),
+                ("Raster images", "*.png *.jpg *.jpeg *.bmp *.tif *.tiff *.webp"),
+                ("All files", "*"),
             ]
         )
         if path:
@@ -334,7 +334,7 @@ class AnalysisWindow:
             self.preview_preprocessing()
 
     def start_job(self, operation: str, function: Any, *args: Any, **kwargs: Any) -> None:
-        """Tek iş gönderir; widget ve sonuç değişikliklerini ana döngüye bırakır."""
+        """Submits a single job; widget and result changes are left to the main loop."""
         if self.future is not None:
             return
         self.operation = operation
@@ -350,39 +350,39 @@ class AnalysisWindow:
             state="normal" if operation in {"analyze", "benchmark", "select"} else "disabled"
         )
         self.progress.start(12)
-        self.status.set("İşlem sürüyor…")
+        self.status.set("Operation in progress…")
         self.root.after(80, self.poll)
 
     def run(self) -> None:
-        """Analizi başlatır; uzun hesaplama Tk iş parçacığını kilitlemez."""
+        """Starts the analysis; long computations do not block the Tk thread."""
         if self.future is not None:
             return
         try:
             config = self.config()
             if not self.image.get().strip():
-                raise ValueError("Önce bir görsel açın.")
-            # start_job kendi olayını kurar; işçiye aynı olay aktarılmalıdır.
+                raise ValueError("Open an image first.")
+            # start_job creates its own event; the worker must receive the same event.
             self.start_job("analyze", self._analyze_job, Path(self.image.get()), config)
         except ValueError as error:
-            messagebox.showerror("Geçersiz ayar", str(error))
+            messagebox.showerror("Invalid setting", str(error))
 
     def _analyze_job(self, path: Path, config: AnalysisConfig) -> AnalysisResult:
-        """İşçiden yalnızca kuyruk ile ilerleme bildirir; widget'a erişmez."""
+        """Reports progress from the worker only through the queue; never touches widgets."""
         return analyze(path, config, cancel=self.cancel_event, progress=self.messages.put)
 
     def preview_preprocessing(self) -> None:
-        """Kaynak ve normalize eşikleme görüntüsünü yan yana, analizden önce sunar."""
+        """Shows the source and normalized threshold images side by side before analysis."""
         if self.future is not None or not self.image.get():
             return
         try:
             config = self.config()
         except ValueError as error:
-            messagebox.showerror("Geçersiz ayar", str(error))
+            messagebox.showerror("Invalid setting", str(error))
             return
         path = self.image.get()
 
         def work():
-            """Dosya okuma ve ön işlemeyi arka planda tamamlar."""
+            """Completes file reading and preprocessing in the background."""
             mask, metadata = normalize_image(
                 path, config.threshold, config.padding, config.working_size or None
             )
@@ -396,30 +396,30 @@ class AnalysisWindow:
         self.start_job("preview", work)
 
     def open_project(self) -> None:
-        """Kaydedilmiş modeli yeniden uydurmadan açar; taşınmış kaynak açıklanır."""
+        """Opens a saved model without refitting; a moved source is reported."""
         if self.future is not None:
             return
-        path = filedialog.askopenfilename(filetypes=[("Certified Vectorization projesi", "*.json")])
+        path = filedialog.askopenfilename(filetypes=[("Certified Vectorization project", "*.json")])
         if path:
             self.start_job("load", load_project, path)
 
     def save_project_dialog(self) -> None:
-        """Kullanıcının seçtiği JSON hedefine doğrulamalı proje kaydeder."""
+        """Saves a validated project to the user-selected JSON target."""
         if self.result is None or self.future is not None:
             return
         path = filedialog.asksaveasfilename(
-            defaultextension=".json", filetypes=[("Proje JSON", "*.json")]
+            defaultextension=".json", filetypes=[("Project JSON", "*.json")]
         )
         if path:
             self.start_job("project_save", save_project, self.result, path)
 
     def cancel(self) -> None:
-        """İptal olayını işaretler; son başarılı sonuç korunur."""
+        """Sets the cancel event; the last successful result is kept."""
         self.cancel_event.set()
-        self.status.set("İptal isteniyor; yürüyen sayısal adımın bitmesi bekleniyor…")
+        self.status.set("Cancellation requested; waiting for the running numerical step to finish…")
 
     def poll(self) -> None:
-        """İşçi kuyruğunu okur; tamamlanan sonucu tek seferde yayımlar."""
+        """Drains the worker queue; publishes a completed result in one step."""
         if self.closed or self.future is None:
             return
         while True:
@@ -440,7 +440,7 @@ class AnalysisWindow:
         try:
             value = future.result()
             if self.cancel_event.is_set() and self.operation in {"analyze", "benchmark"}:
-                raise AnalysisCancelled("İşlem iptal edildi; önceki model korunuyor.")
+                raise AnalysisCancelled("Operation cancelled; the previous model is kept.")
             if self.operation in {"analyze", "load", "select"}:
                 self.set_result(value)
             elif self.operation == "preview":
@@ -448,28 +448,28 @@ class AnalysisWindow:
                 fig = Figure(figsize=(10, 5), dpi=110, layout="tight")
                 a, b = fig.subplots(1, 2)
                 a.imshow(image)
-                a.set_title("Kaynak · EXIF düzeltilmiş")
+                a.set_title("Source · EXIF-corrected")
                 a.set_axis_off()
                 b.imshow(np.where(mask, 0, 255), cmap="gray", vmin=0, vmax=255)
-                b.set_title("Normalize · eşikleme + nearest")
+                b.set_title("Normalized · threshold + nearest")
                 b.set_axis_off()
                 self.show_figure(fig)
                 self.notebook.select(0)
                 self.status.set(
-                    f"Ön izleme: {metadata['foreground_pixels']} siyah piksel. Geometriyi değiştiren morfoloji uygulanmadı."
+                    f"Preview: {metadata['foreground_pixels']} black pixels. No geometry-altering morphology was applied."
                 )
             else:
-                self.status.set(f"Dosyalar üretildi ve yeniden açılarak doğrulandı: {value}")
+                self.status.set(f"Files generated and verified by reopening: {value}")
         except AnalysisCancelled as error:
             self.status.set(str(error))
         except Exception as error:
-            self.status.set("İşlem başarısız; önceki sonuç kullanılabilir.")
-            messagebox.showerror("İşlem tamamlanamadı", str(error))
+            self.status.set("Operation failed; the previous result is still available.")
+            messagebox.showerror("Operation could not be completed", str(error))
         self.save_button.configure(state="normal" if self.result else "disabled")
         self.cad_button.configure(state="normal" if self.result else "disabled")
 
     def set_result(self, result: AnalysisResult) -> None:
-        """Başarılı projeyi, adayları ve parça listesini ekranda yeniler."""
+        """Refreshes the successful project, candidates and piece list on screen."""
         self.result = result
         self.save_button.configure(state="normal")
         self.cad_button.configure(state="normal")
@@ -480,7 +480,7 @@ class AnalysisWindow:
         self.family.set(next(k for k, v in FAMILIES.items() if v == cfg.family))
         self.preference.set(next(k for k, v in PREFERENCES.items() if v == cfg.preference))
         self.spacing.set(str(cfg.evaluation_spacing))
-        self.degree.set(str(cfg.degree) if cfg.degree else "Kapalı")
+        self.degree.set(str(cfg.degree) if cfg.degree else "Off")
         self.embed.set(cfg.embed_input)
         self.search.set(next(k for k, v in SEARCHES.items() if v == cfg.search_strategy))
         self.certificate.set(next(k for k, v in CERTIFICATES.items() if v == cfg.certificate_mode))
@@ -503,27 +503,27 @@ class AnalysisWindow:
                     c.complexity.get("score_bits", "-"),
                     f"{upper:.5g}" if upper is not None else "-",
                     f"{rms:.5g}" if rms is not None else "-",
-                    "Kanıt"
+                    "Proof"
                     if c.metrics.get("topology", {}).get("analytic_isotopy_proven")
-                    else "Geçti*"
+                    else "Passed*"
                     if topology or c.family == "exact"
-                    else "Ret",
-                    "Evet" if c.pareto else "-",
-                    "Kabul" if c.accepted else "Ret",
+                    else "Rejected",
+                    "Yes" if c.pareto else "-",
+                    "Accepted" if c.accepted else "Rejected",
                 ),
             )
         self.candidate_tree.selection_set(result.selected_id)
         self.refresh_model()
         warnings = result.provenance.get("load_warnings", [])
         self.status.set(
-            f"{result.selected_id} · {len(result.selected.pieces)} parça · H üst={result.selected.metrics['hausdorff_upper_bound']:.5g} · "
-            f"{result.metrics['outer_count']} bileşen / {result.metrics['hole_count']} boşluk. "
-            f"Sertifika: {result.selected.metrics.get('certification', {}).get('status', 'kapalı')}. "
+            f"{result.selected_id} · {len(result.selected.pieces)} pieces · H upper={result.selected.metrics['hausdorff_upper_bound']:.5g} · "
+            f"{result.metrics['outer_count']} components / {result.metrics['hole_count']} holes. "
+            f"Certificate: {result.selected.metrics.get('certification', {}).get('status', 'off')}. "
             + " ".join(warnings)
         )
 
     def refresh_model(self) -> None:
-        """Aynı projedeki seçilen adayın denklem ve çizimini yeniler."""
+        """Refreshes the equations and drawing of the selected candidate in the same project."""
         if self.result is None:
             return
         self.text.delete("1.0", "end")
@@ -545,10 +545,10 @@ class AnalysisWindow:
         self.draw()
 
     def show_figure(self, figure: Figure) -> None:
-        """Eski tuval kaynaklarını bırakıp yeni figürü Tk alanına yerleştirir."""
+        """Releases old canvas resources and places the new figure in the Tk area."""
         if self.canvas:
-            # Figure.clear araç çubuğuna güncelleme bildirir; düğmeler hâlâ
-            # mevcutken temizlemek Tk'da geçersiz widget başvurusunu önler.
+            # Figure.clear notifies the toolbar; clearing while the buttons still
+            # exist avoids invalid widget references in Tk.
             self.canvas.figure.clear()
         if self.toolbar:
             self.toolbar.destroy()
@@ -559,19 +559,19 @@ class AnalysisWindow:
         self.toolbar.pack(side="bottom", fill="x")
         self.canvas.get_tk_widget().pack(fill="both", expand=True)
         self.canvas.draw()
-        # Tk PhotoImage döngülerini sonraki sayısal işçinin çöp toplayıcısına
-        # bırakmamak, görüntü kaynaklarının ana iş parçacığında kapanmasını sağlar.
+        # Not leaving Tk PhotoImage cycles to the next numerical worker's garbage
+        # collector ensures image resources are released on the main thread.
         gc.collect()
 
     def draw(self, selected_piece: int | None = None) -> None:
-        """Kaydedilmiş katsayıları seçilen görünümde çizer; uydurma yapmaz."""
+        """Draws the saved coefficients in the selected view; performs no fitting."""
         if self.result:
             self.show_figure(
                 make_figure(self.result, view=VIEWS[self.view.get()], selected_piece=selected_piece)
             )
 
     def inspect_candidate(self, _event: Any = None) -> None:
-        """Adayın kabul/ret gerekçesi ve bütün ölçümlerini gösterir."""
+        """Shows the candidate's acceptance/rejection reasons and all metrics."""
         if not self.result or not self.candidate_tree.selection():
             return
         c = next(c for c in self.result.candidates if c.id == self.candidate_tree.selection()[0])
@@ -581,9 +581,9 @@ class AnalysisWindow:
             json.dumps(
                 {
                     "id": c.id,
-                    "ret_nedenleri": c.reasons,
-                    "karmaşıklık": c.complexity,
-                    "ölçümler": c.metrics,
+                    "rejection_reasons": c.reasons,
+                    "complexity": c.complexity,
+                    "metrics": c.metrics,
                 },
                 ensure_ascii=False,
                 indent=2,
@@ -591,31 +591,31 @@ class AnalysisWindow:
         )
 
     def use_candidate(self) -> None:
-        """Kayıtlı adayı arka planda yeniden ölçer; sertifika arayüzü kilitlemez."""
+        """Re-measures the saved candidate in the background; certification does not block the UI."""
         if not self.result or not self.candidate_tree.selection() or self.future is not None:
             return
         candidate_id = self.candidate_tree.selection()[0]
         candidate = next(c for c in self.result.candidates if c.id == candidate_id)
         if not candidate.accepted:
-            messagebox.showinfo("Aday seçilemedi", "Reddedilmiş model seçilemez.")
+            messagebox.showinfo("Candidate cannot be selected", "A rejected model cannot be selected.")
             return
         result = self.result
 
         def work() -> AnalysisResult:
-            """Önceki başarılı sonuç ve widget'ları değiştirmeden seçimi doğrular."""
+            """Validates the selection without changing the previous result or widgets."""
             updated = choose_candidate(result, candidate_id)
             return replace(
                 updated,
                 provenance={
                     **updated.provenance,
-                    "selection_reason": "Kullanıcı kabul edilmiş adayı karşılaştırma tablosundan seçti.",
+                    "selection_reason": "User selected an accepted candidate from the comparison table.",
                 },
             )
 
         self.start_job("select", work)
 
     def inspect_piece(self, _event: Any = None) -> None:
-        """Parça denklemi/aralığını gösterir ve şekil üzerinde turuncu vurgular."""
+        """Shows the piece equation/interval and highlights it in orange on the figure."""
         if not self.result or not self.piece_tree.selection():
             return
         index = int(self.piece_tree.selection()[0])
@@ -627,16 +627,16 @@ class AnalysisWindow:
         self.draw(index)
 
     def save(self) -> None:
-        """Dört gerçek çıktı biçimi ve proje için seçenek iletişim kutusu açar."""
+        """Opens the options dialog for the four real output formats and the project."""
         if self.result is None or self.future is not None:
             return
         dialog = tk.Toplevel(self.root)
-        dialog.title("Dışa aktarım seçenekleri")
+        dialog.title("Export options")
         dialog.geometry("510x660")
         dialog.transient(self.root)
         box = ttk.Frame(dialog, padding=20)
         box.pack(fill="both", expand=True)
-        ttk.Label(box, text="Biçimler ve çizim", font=("Segoe UI", 14, "bold")).pack(anchor="w")
+        ttk.Label(box, text="Formats and rendering", font=("Segoe UI", 14, "bold")).pack(anchor="w")
         formats = {
             k: tk.BooleanVar(value=True) for k in ("pdf", "png", "jpeg", "svg", "json", "txt")
         }
@@ -647,20 +647,20 @@ class AnalysisWindow:
         size = tk.StringVar(value="1600")
         dpi = tk.StringVar(value="160")
         quality = tk.StringVar(value="95")
-        orient = tk.StringVar(value="Dikey")
+        orient = tk.StringVar(value="Portrait")
         background = tk.StringVar(value="white")
         for label, var in [
-            ("Kare çıktı kenarı (piksel)", size),
+            ("Square output side (pixels)", size),
             ("DPI", dpi),
-            ("JPEG kalitesi (1..100)", quality),
+            ("JPEG quality (1..100)", quality),
         ]:
             ttk.Label(box, text=label).pack(anchor="w", pady=(7, 2))
             ttk.Entry(box, textvariable=var).pack(fill="x")
-        ttk.Label(box, text="A4 yönü").pack(anchor="w", pady=(7, 2))
-        ttk.Combobox(box, textvariable=orient, values=["Dikey", "Yatay"], state="readonly").pack(
+        ttk.Label(box, text="A4 orientation").pack(anchor="w", pady=(7, 2))
+        ttk.Combobox(box, textvariable=orient, values=["Portrait", "Landscape"], state="readonly").pack(
             fill="x"
         )
-        ttk.Label(box, text="Arka plan (JPEG her zaman opaktır)").pack(anchor="w", pady=(7, 2))
+        ttk.Label(box, text="Background (JPEG is always opaque)").pack(anchor="w", pady=(7, 2))
         ttk.Combobox(
             box, textvariable=background, values=["white", "#f4f6fa"], state="readonly"
         ).pack(fill="x")
@@ -672,29 +672,29 @@ class AnalysisWindow:
             "legend": tk.BooleanVar(value=True),
         }
         for k, label in [
-            ("annotated", "Açıklamalı akademik çıktı (kapalı: temiz şekil)"),
-            ("transparent", "PNG/SVG saydam arka plan"),
-            ("grid", "Izgara"),
-            ("axes", "Eksenler"),
-            ("legend", "Açıklamalar"),
+            ("annotated", "Annotated academic output (off: clean figure)"),
+            ("transparent", "PNG/SVG transparent background"),
+            ("grid", "Grid"),
+            ("axes", "Axes"),
+            ("legend", "Legend"),
         ]:
             ttk.Checkbutton(box, text=label, variable=flags[k]).pack(anchor="w", pady=2)
 
         def confirm():
-            """Seçimleri doğrular, hedef klasörü alır ve kayıt işini başlatır."""
+            """Validates the choices, asks for the target folder and starts the save job."""
             try:
                 options = ExportOptions(
                     pixel_size=int(size.get()),
                     dpi=int(dpi.get()),
                     quality=int(quality.get()),
                     background=background.get(),
-                    orientation="portrait" if orient.get() == "Dikey" else "landscape",
+                    orientation="portrait" if orient.get() == "Portrait" else "landscape",
                     **{k: v.get() for k, v in flags.items()},
                 )
                 selected = [k for k, v in formats.items() if v.get()]
                 if not selected:
-                    raise ValueError("En az bir biçim seçin.")
-                directory = filedialog.askdirectory(parent=dialog, title="Çıktı klasörü")
+                    raise ValueError("Select at least one format.")
+                directory = filedialog.askdirectory(parent=dialog, title="Output folder")
                 if not directory:
                     return
                 names = {
@@ -708,8 +708,8 @@ class AnalysisWindow:
                 if any(
                     (Path(directory) / names[k]).exists() for k in selected
                 ) and not messagebox.askyesno(
-                    "Dosyalar yenilenecek",
-                    "Aynı adlı seçilmiş dosyalar yenilensin mi?",
+                    "Files will be replaced",
+                    "Replace selected files with the same names?",
                     parent=dialog,
                 ):
                     return
@@ -723,12 +723,12 @@ class AnalysisWindow:
                     options=options,
                 )
             except ValueError as error:
-                messagebox.showerror("Geçersiz çıktı ayarı", str(error), parent=dialog)
+                messagebox.showerror("Invalid output setting", str(error), parent=dialog)
 
-        ttk.Button(box, text="Seçilen çıktıları kaydet", command=confirm).pack(fill="x", pady=15)
+        ttk.Button(box, text="Save selected outputs", command=confirm).pack(fill="x", pady=15)
 
     def save_cad(self) -> None:
-        """CAD birimi/ölçeği ve üç biçimi masaüstünden seçip arka planda dışa aktarır."""
+        """Selects CAD unit/scale and the three formats on the desktop and exports in the background."""
         if self.result is None or self.future is not None:
             return
         from .cad import available_formats
@@ -736,19 +736,19 @@ class AnalysisWindow:
         support = available_formats()
         defaults = getattr(self, "cad_defaults", CadOptions())
         dialog = tk.Toplevel(self.root)
-        dialog.title("CAD aktarımı · STEP / IGES / DXF")
+        dialog.title("CAD export · STEP / IGES / DXF")
         dialog.geometry("610x650")
         dialog.transient(self.root)
         box = ttk.Frame(dialog, padding=20)
         box.pack(fill="both", expand=True)
-        ttk.Label(box, text="Düzenlenebilir CAD geometrisi", font=("Segoe UI", 14, "bold")).pack(
+        ttk.Label(box, text="Editable CAD geometry", font=("Segoe UI", 14, "bold")).pack(
             anchor="w"
         )
         variables = {}
         for kind, label in [
-            ("step", "STEP · delikli düzlemsel yüzler"),
-            ("iges", "IGES · delikli düzlemsel yüzler"),
-            ("dxf", "DXF · yerel doğru, konik ve parametrik spline"),
+            ("step", "STEP · planar faces with holes"),
+            ("iges", "IGES · planar faces with holes"),
+            ("dxf", "DXF · native lines, conics and parametric splines"),
         ]:
             variables[kind] = tk.BooleanVar(value=support[kind])
             ttk.Checkbutton(
@@ -760,33 +760,33 @@ class AnalysisWindow:
         if not all(support.values()):
             ttk.Label(
                 box,
-                text="Eksik CAD desteği için install_cad_windows.cmd dosyasını çalıştırın.",
+                text="Run install_cad_windows.cmd to add missing CAD support.",
                 wraplength=560,
             ).pack(anchor="w", pady=5)
         unit = tk.StringVar(value=defaults.unit)
         scale = tk.StringVar(value=str(defaults.scale))
         tolerance = tk.StringVar(value=str(defaults.tolerance))
         approximate = tk.BooleanVar(value=defaults.allow_approximation)
-        ttk.Label(box, text="Fiziksel çıktı birimi").pack(anchor="w", pady=(12, 3))
+        ttk.Label(box, text="Physical output unit").pack(anchor="w", pady=(12, 3))
         ttk.Combobox(box, textvariable=unit, values=["mm", "cm", "m", "in"], state="readonly").pack(
             fill="x"
         )
         for label, var in [
-            ("1 çalışma koordinatı = kaç çıktı birimi?", scale),
-            ("CAD aktarım toleransı (seçilen çıktı biriminde)", tolerance),
+            ("1 working coordinate = how many output units?", scale),
+            ("CAD export tolerance (in the selected output unit)", tolerance),
         ]:
             ttk.Label(box, text=label).pack(anchor="w", pady=(10, 3))
             ttk.Entry(box, textvariable=var).pack(fill="x")
         extent = tk.StringVar()
 
         def update_extent(*_):
-            """Ölçek eşlemesinin fiziksel anlamını hesaplamadan önce görünür tutar."""
+            """Keeps the physical meaning of the scale mapping visible before computing."""
             try:
                 extent.set(
-                    f"1 çalışma birimi = {float(scale.get()):g} {unit.get()}. Ölçek kullanıcı eşlemesidir; görselden fiziksel kalibrasyon çıkarılmaz."
+                    f"1 working unit = {float(scale.get()):g} {unit.get()}. The scale is a user-assigned mapping; no physical calibration is inferred from the image."
                 )
             except ValueError:
-                extent.set("Geçerli bir CAD ölçeği girin.")
+                extent.set("Enter a valid CAD scale.")
 
         scale.trace_add("write", update_extent)
         unit.trace_add("write", update_extent)
@@ -794,25 +794,25 @@ class AnalysisWindow:
         ttk.Label(box, textvariable=extent, wraplength=560).pack(anchor="w", pady=12)
         ttk.Checkbutton(
             box,
-            text="Fourier gibi eğriler için kontrollü doğru yaklaşımına izin ver",
+            text="Allow controlled line approximation for curves such as Fourier",
             variable=approximate,
         ).pack(anchor="w", pady=6)
         ttk.Label(
             box,
-            text="Her CAD dosyasıyla denklem, katsayı/aralık, topoloji ve aktarım denetimini içeren .cad.json kaydı yazılır. Geometri parametreleri taşınır; CAD programına özgü ölçü/kısıt geçmişi oluşturulmaz.",
+            text="Each CAD file is accompanied by a .cad.json record with equations, coefficients/intervals, topology and export checks. Geometric parameters are transferred; no CAD-program-specific dimension/constraint history is created.",
             wraplength=560,
         ).pack(anchor="w", pady=8)
 
         def confirm():
-            """Somut CAD ayarlarını doğrular; mevcut dosyalar için çakışma onayı alır."""
+            """Validates concrete CAD settings; asks for overwrite confirmation for existing files."""
             try:
                 options = CadOptions(
                     unit.get(), float(scale.get()), float(tolerance.get()), approximate.get()
                 )
                 formats = [k for k, var in variables.items() if var.get()]
                 if not formats:
-                    raise ValueError("En az bir kurulu CAD biçimi seçin.")
-                directory = filedialog.askdirectory(parent=dialog, title="CAD çıktıları klasörü")
+                    raise ValueError("Select at least one installed CAD format.")
+                directory = filedialog.askdirectory(parent=dialog, title="CAD output folder")
                 if not directory:
                     return
                 targets = [
@@ -821,8 +821,8 @@ class AnalysisWindow:
                     for suffix in ("", ".cad.json")
                 ]
                 if any(p.exists() for p in targets) and not messagebox.askyesno(
-                    "CAD dosyaları yenilenecek",
-                    "Seçili CAD dosyaları ve eşleme kayıtları yenilensin mi?",
+                    "CAD files will be replaced",
+                    "Replace the selected CAD files and mapping records?",
                     parent=dialog,
                 ):
                     return
@@ -837,14 +837,14 @@ class AnalysisWindow:
                     options=ExportOptions(cad=options),
                 )
             except ValueError as error:
-                messagebox.showerror("Geçersiz CAD ayarı", str(error), parent=dialog)
+                messagebox.showerror("Invalid CAD setting", str(error), parent=dialog)
 
-        ttk.Button(box, text="Seçilen CAD biçimlerini kaydet", command=confirm).pack(
+        ttk.Button(box, text="Save selected CAD formats", command=confirm).pack(
             fill="x", pady=12
         )
 
     def open_pilot(self) -> None:
-        """Ayrı araştırma/pilot çalışma alanını mevcut model anlık görüntüsüyle açar."""
+        """Opens the separate research/pilot workspace with a snapshot of the current model."""
         if self.future is not None:
             return
         from .pilot_gui import PilotWindow
@@ -856,10 +856,10 @@ class AnalysisWindow:
         self.pilot_window = PilotWindow(self.root, self.result)
 
     def run_benchmark(self) -> None:
-        """Analitik veri kümesini ve gerçek karşılaştırmaları terminal gerektirmeden üretir."""
+        """Generates the analytic dataset and real comparisons without needing a terminal."""
         if self.future is not None:
             return
-        directory = filedialog.askdirectory(title="Doğrulama veri/sonuç klasörü")
+        directory = filedialog.askdirectory(title="Validation data/results folder")
         if directory:
             from .benchmark import run_benchmark
 
@@ -871,15 +871,15 @@ class AnalysisWindow:
             )
 
     def run_stress(self) -> None:
-        """Seçilen manifesti ε=1,2,3,5'te tarar; arka plan ve iptal sözleşmesini korur."""
+        """Sweeps the selected manifest at ε=1,2,3,5; keeps the background and cancellation contract."""
         if self.future is not None:
             return
         manifest = filedialog.askopenfilename(
-            title="Karmaşık veri manifesti", filetypes=[("JSON manifest", "*.json")]
+            title="Complex data manifest", filetypes=[("JSON manifest", "*.json")]
         )
         if not manifest:
             return
-        directory = filedialog.askdirectory(title="Tarama sonuçları için ayrı klasör")
+        directory = filedialog.askdirectory(title="Separate folder for sweep results")
         if directory:
             from .stress import run_grid
 
@@ -891,7 +891,7 @@ class AnalysisWindow:
             )
 
     def close(self) -> None:
-        """İptal isteği gönderip bekleyen işleri bırakır ve Tk penceresini kapatır."""
+        """Requests cancellation, drops pending jobs and closes the Tk window."""
         pilot = getattr(self, "pilot_window", None)
         if pilot is not None and not pilot.closed:
             if (
@@ -901,7 +901,7 @@ class AnalysisWindow:
                 or pilot.future is not None
             ):
                 pilot.window.lift()
-                self.status.set("Önce pilot çalışmasını kaydedip pilot penceresini kapatın.")
+                self.status.set("Save the pilot study and close the pilot window first.")
                 return
             pilot.close(force=True)
         self.closed = True
@@ -911,7 +911,7 @@ class AnalysisWindow:
 
 
 def main() -> None:
-    """Türkçe çevrimdışı masaüstü uygulamasını açar."""
+    """Opens the offline desktop application."""
     root = tk.Tk()
     AnalysisWindow(root)
     root.mainloop()

@@ -1,4 +1,4 @@
-"""IEEE-754 dışa yuvarlama ve tam rasyonel dönüşüm için ortak aralık çekirdeği."""
+"""Shared interval kernel for IEEE-754 outward rounding and exact rational conversion."""
 
 from dataclasses import dataclass
 from fractions import Fraction as Q
@@ -9,14 +9,14 @@ import numpy as np
 
 @dataclass(frozen=True)
 class Interval:
-    """IEEE-754 temel işlemlerini nextafter ile dışa yuvarlayan kapalı aralık."""
+    """Closed interval whose IEEE-754 basic operations are rounded outward with nextafter."""
 
     lo: np.ndarray
     hi: np.ndarray
 
     @classmethod
     def point(cls, value: Any) -> "Interval":
-        """Verilen kayıtlı binary64 değerini tam tek nokta aralığı kabul eder."""
+        """Treats the given stored binary64 value as an exact point interval."""
         a = np.asarray(value, dtype=float)
         return cls(a, a)
 
@@ -44,24 +44,24 @@ class Interval:
 
     def __truediv__(self, other: "Interval") -> "Interval":
         if np.any((other.lo <= 0) & (other.hi >= 0)):
-            raise ValueError("Sertifika aralığında sıfıra bölme belirsizliği.")
+            raise ValueError("Division-by-zero ambiguity in certificate interval.")
         reciprocal = Interval(
             np.nextafter(1 / other.hi, -np.inf), np.nextafter(1 / other.lo, np.inf)
         )
         return self * reciprocal
 
     def clip01(self) -> "Interval":
-        """Monoton clip fonksiyonunun aralık uzantısıdır."""
+        """Interval extension of the monotone clip function."""
         return Interval(np.clip(self.lo, 0, 1), np.clip(self.hi, 0, 1))
 
 
 def _coordinate(a: Interval, index: int) -> Interval:
-    """Vektör aralığından bir koordinatın kapsamasını çıkarır."""
+    """Extracts the enclosure of one coordinate from an interval vector."""
     return Interval(a.lo[..., index], a.hi[..., index])
 
 
 def _norm_upper(a: Interval) -> np.ndarray:
-    """İki koordinatlı aralık vektörünün Öklid normuna dış üst sınır verir."""
+    """Gives an outer upper bound on the Euclidean norm of a two-coordinate interval vector."""
     maximum = np.maximum(np.abs(a.lo), np.abs(a.hi))
     square = Interval.point(maximum) * Interval.point(maximum)
     total = _coordinate(square, 0) + _coordinate(square, 1)
@@ -69,7 +69,7 @@ def _norm_upper(a: Interval) -> np.ndarray:
 
 
 def _segment_upper(p: Interval, a: Interval, b: Interval) -> np.ndarray:
-    """Gerçek p noktasından bir tanık sonlu parçaya uzaklığın aralık üst sınırı."""
+    """Interval upper bound on the distance from a true point p to a finite witness segment."""
     d = b - a
     q = p - a
     squared = _coordinate(d, 0) * _coordinate(d, 0) + _coordinate(d, 1) * _coordinate(d, 1)
@@ -80,7 +80,7 @@ def _segment_upper(p: Interval, a: Interval, b: Interval) -> np.ndarray:
 
 
 def _rational_interval(values: list) -> Interval:
-    """Rasyonelleri karşılaştırmalı dönüşümle gerçekten kapsayan binary64 aralıklar."""
+    """binary64 intervals that truly enclose the rationals, via comparison-based conversion."""
     exact = np.asarray(values, dtype=object)
     approx = exact.astype(float)
     lo, hi = approx.copy(), approx.copy()

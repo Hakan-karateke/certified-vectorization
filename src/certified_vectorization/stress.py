@@ -1,8 +1,8 @@
-"""Hash doğrulamalı yerel veri kümesinde yalıtılmış, devam ettirilebilir tolerans taraması.
+"""Isolated, resumable tolerance sweep on a hash-verified local dataset.
 
-Her analiz ayrı süreçte çalışır; süre aşımı ve iptal süreci sonlandırabilir.
-Ara sonuçlar atomik saklanır. Raporlar ideal analitik şekli değil raster sınırını
-ölçer. Kaynak kodu veya ayar değişirse eski çalışma sessizce devam ettirilmez.
+Each analysis runs in a separate process; timeout and cancellation can terminate the process.
+Intermediate results are stored atomically. Reports measure the raster boundary, not the
+ideal analytic shape. If source code or settings change, an old run is not silently resumed.
 """
 
 import argparse
@@ -26,7 +26,7 @@ from typing import Any
 
 
 def _atomic_json(path: Path, value: Any) -> None:
-    """Tamamlanmış UTF-8 JSON'u aynı klasörde atomik olarak yayımlar."""
+    """Atomically publishes completed UTF-8 JSON in the same folder."""
     temp = path.with_suffix(path.suffix + ".part")
     temp.write_text(
         json.dumps(value, ensure_ascii=False, allow_nan=False, indent=2), encoding="utf8"
@@ -35,7 +35,7 @@ def _atomic_json(path: Path, value: Any) -> None:
 
 
 def source_digest(source_root: Path) -> str:
-    """Analiz kaynak ağacını dosya adı ve içeriğiyle SHA-256 olarak tanımlar."""
+    """Identifies the analysis source tree by SHA-256 over file names and contents."""
     digest = hashlib.sha256()
     for path in sorted((source_root / "certified_vectorization").glob("*.py")):
         digest.update(path.name.encode())
@@ -44,7 +44,7 @@ def source_digest(source_root: Path) -> str:
 
 
 def _brief(candidate: Any) -> dict:
-    """Aday geometrisini çoğaltmadan ölçümleri ve kanıt kapsamını kaydeder."""
+    """Records measurements and proof scope without duplicating candidate geometry."""
     return {
         "id": candidate.id,
         "family": candidate.family,
@@ -64,7 +64,7 @@ def _brief(candidate: Any) -> dict:
 
 
 def _worker(path: Path, epsilon: float) -> dict:
-    """Bir auto/dengeli analizi ve yeniden uydurmadan sıkı seçimi gerçek çalıştırır."""
+    """Actually runs one auto/balanced analysis and a strict selection without refitting."""
     from certified_vectorization import AnalysisConfig, analyze
     from certified_vectorization.fitting import certify_selection
 
@@ -84,7 +84,7 @@ def _worker(path: Path, epsilon: float) -> dict:
     selected_id = certify_selection(
         candidates, result.reference_boundaries, replace(config, certificate_mode="strict")
     )
-    # Kısıtlı problem (min C, E ≤ ε): "daha sade" tercihi, yeniden uydurma olmadan.
+    # Constrained problem (min C, E ≤ ε): the "simpler" preference, without refitting.
     simple = copy.deepcopy(result.candidates)
     simple_id = certify_selection(
         simple, result.reference_boundaries, replace(config, preference="simple")
@@ -95,7 +95,7 @@ def _worker(path: Path, epsilon: float) -> dict:
         result.reference_boundaries,
         replace(config, preference="simple", certificate_mode="strict"),
     )
-    # Maliyet modeli duyarlılığı: aynı adaylar, mdl_v1 kod uzunluğuyla seçim.
+    # Cost-model sensitivity: same candidates, selection by mdl_v1 code length.
     mdl = copy.deepcopy(result.candidates)
     mdl_id = certify_selection(
         mdl,
@@ -141,11 +141,11 @@ def run_grid(
     progress: Callable[[str], None] | None = None,
     source_root: str | Path | None = None,
 ) -> Path:
-    """Manifestteki her görsel × tolerans çiftini yalıtılmış süreçte çalıştırır.
+    """Runs every image × tolerance pair from the manifest in an isolated process.
 
-    workers 1..8 süreç, timeout her işin başlatma dahil saniye sınırıdır.
-    Tamamlanmış ve aynı parmak izli işler tekrar çalıştırılmaz. İptalde yeni
-    işler başlamaz, çalışanlar kapanır; doğrulanmış ara dosyalar korunur.
+    workers is 1..8 processes, timeout the per-job limit in seconds including startup.
+    Completed jobs with the same fingerprint are not rerun. On cancellation no new
+    jobs start and running ones shut down; verified intermediate files are kept.
     """
     from certified_vectorization.fitting import AnalysisCancelled
 
@@ -156,7 +156,7 @@ def run_grid(
         or not tolerances
         or any(not 0 < e <= 50 for e in tolerances)
     ):
-        raise ValueError("Tarama işçi, süre veya tolerans ayarı geçersiz.")
+        raise ValueError("Invalid sweep worker, timeout or tolerance setting.")
     manifest_path, directory = Path(manifest_path).resolve(), Path(directory).resolve()
     source_root = (
         Path(source_root).resolve() if source_root else Path(__file__).resolve().parents[1]
@@ -167,18 +167,18 @@ def run_grid(
         not isinstance(a["id"], str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", a["id"])
         for a in assets
     ):
-        raise ValueError("Tarama girdi kimliği yalnız harf, rakam, alt çizgi ve tire içerebilir.")
+        raise ValueError("Sweep input ID may only contain letters, digits, underscores and hyphens.")
     if len({a["id"] for a in assets}) != len(assets) or len(set(tolerances)) != len(tolerances):
-        raise ValueError("Tarama girdi kimlikleri ve toleransları benzersiz olmalıdır.")
+        raise ValueError("Sweep input IDs and tolerances must be unique.")
     if not assets or (ids and len(assets) != len(set(ids))):
-        raise ValueError("Manifestte istenen girdi bulunamadı.")
+        raise ValueError("Requested input not found in the manifest.")
     paths = {}
     for asset in assets:
         path = (manifest_path.parent / asset["png_path"]).resolve()
         if not path.is_relative_to(manifest_path.parent):
-            raise ValueError("Girdi manifest klasörü dışında.")
+            raise ValueError("Input is outside the manifest folder.")
         if hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256_png"]:
-            raise ValueError(f"Girdi SHA-256 uyuşmuyor: {asset['id']}")
+            raise ValueError(f"Input SHA-256 mismatch: {asset['id']}")
         paths[asset["id"]] = path
     setup = {
         "experiment_schema": "1.0",
@@ -205,7 +205,7 @@ def run_grid(
         and json.loads(metadata.read_text(encoding="utf8"))["fingerprint"] != fingerprint
     ):
         raise ValueError(
-            "Önceki taramanın kod/ortam/ayar parmak izi farklı; yeni sonuç klasörü seçin."
+            "Previous sweep has a different code/environment/settings fingerprint; choose a new result folder."
         )
     _atomic_json(metadata, setup)
     tasks = [(a, e) for a in assets for e in tolerances]
@@ -220,15 +220,15 @@ def run_grid(
     )
 
     def execute(asset: dict, epsilon: float) -> dict:
-        """Süre/iptal denetimiyle çocuğu bekler; başarısızlığı ölçüm gibi sunmaz."""
+        """Waits for the child with timeout/cancel checks; does not present failure as a measurement."""
         destination = directory / "cases" / f"{asset['id']}_e{epsilon:g}.json"
         if destination.exists():
             row = json.loads(destination.read_text(encoding="utf8"))
             if row.get("fingerprint") != fingerprint:
-                raise ValueError("Ara sonuç parmak izi farklı.")
+                raise ValueError("Intermediate result has a different fingerprint.")
             return row
         if cancel and cancel.is_set():
-            raise AnalysisCancelled("Tarama iptal edildi; tamamlanan ölçümler korunuyor.")
+            raise AnalysisCancelled("Sweep cancelled; completed measurements are kept.")
         started = time.perf_counter()
         command = [
             sys.executable,
@@ -253,7 +253,7 @@ def run_grid(
         try:
             while True:
                 if cancel and cancel.is_set():
-                    raise AnalysisCancelled("Tarama iptal edildi; tamamlanan ölçümler korunuyor.")
+                    raise AnalysisCancelled("Sweep cancelled; completed measurements are kept.")
                 try:
                     stdout, stderr = child.communicate(timeout=0.25)
                     break
@@ -261,7 +261,7 @@ def run_grid(
                     if time.perf_counter() - started > timeout:
                         child.kill()
                         child.communicate()
-                        row = {"status": "timeout", "error": f"{timeout:g} s süreç sınırı aşıldı."}
+                        row = {"status": "timeout", "error": f"{timeout:g} s process limit exceeded."}
                         break
             if child.returncode == 0:
                 try:
@@ -269,7 +269,7 @@ def run_grid(
                 except json.JSONDecodeError:
                     row = {
                         "status": "error",
-                        "error": "Çocuk süreç geçerli JSON üretmedi: " + stdout[-2000:],
+                        "error": "Child process did not produce valid JSON: " + stdout[-2000:],
                     }
             elif row is None:
                 row = {"status": "error", "error": stderr[-6000:] or stdout[-6000:]}
@@ -314,7 +314,7 @@ def run_grid(
 
 
 def main() -> None:
-    """Masaüstüyle ortak taramayı veya yalıtılmış tek analiz çalışanını açar."""
+    """Starts the sweep shared with the desktop app or an isolated single-analysis worker."""
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__)
@@ -346,7 +346,7 @@ def main() -> None:
             )
         )
     else:
-        parser.error("Manifest ve sonuç klasörü gereklidir.")
+        parser.error("Manifest and result folder are required.")
 
 
 if __name__ == "__main__":

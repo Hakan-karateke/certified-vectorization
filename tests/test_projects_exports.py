@@ -1,4 +1,4 @@
-"""Kaynak taşınması, bozuk proje, gerçek biçim ve çok sayfalı PDF kabul testleri."""
+"""Acceptance tests for moved sources, corrupt projects, true formats and multi-page PDFs."""
 
 import json
 import xml.etree.ElementTree as ET
@@ -22,19 +22,19 @@ from certified_vectorization.project import (
 
 
 def square_result(tmp_path):
-    """Dört sonlu kenarı olan tekrar kullanılabilir gerçek analiz üretir."""
+    """Produces a reusable real analysis with four finite edges."""
     path = tmp_path / "square.png"
     Image.new("L", (100, 100), 0).save(path)
     return path, analyze(path)
 
 
 def test_project_roundtrip_with_moved_source_and_without_refitting(tmp_path, monkeypatch):
-    """Kaynak silinse ve uydurma yasaklansa bile kayıtlı model yeniden çizilir."""
+    """The stored model is redrawn even when the source is deleted and refitting is forbidden."""
     source, result = square_result(tmp_path)
     target = save_project(result, tmp_path / "project.json")
     source.unlink()
     monkeypatch.setattr(
-        "certified_vectorization.pipeline.fit_models", lambda *_: pytest.fail("Yeniden uydurma")
+        "certified_vectorization.pipeline.fit_models", lambda *_: pytest.fail("Refitting")
     )
     loaded = load_project(target)
     assert loaded.selected_id == result.selected_id
@@ -51,7 +51,7 @@ def test_project_roundtrip_with_moved_source_and_without_refitting(tmp_path, mon
 
 
 def test_published_json_schema_accepts_real_project_and_rejects_wrong_geometry(tmp_path):
-    """Bağımsız Draft 2020-12 doğrulayıcısıyla yayımlanan şemayı gerçek veriyle sınar."""
+    """Tests the published schema against real data with an independent Draft 2020-12 validator."""
     _, result = square_result(tmp_path)
     schema = json.loads(
         (Path(__file__).parents[1] / "docs" / "project.schema.json").read_text(encoding="utf-8")
@@ -79,7 +79,7 @@ def test_published_json_schema_accepts_real_project_and_rejects_wrong_geometry(t
     ],
 )
 def test_corrupt_projects_are_rejected(tmp_path, mutation):
-    """Yanlış sürüm/parametre/kanıt bayraklarının sessizce kullanılmasını engeller."""
+    """Prevents wrong version/parameter/proof flags from being used silently."""
     _, result = square_result(tmp_path)
     data = result.to_dict()
     if mutation == "version":
@@ -117,7 +117,7 @@ def test_corrupt_projects_are_rejected(tmp_path, mutation):
 
 
 def test_true_raster_formats_size_dpi_and_alpha(tmp_path):
-    """PNG saydamlığı, JPEG opaklığı ve çıktı boyut/DPI seçeneklerini açarak sınar."""
+    """Tests PNG transparency, JPEG opacity and output size/DPI options by reopening the files."""
     _, result = square_result(tmp_path)
     options = ExportOptions(
         pixel_size=640, dpi=200, transparent=True, annotated=False, background="#f4f6fa", quality=87
@@ -138,7 +138,7 @@ def test_true_raster_formats_size_dpi_and_alpha(tmp_path):
 
 @pytest.mark.parametrize("family", ["circle", "ellipse", "bezier", "bspline"])
 def test_curved_models_roundtrip_without_source_refit(tmp_path, family):
-    """Eğri katsayıları, düğümler ve aralıklar kaynak taşınsa da aynı modeli üretir."""
+    """Curve coefficients, knots and intervals reproduce the same model even after the source moves."""
     source = tmp_path / "curve.png"
     image = Image.new("L", (1000, 1000), 255)
     ImageDraw.Draw(image).ellipse((200, 200, 799, 799), fill=0)
@@ -156,7 +156,7 @@ def test_curved_models_roundtrip_without_source_refit(tmp_path, family):
 
 
 def test_svg_has_native_cubic_and_circle_geometry(tmp_path):
-    """SVG'ye raster yerleştirilmez; katsayılar yerel C ve circle elemanı olur."""
+    """No raster is embedded in the SVG; coefficients become native C and circle elements."""
     source = tmp_path / "circle.png"
     image = Image.new("L", (1000, 1000), 255)
     ImageDraw.Draw(image).ellipse((200, 200, 799, 799), fill=0)
@@ -170,7 +170,7 @@ def test_svg_has_native_cubic_and_circle_geometry(tmp_path):
     assert float(element.attrib["r"]) == result.selected.pieces[0].params["radius"]
     assert root.find(".//s:image", ns) is None
     assert root.find("s:g", ns).attrib["transform"] == "translate(0 1000) scale(1 -1)"
-    # Aynı kayıttaki kabul edilmiş Bézier adayı farklı analizde de yerel kalır.
+    # An accepted Bézier candidate from the same record stays native in a different analysis too.
     result = analyze(
         source, AnalysisConfig(padding=0, tolerance=3, family="bezier", preference="simple")
     )
@@ -182,7 +182,7 @@ def test_svg_has_native_cubic_and_circle_geometry(tmp_path):
 
 
 def test_long_pdf_contains_last_equation_and_all_pages_are_a4(tmp_path):
-    """Uzun denklem listesi son parçaya kadar sayfalanır ve gerçek PDF açılır."""
+    """A long equation list is paginated through the last piece and the real PDF opens."""
     source = tmp_path / "polygon.png"
     image = Image.new("L", (1000, 1000), 255)
     draw = ImageDraw.Draw(image)
@@ -197,15 +197,15 @@ def test_long_pdf_contains_last_equation_and_all_pages_are_a4(tmp_path):
     reader = PdfReader(pdf)
     assert len(reader.pages) > 3
     text = "\n".join(page.extract_text() for page in reader.pages)
-    assert f"Parça {len(result.selected.pieces)} |" in text
-    assert "YENİDEN ÜRETİM" in text
+    assert f"Piece {len(result.selected.pieces)} |" in text
+    assert "REPRODUCTION" in text
     for i, page in enumerate(reader.pages, 1):
         assert float(page.mediabox.width) == pytest.approx(841.88976, abs=0.01)
-        assert f"Sayfa {i}" in page.extract_text()
+        assert f"Page {i}" in page.extract_text()
 
 
 def test_failed_export_preserves_existing_target(tmp_path, monkeypatch):
-    """Geçersiz üretilmiş dosya hedefe taşınmaz ve başarı bildirilmez."""
+    """An invalid generated file is not moved to the target and no success is reported."""
     _, result = square_result(tmp_path)
     path = tmp_path / "shape.svg"
     path.write_text("existing", encoding="utf-8")

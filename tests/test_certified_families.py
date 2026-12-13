@@ -1,4 +1,4 @@
-"""Yeni sertifikalı ailelerde tam katsayı dönüşümü ve uçtan uca kabul testleri."""
+"""Exact coefficient conversion and end-to-end acceptance tests for the new certified families."""
 
 from decimal import Decimal, localcontext
 from fractions import Fraction as Q
@@ -19,7 +19,7 @@ from certified_vectorization.rational_splines import bezier_spans
 
 
 def test_rational_spline_spans_equal_independent_cox_basis():
-    """Düzensiz dyadik düğümlerde tam Cox toplamını rasyonel Bernstein ile karşılaştırır."""
+    """Compares the exact Cox sum with rational Bernstein on irregular dyadic knots."""
     knots = [0, 0, 0, 0, 0.25, 0.75, 1, 1, 1, 1]
     controls = [
         [2**40 + x, -(2**39) + y] for x, y in [(0, 0), (4, 8), (7, -2), (11, 9), (15, 3), (20, 0)]
@@ -56,7 +56,7 @@ def test_rational_spline_spans_equal_independent_cox_basis():
 
 
 def test_periodic_spline_certificate_and_reopen_without_refit(tmp_path, monkeypatch):
-    """Sıkı mod gerçek rasterde tek spline seçer; açılışta yeniden uydurma yapılmaz."""
+    """Strict mode selects a single spline on a real raster; no refit on open."""
     source = Path(__file__).parents[1] / "examples/validation/dataset/circle.png"
     result = analyze(
         source,
@@ -69,7 +69,7 @@ def test_periodic_spline_certificate_and_reopen_without_refit(tmp_path, monkeypa
     assert proof["status"] == "proven" and proof["hausdorff_upper_bound"] <= 3
     saved = save_project(result, tmp_path / "spline.json")
     monkeypatch.setattr(
-        "certified_vectorization.fitting.spline_piece", lambda *a: pytest.fail("Yeniden uydurma yapıldı")
+        "certified_vectorization.fitting.spline_piece", lambda *a: pytest.fail("Refit was performed")
     )
     loaded = load_project(saved)
     assert loaded.selected.metrics["certification"]["status"] == "proven"
@@ -80,7 +80,7 @@ def test_periodic_spline_certificate_and_reopen_without_refit(tmp_path, monkeypa
 
 
 def test_spline_exact_closure_is_required_for_topology_certificate():
-    """Float64'te küçük görünse de gerçek rasyonel uç açıklığı kanıtta gizlenmez."""
+    """A true rational endpoint gap is not hidden by the proof even if it looks small in float64."""
     boundary = Boundary([(100, 100), (100, 200), (200, 200), (200, 100)], "outer", 4)
     piece = spline_piece(boundary, 0, 0, 16)
     piece.params["controls"][-1][0] += 1e-8
@@ -91,7 +91,7 @@ def test_spline_exact_closure_is_required_for_topology_certificate():
 
 @pytest.mark.parametrize("angle", [0.0, 0.73, -19.3, 63.0])
 def test_rotation_intervals_enclose_independent_decimal_series(angle):
-    """Aralık trigonometrisini bağımsız 90 basamaklı, aralık indirgemesiz seriyle sınar."""
+    """Tests interval trigonometry against an independent 90-digit series without range reduction."""
     with localcontext() as context:
         context.prec = 90
         x = Decimal.from_float(angle)
@@ -114,7 +114,7 @@ def test_rotation_intervals_enclose_independent_decimal_series(angle):
     "name,kind,pieces", [("circle", "circle", 1), ("ellipse", "ellipse", 1), ("ring", "circle", 2)]
 )
 def test_strict_conics_are_compact_certified_and_reopen(tmp_path, name, kind, pieces):
-    """Tam konikler sıkı modda kendi ailesiyle seçilir; kanıt açılışta tekrarlanır."""
+    """Full conics are selected with their own family in strict mode; the proof is repeated on open."""
     source = Path(__file__).parents[1] / f"examples/validation/dataset/{name}.png"
     result = analyze(
         source, AnalysisConfig(padding=0, family="auto", tolerance=3, certificate_mode="strict")
@@ -125,13 +125,13 @@ def test_strict_conics_are_compact_certified_and_reopen(tmp_path, name, kind, pi
     assert proof["status"] == "proven" and proof["hausdorff_upper_bound"] < 3
     for p in result.selected.pieces:
         assert p.start == p.end
-        assert "tam kapalı halka" in equation(p)
+        assert "full closed ring" in equation(p)
     loaded = load_project(save_project(result, tmp_path / f"{name}.json"))
     assert loaded.selected.metrics["certification"]["status"] == "proven"
 
 
 def test_conic_curve_bound_and_hidden_crossing_are_not_conflated():
-    """Kiriş yaklaşımı küçük olsa da gerçek koniklerin kesişimine kanıt verilmez."""
+    """No proof is given for intersecting true conics even if the chord approximation is small."""
     from shapely import distance, points
     from shapely.geometry import LineString, Polygon
 
@@ -183,7 +183,7 @@ def test_conic_curve_bound_and_hidden_crossing_are_not_conflated():
 
 
 def test_open_arc_cannot_be_certified_as_a_full_closed_ring():
-    """Tam halkaya çok yakın bir yayı sessizce kapalı çembere yükseltmez."""
+    """An arc very close to a full ring is not silently upgraded to a closed circle."""
     piece = new_piece("circle", {"center": [150, 150], "radius": 50}, [0, 2 * np.pi - 1e-11], 0, 0)
     boundary = Boundary([(100, 100), (100, 200), (200, 200), (200, 100)], "outer", 4)
     proof = certify(Candidate("arc", "circle", [piece]), [boundary], 50)

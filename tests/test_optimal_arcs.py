@@ -1,4 +1,4 @@
-"""Düğüm kısıtlı en az parçalı doğru + yay halkası testleri."""
+"""Tests for the node-constrained minimum-piece line + arc ring."""
 
 import math
 
@@ -18,7 +18,7 @@ from certified_vectorization.optimal_polygon import _best_cycle, min_link_ring
 
 
 def _reference_distance(p, a, b, beta):
-    """Bağımsız yol: açı aralığıyla nokta–yay uzaklığı (β>0 a→b'nin sağına bombeli)."""
+    """Independent path: point–arc distance via angle range (β>0 bulges to the right of a→b)."""
     a, b, p = (np.asarray(v, dtype=float) for v in (a, b, p))
     u = b - a
     h = np.hypot(*u) / 2
@@ -42,7 +42,7 @@ def _segment_distance(p, a, b):
 
 
 def _brute_force(points, tolerance, betas):
-    """Bulge ızgarasıyla geçerli parçaları bulur, en az parçalı turu döndürür."""
+    """Finds valid pieces with a bulge grid and returns the minimum-piece tour."""
     m = len(points)
     valid = [[False] * m for _ in range(m)]
     for i in range(m):
@@ -172,7 +172,7 @@ def test_pieces_follow_rational_arc_contract():
 
 
 def test_pipeline_family_is_certified_on_a_ring(tmp_path):
-    """Halka görüntüsünde doğru + yay ailesi sıkı sertifikayla kanıtlanır."""
+    """On a ring image the line + arc family is proven with the strict certificate."""
     from PIL import Image, ImageDraw
 
     from certified_vectorization import AnalysisConfig, analyze
@@ -183,7 +183,7 @@ def test_pipeline_family_is_certified_on_a_ring(tmp_path):
     draw.ellipse((70, 70, 130, 130), fill=255)
     path = tmp_path / "ring.png"
     image.save(path)
-    # 200 piksel 960 birime ölçeklenir; tolerans yaklaşık 1,7 kaynak pikselidir.
+    # 200 pixels are scaled to 960 units; the tolerance is about 1.7 source pixels.
     result = analyze(path, AnalysisConfig(tolerance=8, family="linearc", certificate_mode="strict"))
     selected = next(c for c in result.candidates if c.id == result.selected_id)
     assert selected.family == "linearc"
@@ -194,7 +194,7 @@ def test_pipeline_family_is_certified_on_a_ring(tmp_path):
 
 
 def test_fast_cycle_matches_reference_search_on_random_graphs():
-    """Alt sınırla budanan tur araması, pencere halkanın sonundan sarsa da aynı uzunluğu bulur."""
+    """The lower-bound-pruned tour search finds the same length even when the window wraps past the ring end."""
     rng = np.random.default_rng(11)
     for _ in range(400):
         m = int(rng.integers(6, 40))
@@ -211,10 +211,10 @@ def test_fast_cycle_matches_reference_search_on_random_graphs():
 
 
 def test_joint_smoothing_keeps_validity_and_reduces_kinks():
-    """Teğet yumuşatma parça sayısını ve geçerliliği korur, kırılma toplamını artırmaz."""
+    """Tangent smoothing preserves piece count and validity and does not increase the total break."""
     from certified_vectorization.optimal_arcs import joint_kinks, smooth_joints
 
-    # Stadyum: iki yarım çember ve iki düz kenar, 0,5 birimlik ızgaraya yuvarlanmış.
+    # Stadium: two half circles and two straight edges, rounded to a 0.5-unit grid.
     top = [(x / 2, 20.0) for x in range(-60, 61)]
     right = [(30 + 20 * np.sin(a), 20 * np.cos(a)) for a in np.linspace(0, np.pi, 126)[1:-1]]
     bottom = [(x / 2, -20.0) for x in range(60, -61, -1)]
@@ -234,3 +234,28 @@ def test_joint_smoothing_keeps_validity_and_reduces_kinks():
     after = np.abs(joint_kinks(points, nodes, smooth["bulges"]))
     assert np.allclose(after, np.abs(smooth["kinks_after"]))
     assert after.sum() <= before.sum() + 1e-12
+
+
+def test_two_piece_rings_are_optional_and_certified():
+    """A small round ring closes with two pieces only when two_pieces is set."""
+    from certified_vectorization.certification import certify
+    from certified_vectorization.geometry import trace_boundaries
+    from certified_vectorization.models import Candidate
+    from certified_vectorization.optimal_arcs import clear_line_arc_rings, dense_nodes
+
+    y, x = np.mgrid[:16, :16]
+    disc = (x - 7.5) ** 2 + (y - 7.5) ** 2 <= 5.5**2
+    boundaries = trace_boundaries(disc)
+    points = [dense_nodes(b) for b in boundaries]
+    epsilon, spacing, delta = 2.0, 0.5, 0.05
+    tolerance = epsilon - spacing / 2 - 2 * delta - 1e-6
+    plain = min_piece_ring(points[0], tolerance)
+    short = min_piece_ring(points[0], tolerance, two_pieces=True)
+    assert plain["piece_count"] >= 3
+    assert short["piece_count"] == 2 and short["optimal"]
+    assert short["arc_count"] >= 1
+    rings, info = clear_line_arc_rings(points, tolerance, two_pieces=True)
+    assert rings[0]["piece_count"] == 2 and info["lower_bound"] == 2
+    pieces = line_arc_pieces(points[0], rings[0], 0, 0)
+    proof = certify(Candidate("two", "two", pieces), boundaries, epsilon, spacing, delta)
+    assert proof["status"] == "proven"

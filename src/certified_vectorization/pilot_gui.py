@@ -1,4 +1,4 @@
-"""Türkçe pilot, ayrı CAD ürünü deneyi ve araştırma raporu çalışma alanı."""
+"""Workspace for the pilot study, separate CAD product checks and research reports."""
 
 import copy
 import json
@@ -34,18 +34,18 @@ from .pilot import (
 )
 from .research_report import compare_saved_projects, export_comparison
 
-KINDS = {"Eğitim / deneme (insan sonucu sayılmaz)": "training_demo", "Gerçek insan pilotu": "human"}
-STATUSES = {"Başarısız": "failed", "Tamamlandı": "completed", "Süre aşıldı": "timeout"}
-YES_NO = {"Bilinmiyor": None, "Evet": True, "Hayır": False}
+KINDS = {"Training / demo (not counted as a human result)": "training_demo", "Real human pilot": "human"}
+STATUSES = {"Failed": "failed", "Completed": "completed", "Timed out": "timeout"}
+YES_NO = {"Unknown": None, "Yes": True, "No": False}
 
 
 class PilotWindow:
-    """Modelden bağımsız yerel çalışma; uzun ürün/rapor işleri Tk'yi kilitlemez."""
+    """Model-independent local study; long product/report jobs do not block Tk."""
 
     def __init__(self, parent: tk.Tk, result: AnalysisResult | None = None) -> None:
-        """Boş pilot açar; katılımcı veya ölçüm oluşturmaz."""
+        """Opens an empty pilot; creates no participant or measurement."""
         self.window = tk.Toplevel(parent)
-        self.window.title("Araştırma ve CAD pilot çalışma alanı")
+        self.window.title("Research and CAD pilot workspace")
         self.window.geometry("1180x820")
         self.window.minsize(1000, 680)
         self.window.protocol("WM_DELETE_WINDOW", self.close)
@@ -66,7 +66,7 @@ class PilotWindow:
         self.on_done = None
         self.actions: list[ttk.Button] = []
         self.status = tk.StringVar(
-            value="İnsan pilotu henüz başlamadı. Üç CAD ürününün kayıtları ayrı tutulur."
+            value="Human pilot not started yet. Records for the three CAD products are kept separate."
         )
         host = ttk.Frame(self.window, padding=12)
         host.pack(fill="both", expand=True)
@@ -77,10 +77,10 @@ class PilotWindow:
         ]
         self.trials_tab = trials_tab
         for tab, label in [
-            (preparation_tab, "Hazırlık ve görevler"),
-            (trials_tab, "Pilot oturumları"),
-            (cad_tab, "CAD uyumluluğu"),
-            (research_tab, "Araştırma karşılaştırması"),
+            (preparation_tab, "Preparation and tasks"),
+            (trials_tab, "Pilot sessions"),
+            (cad_tab, "CAD compatibility"),
+            (research_tab, "Research comparison"),
         ]:
             self.notebook.add(tab, text=label)
         self._build_trials(trials_tab)
@@ -110,28 +110,28 @@ class PilotWindow:
             side="left", fill="x", expand=True
         )
         self.cancel_button = ttk.Button(
-            footer, text="İşlemi iptal et", command=self.cancel_job, state="disabled"
+            footer, text="Cancel operation", command=self.cancel_job, state="disabled"
         )
         self.cancel_button.pack(side="right")
         self.window.after(200, self._tick)
 
     def cancel_job(self) -> None:
-        """Düğme kurulduğundaki eski olay yerine yürüyen işin iptal olayını işaretler."""
+        """Sets the running job's cancel event rather than the stale one from when the button was built."""
         self.cancel_event.set()
-        self.status.set("İptal istendi; yürüyen sayısal adımın bitmesi bekleniyor.")
+        self.status.set("Cancellation requested; waiting for the running numerical step to finish.")
 
     def _participant_changed(self, *_: Any) -> None:
-        """Katılımcı değiştirilince önceki kişinin onayını yeni kişiye taşımaz."""
+        """When the participant changes, the previous person's consent is not carried over."""
         if not self._resetting:
             self.consent.set(False)
 
     def apply_planned_task(self, plan: dict, task: dict, path: Path, settings: Any) -> None:
-        """Planı ölçüm formuna aktarır; süre, onay, kalite veya insan sonucu üretmez."""
+        """Transfers the plan to the measurement form; produces no time, consent, quality or human result."""
         from .pilot_pack import asset_path, task_instructions
 
         if self.form_dirty and not messagebox.askyesno(
-            "Kayda eklenmemiş form",
-            "Görev kartıyla mevcut formu değiştirmek istiyor musunuz?",
+            "Form not added to records",
+            "Replace the current form with the task card?",
             parent=self.window,
         ):
             return
@@ -147,13 +147,13 @@ class PilotWindow:
             "time_limit_seconds",
         ):
             self.fields[key].set(str(task[key]))
-        # Kartın önerilen sırası, gerçek uygulama sırası yerine geçmez.
+        # The card's suggested order does not replace the actual execution order.
         self.fields["order"].set(str(max((t.order for t in self.study.trials), default=0) + 1))
         self.fields["product_version"].set(settings.programs[task["product"]].version)
         self.method.set(METHODS[task["method"]])
         self.task.set(TASKS[task["task"]])
         self.format.set(task["format"])
-        self.timing.set("Kronometre")
+        self.timing.set("Stopwatch")
         self.cad_path.set(str(cad_path))
         self.notes.insert("1.0", f"Plan: {task['id']}\n{task_instructions(plan, task)}")
         self.notes.edit_modified(False)
@@ -161,29 +161,29 @@ class PilotWindow:
         self.form_dirty = True
         self.required_hint.set(
             task_instructions(plan, task)
-            + "\nTamamlandı için: "
+            + "\nRequired for Completed: "
             + ", ".join(CHECKS[k] for k in REQUIRED[task["task"]])
         )
         self.notebook.select(self.trials_tab)
         self.status.set(
-            "Görev hazır. Kişi/mevcut yöntem bilgisini tamamlayın; gerçekten ölçmeden başarı kaydetmeyin."
+            "Task ready. Complete the person/existing-method details; do not record success without actually measuring."
         )
 
     def _button(self, parent: Any, label: str, command: Any) -> ttk.Button:
-        """İş sırasında pasifleştirilecek ortak eylem düğmesi oluşturur."""
+        """Creates a shared action button that is disabled while a job runs."""
         button = ttk.Button(parent, text=label, command=command)
         self.actions.append(button)
         return button
 
     def _build_trials(self, tab: ttk.Frame) -> None:
-        """Kaydırılabilir ölçüm formu ve kayıt/özet tablosunu kurar."""
+        """Builds the scrollable measurement form and the records/summary table."""
         toolbar = ttk.Frame(tab)
         toolbar.pack(fill="x", pady=(0, 8))
         for label, command in [
-            ("Çalışma aç", self.open),
-            ("Çalışmayı kaydet", self.save),
-            ("JSON · CSV · HTML raporu", self.export),
-            ("Yeni deneme", self.new_trial),
+            ("Open study", self.open),
+            ("Save study", self.save),
+            ("JSON · CSV · HTML report", self.export),
+            ("New trial", self.new_trial),
         ]:
             self._button(toolbar, label, command).pack(side="left", padx=(0, 6))
         panes = ttk.Panedwindow(tab, orient="horizontal")
@@ -222,36 +222,36 @@ class PilotWindow:
         self.task = tk.StringVar(value=TASKS["import"])
         self.task_status = tk.StringVar(value=next(iter(STATUSES)))
         self.format = tk.StringVar(value="step")
-        self.timing = tk.StringVar(value="Kronometre")
+        self.timing = tk.StringVar(value="Stopwatch")
         self.consent = tk.BooleanVar(value=False)
         labels = {
-            "participant": "Takma katılımcı kodu",
-            "product": "CAD programı",
-            "product_version": "Program sürümü",
-            "operating_system": "İşletim sistemi",
-            "experience": "CAD deneyimi",
-            "baseline_method": "Mevcut yöntem açıklaması (iki kayıtta aynı)",
-            "case_id": "Aynı şekil / fiziksel hedef kodu",
-            "repeat": "Eşleştirme / tekrar kodu",
-            "order": "Uygulama sırası",
-            "target_tolerance_mm": "İki yöntem için aynı kalite toleransı (mm)",
-            "time_limit_seconds": "Görev süre sınırı (saniye)",
-            "seconds": "Ölçülen etkin süre (saniye)",
-            "repairs": "Düzeltme işlemi sayısı",
-            "repair_types": "Düzeltme türleri",
+            "participant": "Participant pseudonym code",
+            "product": "CAD program",
+            "product_version": "Program version",
+            "operating_system": "Operating system",
+            "experience": "CAD experience",
+            "baseline_method": "Existing method description (same in both records)",
+            "case_id": "Same shape / physical target code",
+            "repeat": "Pairing / repeat code",
+            "order": "Execution order",
+            "target_tolerance_mm": "Same quality tolerance for both methods (mm)",
+            "time_limit_seconds": "Task time limit (seconds)",
+            "seconds": "Measured active time (seconds)",
+            "repairs": "Number of repair operations",
+            "repair_types": "Repair types",
         }
-        rows = [("Veri türü", self.kind, list(KINDS))]
+        rows = [("Data kind", self.kind, list(KINDS))]
         rows += [
             (labels[k], v, ["FreeCAD", "AutoCAD", "SolidWorks"] if k == "product" else None)
             for k, v in self.fields.items()
             if k not in {"seconds", "repairs", "repair_types"}
         ]
         rows += [
-            ("Yöntem", self.method, list(METHODS.values())),
-            ("Görev", self.task, list(TASKS.values())),
-            ("Dosya biçimi", self.format, ["step", "iges", "dxf", "other"]),
-            ("Görev durumu", self.task_status, list(STATUSES)),
-            ("Süre kaynağı", self.timing, ["Kronometre", "Elle ölçüm"]),
+            ("Method", self.method, list(METHODS.values())),
+            ("Task", self.task, list(TASKS.values())),
+            ("File format", self.format, ["step", "iges", "dxf", "other"]),
+            ("Task status", self.task_status, list(STATUSES)),
+            ("Timing source", self.timing, ["Stopwatch", "Manual"]),
         ]
         for label, var, values in rows:
             ttk.Label(form, text=label).pack(anchor="w", pady=(6, 2))
@@ -261,21 +261,21 @@ class PilotWindow:
                 else ttk.Entry(form, textvariable=var)
             )
             widget.pack(fill="x")
-        ttk.Checkbutton(form, text="Gerçek katılımcının onayı alındı", variable=self.consent).pack(
+        ttk.Checkbutton(form, text="Consent obtained from the real participant", variable=self.consent).pack(
             anchor="w", pady=8
         )
         timerbar = ttk.Frame(form)
         timerbar.pack(fill="x")
-        self._button(timerbar, "Başlat / sürdür", self.start_timer).pack(side="left")
-        self._button(timerbar, "Duraklat", self.pause_timer).pack(side="left", padx=6)
-        self.time_label = tk.StringVar(value="0.000 s · duruyor")
+        self._button(timerbar, "Start / resume", self.start_timer).pack(side="left")
+        self._button(timerbar, "Pause", self.pause_timer).pack(side="left", padx=6)
+        self.time_label = tk.StringVar(value="0.000 s · stopped")
         ttk.Label(timerbar, textvariable=self.time_label).pack(side="left")
         for key in ["seconds", "repairs", "repair_types"]:
             ttk.Label(form, text=labels[key]).pack(anchor="w", pady=(6, 2))
             ttk.Entry(form, textvariable=self.fields[key]).pack(fill="x")
         self.required_hint = tk.StringVar()
         ttk.Label(form, textvariable=self.required_hint, wraplength=440).pack(anchor="w", pady=10)
-        self.check_vars = {k: tk.StringVar(value="Bilinmiyor") for k in CHECKS}
+        self.check_vars = {k: tk.StringVar(value="Unknown") for k in CHECKS}
         for key, label in CHECKS.items():
             row = ttk.Frame(form)
             row.pack(fill="x", pady=2)
@@ -289,16 +289,16 @@ class PilotWindow:
             ).pack(side="right")
         self.task.trace_add("write", self._update_required)
         self._update_required()
-        self.evidence_label = tk.StringVar(value="Kanıt dosyası seçilmedi.")
-        self._button(form, "Kanıt / ekran kaydı dosyası seç", self.pick_evidence).pack(
+        self.evidence_label = tk.StringVar(value="No evidence file selected.")
+        self._button(form, "Select evidence / screen recording file", self.pick_evidence).pack(
             fill="x", pady=(10, 2)
         )
         ttk.Label(form, textvariable=self.evidence_label, wraplength=440).pack(anchor="w")
-        ttk.Label(form, text="Gözlem ve başarısızlık nedeni").pack(anchor="w", pady=(10, 2))
+        ttk.Label(form, text="Observations and failure reason").pack(anchor="w", pady=(10, 2))
         self.notes = tk.Text(form, height=4, wrap="word")
         self.notes.pack(fill="x")
-        self._button(form, "Denemeyi kayda ekle / güncelle", self.record).pack(fill="x", pady=12)
-        ttk.Label(right, text="Kaydı seçerek inceleyin veya güncelleyin.").pack(anchor="w")
+        self._button(form, "Add / update trial record", self.record).pack(fill="x", pady=12)
+        ttk.Label(right, text="Select a record to inspect or update it.").pack(anchor="w")
         self.tree = ttk.Treeview(
             right,
             columns=("person", "product", "method", "task", "status", "seconds"),
@@ -306,12 +306,12 @@ class PilotWindow:
             height=13,
         )
         for key, label in [
-            ("person", "Kod / tür"),
+            ("person", "Code / kind"),
             ("product", "Program"),
-            ("method", "Yöntem"),
-            ("task", "Görev"),
-            ("status", "Durum"),
-            ("seconds", "Saniye"),
+            ("method", "Method"),
+            ("task", "Task"),
+            ("status", "Status"),
+            ("seconds", "Seconds"),
         ]:
             self.tree.heading(key, text=label)
             self.tree.column(key, width=90, stretch=True)
@@ -322,13 +322,13 @@ class PilotWindow:
         self.refresh()
 
     def _build_cad(self, tab: ttk.Frame) -> None:
-        """Üç ürünün aynı görev protokolünü ve FreeCADCmd otomasyonunu sunar."""
+        """Presents the shared task protocol for the three products and the FreeCADCmd automation."""
         ttk.Label(
-            tab, text="Hedef ürünler: FreeCAD · AutoCAD · SolidWorks", font=("Segoe UI", 13, "bold")
+            tab, text="Target products: FreeCAD · AutoCAD · SolidWorks", font=("Segoe UI", 13, "bold")
         ).pack(anchor="w")
         ttk.Label(
             tab,
-            text="Üç üründe de Pilot oturumları sekmesini kullanın. Otomatik ürün deneyi FreeCADCmd içindir. AutoCAD/SolidWorks kurulumu ve insan oturumu ayrıca yapılır. FreeCAD ayrı uygulamadır; OCCT geometri çekirdeği ortaktır.",
+            text="Use the Pilot sessions tab for all three products. The automated product check is for FreeCADCmd only. AutoCAD/SolidWorks installation and human sessions are done separately. FreeCAD is a separate application; the OCCT geometry kernel is shared.",
             wraplength=1050,
         ).pack(anchor="w", pady=10)
         self.cad_path = tk.StringVar()
@@ -338,9 +338,9 @@ class PilotWindow:
         if candidates:
             self.freecad_path.set(str(candidates[-1]))
         for label, var, command in [
-            ("CAD dosyası (.cad.json kaydı yanında olmalı)", self.cad_path, self.pick_cad),
+            ("CAD file (its .cad.json record must be next to it)", self.cad_path, self.pick_cad),
             (
-                "FreeCADCmd yolu — D: üzerindeki kurulumu seçebilirsiniz",
+                "FreeCADCmd path — you can select an installation on D:",
                 self.freecad_path,
                 self.pick_freecad,
             ),
@@ -349,91 +349,91 @@ class PilotWindow:
             row = ttk.Frame(tab)
             row.pack(fill="x")
             ttk.Entry(row, textvariable=var).pack(side="left", fill="x", expand=True)
-            self._button(row, "Seç", command).pack(side="right", padx=(8, 0))
+            self._button(row, "Browse", command).pack(side="right", padx=(8, 0))
         self._button(
-            tab, "FreeCAD içe alma ve 5 mm ekstrüzyon deneyini çalıştır", self.run_compatibility
+            tab, "Run the FreeCAD import and 5 mm extrusion check", self.run_compatibility
         ).pack(anchor="w", pady=12)
         self.cad_details = tk.Text(tab, wrap="word", height=20)
         self.cad_details.pack(fill="both", expand=True)
 
     def _build_research(self, tab: ttk.Frame) -> None:
-        """Mevcut adayları veya kayıtlı tolerans projelerini yeniden uydurmadan raporlar."""
+        """Reports current candidates or saved tolerance projects without refitting."""
         ttk.Label(
-            tab, text="Hata – karmaşıklık – kanıt karşılaştırması", font=("Segoe UI", 13, "bold")
+            tab, text="Error – complexity – proof comparison", font=("Segoe UI", 13, "bold")
         ).pack(anchor="w")
         ttk.Label(
             tab,
-            text="Adayların örneklenmiş uzaklığı, sayısal üst tahmini, doğrulanmış sertifikası, bit maliyeti, parça/kontrol/düğüm sayıları ve ret gerekçeleri ayrı gösterilir. Farklı referanslar birbirine göre sıralanmaz. Rapor yerel HTML ve JSON olarak kaydedilir.",
+            text="Each candidate's sampled distance, numerical upper estimate, verified certificate, bit cost, piece/control/knot counts and rejection reasons are shown separately. Different references are not ranked against each other. The report is saved as local HTML and JSON.",
             wraplength=1000,
         ).pack(anchor="w", pady=14)
-        self._button(tab, "Mevcut projenin aday raporunu kaydet", self.report_current).pack(
+        self._button(tab, "Save candidate report for the current project", self.report_current).pack(
             anchor="w", pady=5
         )
-        self._button(tab, "Kayıtlı projeleri / toleransları karşılaştır", self.report_saved).pack(
+        self._button(tab, "Compare saved projects / tolerances", self.report_saved).pack(
             anchor="w", pady=5
         )
 
     def _update_required(self, *_: Any) -> None:
-        """Göreve özgü geçiş koşullarını formda açıklar."""
+        """Explains the task-specific pass conditions in the form."""
         task = next(k for k, v in TASKS.items() if v == self.task.get())
         self.required_hint.set(
             TASK_INSTRUCTIONS[task]
-            + "\n\nTamamlandı için Evet gerekenler: "
+            + "\n\nMust be Yes for Completed: "
             + ", ".join(CHECKS[k] for k in REQUIRED[task])
-            + ". Kutular operatör beyanıdır."
+            + ". The boxes are operator declarations."
         )
 
     def _tick(self) -> None:
-        """Kronometreyi ana döngüde yeniler; ölçüm uyku veya duvar saatine dayanmaz."""
+        """Refreshes the stopwatch in the main loop; measurement does not rely on sleep or wall-clock time."""
         if self.closed:
             return
         elapsed = self.timer.elapsed()
         self.time_label.set(
-            f"{elapsed:.3f} s · {'çalışıyor' if self.timer.started is not None else 'duruyor'}"
+            f"{elapsed:.3f} s · {'running' if self.timer.started is not None else 'stopped'}"
         )
         if self.timer.started is not None:
             self.fields["seconds"].set(f"{elapsed:.3f}")
         self.window.after(200, self._tick)
 
     def start_timer(self) -> None:
-        """Yeni görevin etkin süresini başlatır; alan düzenlemesini ölçüm saymaz."""
-        self.timing.set("Kronometre")
+        """Starts the new task's active time; field editing is not counted as measurement."""
+        self.timing.set("Stopwatch")
         self.timer.start()
 
     def _timing_changed(self, *_: Any) -> None:
-        """Elle ölçüme geçildiğinde çalışan sayacın kullanıcı değerini ezmesini önler."""
+        """Prevents a running timer from overwriting the user's value after switching to manual timing."""
         if (
             not self._resetting
-            and self.timing.get() == "Elle ölçüm"
+            and self.timing.get() == "Manual"
             and self.timer.started is not None
         ):
             self.pause_timer()
 
     def pause_timer(self) -> None:
-        """Kronometre süresini saniye alanına yazar."""
+        """Writes the stopwatch time to the seconds field."""
         self.fields["seconds"].set(f"{self.timer.pause():.6f}")
 
     def _mark_form(self, *_: Any) -> None:
-        """Kayda eklenmemiş form değişikliğini disk kaydından ayrı izler."""
+        """Tracks form changes not yet added to records, separately from disk saves."""
         if not self._resetting:
             self.form_dirty = True
 
     def _notes_changed(self, _event: Any = None) -> None:
-        """Metin widget'ının değişiklik bayrağını tek seferde tüketir."""
+        """Consumes the text widget's modified flag once."""
         if self.notes.edit_modified():
             self._mark_form()
             self.notes.edit_modified(False)
 
     def new_trial(self, *, confirm: bool = True) -> None:
-        """Kişi/hedef bilgilerini koruyup yeni denemenin ölçüm alanlarını temizler."""
+        """Clears the measurement fields for a new trial while keeping person/target details."""
         if self.future is not None:
             return
         if (
             confirm
             and self.form_dirty
             and not messagebox.askyesno(
-                "Kayda eklenmemiş form",
-                "Mevcut deneme formunu temizlemek istiyor musunuz?",
+                "Form not added to records",
+                "Clear the current trial form?",
                 parent=self.window,
             )
         ):
@@ -445,25 +445,25 @@ class PilotWindow:
         self.fields["repairs"].set("0")
         self.fields["repair_types"].set("")
         for var in self.check_vars.values():
-            var.set("Bilinmiyor")
-        self.task_status.set("Başarısız")
+            var.set("Unknown")
+        self.task_status.set("Failed")
         self.notes.delete("1.0", "end")
         self.evidence = {}
-        self.evidence_label.set("Kanıt dosyası seçilmedi.")
+        self.evidence_label.set("No evidence file selected.")
         self.tree.selection_remove(*self.tree.selection())
         self.notes.edit_modified(False)
         self._resetting = False
         self.form_dirty = False
 
     def record(self) -> None:
-        """Doğrulanmış denemeyi belleğe tek işlemle ekler; disk kaydı ayrıca görünürdür."""
+        """Adds a validated trial to memory in one step; saving to disk is a separate, visible action."""
         if self.future is not None:
             return
         try:
             values = {k: v.get().strip() for k, v in self.fields.items()}
             values.update(
                 seconds=self.timer.pause()
-                if self.timing.get() == "Kronometre"
+                if self.timing.get() == "Stopwatch"
                 else float(values["seconds"]),
                 repairs=int(values["repairs"]),
                 order=int(values["order"]),
@@ -477,7 +477,7 @@ class PilotWindow:
                 method=next(k for k, v in METHODS.items() if v == self.method.get()),
                 task=next(k for k, v in TASKS.items() if v == self.task.get()),
                 status=STATUSES[self.task_status.get()],
-                timing="stopwatch" if self.timing.get() == "Kronometre" else "manual",
+                timing="stopwatch" if self.timing.get() == "Stopwatch" else "manual",
                 format=self.format.get(),
                 checks={k: YES_NO[v.get()] for k, v in self.check_vars.items()},
                 notes=self.notes.get("1.0", "end").strip(),
@@ -498,17 +498,17 @@ class PilotWindow:
             self.fields["order"].set(str(trial.order + 1))
             self.method.set(METHODS["baseline" if trial.method == "generated" else "generated"])
             self._resetting = False
-            self.status.set("Deneme eklendi. Diske saklamak için Çalışmayı kaydet seçin.")
+            self.status.set("Trial added. Choose Save study to store it on disk.")
         except (ValueError, KeyError) as error:
-            messagebox.showerror("Pilot kaydı eklenemedi", str(error), parent=self.window)
+            messagebox.showerror("Could not add pilot record", str(error), parent=self.window)
 
     def select_trial(self, _event: Any = None) -> None:
-        """Kayıtlı denemeyi düzenleme formuna taşır; kaynak dosyayı çalıştırmaz."""
+        """Loads a saved trial into the edit form; never executes the source file."""
         if not self.tree.selection() or self.future is not None:
             return
         if self.form_dirty and not messagebox.askyesno(
-            "Kayda eklenmemiş form",
-            "Form değişikliklerini bırakıp seçili kaydı açmak istiyor musunuz?",
+            "Form not added to records",
+            "Discard form changes and open the selected record?",
             parent=self.window,
         ):
             return
@@ -530,20 +530,20 @@ class PilotWindow:
             )
         self.consent.set(trial.consent)
         self.format.set(trial.format)
-        self.timing.set("Kronometre" if trial.timing == "stopwatch" else "Elle ölçüm")
+        self.timing.set("Stopwatch" if trial.timing == "stopwatch" else "Manual")
         self.timer = Stopwatch(accumulated=trial.seconds)
         for key, value in trial.checks.items():
             self.check_vars[key].set(next(k for k, v in YES_NO.items() if v is value))
         self.notes.delete("1.0", "end")
         self.notes.insert("1.0", trial.notes)
         self.evidence = trial.evidence.copy()
-        self.evidence_label.set(self.evidence.get("path", "Kanıt dosyası seçilmedi."))
+        self.evidence_label.set(self.evidence.get("path", "No evidence file selected."))
         self.notes.edit_modified(False)
         self._resetting = False
         self.form_dirty = False
 
     def refresh(self) -> None:
-        """Ham kayıtları ve eğitimden ayrılmış insan özetini yeniler."""
+        """Refreshes the raw records and the human summary kept separate from training."""
         self.tree.delete(*self.tree.get_children())
         for t in self.study.trials:
             self.tree.insert(
@@ -551,7 +551,7 @@ class PilotWindow:
                 "end",
                 iid=t.id,
                 values=(
-                    t.participant + (" · eğitim" if t.kind == "training_demo" else ""),
+                    t.participant + (" · training" if t.kind == "training_demo" else ""),
                     t.product,
                     METHODS[t.method],
                     TASKS[t.task],
@@ -563,8 +563,8 @@ class PilotWindow:
         self.summary.insert("1.0", json.dumps(summarize(self.study), ensure_ascii=False, indent=2))
 
     def pick_evidence(self) -> None:
-        """Seçilmiş dosyanın hash'ini arka planda alır; veri içeriğini yürütmez."""
-        path = filedialog.askopenfilename(parent=self.window, title="Yerel kanıt dosyası")
+        """Hashes the selected file in the background; never executes its content."""
+        path = filedialog.askopenfilename(parent=self.window, title="Local evidence file")
         if path:
 
             def done(value: dict) -> None:
@@ -575,19 +575,19 @@ class PilotWindow:
             self.job(evidence_file, path, done=done)
 
     def _discard(self) -> bool:
-        """Kaydedilmemiş denemelerin kullanıcı haberi olmadan silinmesini engeller."""
+        """Prevents unsaved trials from being discarded without the user knowing."""
         return not (self.dirty or self.form_dirty or self.preparation.dirty) or messagebox.askyesno(
-            "Kaydedilmemiş pilot kayıtları",
-            "Kaydedilmemiş pilot/form/program ayarı değişikliklerini bırakmak istiyor musunuz?",
+            "Unsaved pilot records",
+            "Discard unsaved pilot/form/program setting changes?",
             parent=self.window,
         )
 
     def open(self) -> None:
-        """Kaydedilmiş çalışmayı doğrular; başarısız açılış mevcut kaydı korur."""
+        """Validates a saved study; a failed open keeps the current records."""
         if self.future is not None or not self._discard():
             return
         path = filedialog.askopenfilename(
-            parent=self.window, filetypes=[("Pilot çalışma JSON", "*.json")]
+            parent=self.window, filetypes=[("Pilot study JSON", "*.json")]
         )
         if path:
 
@@ -599,18 +599,18 @@ class PilotWindow:
             self.job(load_study, path, done=done)
 
     def save(self) -> None:
-        """Çalışmanın anlık kopyasını atomik kaydeder; başarısız kayıt başarı sayılmaz."""
+        """Saves a snapshot of the study atomically; a failed save is not treated as success."""
         if self.future is not None:
             return
         if self.form_dirty:
             messagebox.showerror(
-                "Form henüz kayda eklenmedi",
-                "Önce Denemeyi kayda ekle / güncelle düğmesini kullanın veya Yeni deneme ile formu temizleyin.",
+                "Form not yet added to records",
+                "First use the Add / update trial record button, or clear the form with New trial.",
                 parent=self.window,
             )
             return
         path = filedialog.asksaveasfilename(
-            parent=self.window, defaultextension=".json", filetypes=[("Pilot çalışma", "*.json")]
+            parent=self.window, defaultextension=".json", filetypes=[("Pilot study", "*.json")]
         )
         if path:
 
@@ -620,32 +620,32 @@ class PilotWindow:
             self.job(save_study, copy.deepcopy(self.study), path, done=done)
 
     def export(self) -> None:
-        """İnsan çiftleri ve dışarıda kalanları içeren yerel raporları kaydeder."""
+        """Saves local reports containing human pairs and excluded records."""
         if self.future is not None:
             return
-        path = filedialog.askdirectory(parent=self.window, title="Pilot raporu klasörü")
+        path = filedialog.askdirectory(parent=self.window, title="Pilot report folder")
         if path:
             targets = [Path(path) / n for n in ["pilot.json", "pilot.csv", "pilot.html"]]
             if any(p.exists() for p in targets) and not messagebox.askyesno(
-                "Raporlar yenilenecek", "Mevcut pilot raporları yenilensin mi?", parent=self.window
+                "Reports will be replaced", "Replace existing pilot reports?", parent=self.window
             ):
                 return
             self.job(export_study, copy.deepcopy(self.study), path)
 
     def pick_freecad(self) -> None:
-        """Kurulu veya taşınabilir FreeCADCmd yolunu kullanıcıdan alır."""
+        """Asks the user for an installed or portable FreeCADCmd path."""
         path = filedialog.askopenfilename(
             parent=self.window,
-            title="FreeCADCmd seçin",
-            filetypes=[("FreeCADCmd", "*.exe"), ("Tüm dosyalar", "*")],
+            title="Select FreeCADCmd",
+            filetypes=[("FreeCADCmd", "*.exe"), ("All files", "*")],
         )
         if path:
             self.freecad_path.set(path)
 
     def pick_cad(self) -> None:
-        """Gerçek CAD dosyası/hash/ölçek hedefini okur; insan denemesi eklemez."""
+        """Reads the real CAD file/hash/scale target; adds no human trial."""
         path = filedialog.askopenfilename(
-            parent=self.window, filetypes=[("CAD dosyası", "*.step *.iges *.dxf")]
+            parent=self.window, filetypes=[("CAD file", "*.step *.iges *.dxf")]
         )
         if path:
             self.cad_path.set(path)
@@ -671,11 +671,11 @@ class PilotWindow:
             self.job(inspect_cad, path, done=done)
 
     def run_compatibility(self) -> None:
-        """FreeCAD deneyini arka planda yürütür; geçti/başarısız ayrımını gösterir."""
+        """Runs the FreeCAD check in the background; shows pass/fail separately."""
         if self.future is not None:
             return
         directory = filedialog.askdirectory(
-            parent=self.window, title="FreeCAD deney kayıtları klasörü"
+            parent=self.window, title="FreeCAD check records folder"
         )
         if directory:
             executable, cad_path = self.freecad_path.get(), self.cad_path.get()
@@ -684,7 +684,7 @@ class PilotWindow:
                 data = json.loads(path.read_text(encoding="utf8"))
                 self.cad_details.delete("1.0", "end")
                 self.cad_details.insert("1.0", json.dumps(data, ensure_ascii=False, indent=2))
-                self.status.set(f"FreeCAD deneyi: {data['evaluation']['status']}. Kayıt: {path}")
+                self.status.set(f"FreeCAD check: {data['evaluation']['status']}. Record: {path}")
 
             self.job(
                 lambda: run_freecad_check(
@@ -699,30 +699,30 @@ class PilotWindow:
             )
 
     def report_current(self) -> None:
-        """Açılışta alınmış mevcut model anlık görüntüsünü adaylarıyla raporlar."""
+        """Reports the current model snapshot taken at opening, with its candidates."""
         if self.result is None:
             messagebox.showinfo(
-                "Önce proje açın",
-                "Ana çalışma alanında projeyi açıp bu pencereyi yeniden açın.",
+                "Open a project first",
+                "Open a project in the main workspace and reopen this window.",
                 parent=self.window,
             )
             return
-        directory = filedialog.askdirectory(parent=self.window, title="Model karşılaştırma raporu")
+        directory = filedialog.askdirectory(parent=self.window, title="Model comparison report")
         if directory:
             self.job(export_comparison, [self.result], directory)
 
     def report_saved(self) -> None:
-        """Birden fazla proje dosyasını kaynak görselden uydurmadan karşılaştırır."""
+        """Compares multiple project files without refitting from the source image."""
         paths = filedialog.askopenfilenames(
-            parent=self.window, filetypes=[("Uygulama projeleri", "*.json")]
+            parent=self.window, filetypes=[("Application projects", "*.json")]
         )
         if paths:
-            directory = filedialog.askdirectory(parent=self.window, title="Karşılaştırma sonuçları")
+            directory = filedialog.askdirectory(parent=self.window, title="Comparison results")
             if directory:
                 self.job(compare_saved_projects, list(paths), directory)
 
     def job(self, function: Any, *args: Any, done: Any = None, cancellable: bool = False) -> None:
-        """İşçiye widget taşımadan tek iş gönderir; sonucu ana döngüde yayımlar."""
+        """Submits a single job without passing widgets to the worker; publishes the result in the main loop."""
         if self.future is not None:
             return
         self.cancel_event = Event()
@@ -731,11 +731,11 @@ class PilotWindow:
         for button in self.actions:
             button.configure(state="disabled")
         self.cancel_button.configure(state="normal" if cancellable else "disabled")
-        self.status.set("İşlem sürüyor…")
+        self.status.set("Operation in progress…")
         self.window.after(80, self.poll)
 
     def poll(self) -> None:
-        """Geçti sonucunu yalnız ürün raporundan okur; dosya oluşmasını geçiş saymaz."""
+        """Reads a pass only from the product report; file creation alone is not a pass."""
         if self.closed or self.future is None:
             return
         while not self.messages.empty():
@@ -750,21 +750,21 @@ class PilotWindow:
         try:
             value = future.result()
             self.status.set(
-                f"İşlem tamamlandı: {value if isinstance(value, (Path, list)) else 'doğrulandı'}"
+                f"Operation completed: {value if isinstance(value, (Path, list)) else 'verified'}"
             )
             if self.on_done:
                 self.on_done(value)
         except AnalysisCancelled as error:
             self.status.set(str(error))
         except Exception as error:
-            self.status.set("İşlem başarısız; önceki çalışma korunuyor.")
-            messagebox.showerror("İşlem tamamlanamadı", str(error), parent=self.window)
+            self.status.set("Operation failed; the previous study is kept.")
+            messagebox.showerror("Operation could not be completed", str(error), parent=self.window)
 
     def close(self, *, force: bool = False) -> None:
-        """Kendi ürün sürecini iptal eder; kaydedilmemiş insan kayıtlarını açıkça korur."""
+        """Cancels its own product process; explicitly protects unsaved human records."""
         if not force and (self.future is not None or not self._discard()):
             if self.future is not None:
-                self.status.set("Önce yürüyen işin bitmesini bekleyin veya deneyi iptal edin.")
+                self.status.set("Wait for the running job to finish or cancel the check first.")
             return
         self.closed = True
         self.cancel_event.set()

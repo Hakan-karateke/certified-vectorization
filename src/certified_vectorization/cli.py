@@ -1,4 +1,4 @@
-"""Komut satırından görsel analizi ve çıktı üretimi."""
+"""Command-line image analysis and output generation."""
 
 import argparse
 import sys
@@ -11,29 +11,29 @@ from .pipeline import analyze
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Argümanları işler, analizi çalıştırır; başarıda 0, hatada 2 döndürür.
+    """Parses arguments and runs the analysis; returns 0 on success, 2 on error.
 
     Args:
-        argv: Program adı hariç argümanlar; None ise sys.argv kullanılır.
+        argv: Arguments without the program name; sys.argv is used if None.
 
     Returns:
-        İşletim sistemi çıkış kodu. --help argparse tarafından yönetilir.
+        Operating system exit code. --help is handled by argparse.
     """
-    parser = argparse.ArgumentParser(description="Siyah-beyaz şekilden sınır denklemleri üretir.")
-    parser.add_argument("image", type=Path, help="Girdi görseli (PNG, JPEG, BMP, TIFF vb.)")
-    parser.add_argument("--output", type=Path, default=Path("output"), help="Çıktı klasörü")
-    parser.add_argument("--threshold", type=int, default=127, help="Siyah eşiği: 0..254")
-    parser.add_argument("--padding", type=int, default=20, help="Tuval kenar boşluğu: 0..499")
+    parser = argparse.ArgumentParser(description="Produces boundary equations from a black-and-white shape.")
+    parser.add_argument("image", type=Path, help="Input image (PNG, JPEG, BMP, TIFF, etc.)")
+    parser.add_argument("--output", type=Path, default=Path("output"), help="Output folder")
+    parser.add_argument("--threshold", type=int, default=127, help="Black threshold: 0..254")
+    parser.add_argument("--padding", type=int, default=20, help="Canvas padding: 0..499")
     parser.add_argument(
         "--working-size",
         type=int,
         default=0,
-        help="0: yerel çözünürlük (1 birim = 1 kaynak pikseli); N: görseli N birimlik düzleme ölçekle",
+        help="0: native resolution (1 unit = 1 source pixel); N: scale the image to an N-unit plane",
     )
     parser.add_argument(
-        "--tolerance", type=float, default=0, help="Sadeleştirme: 0 kesin; en çok 50"
+        "--tolerance", type=float, default=0, help="Simplification: 0 is exact; at most 50"
     )
-    parser.add_argument("--degree", type=int, help="İsteğe bağlı yaklaşık polinom derecesi: 2..12")
+    parser.add_argument("--degree", type=int, help="Optional approximate polynomial degree: 2..12")
     parser.add_argument(
         "--family",
         choices=[
@@ -72,18 +72,18 @@ def main(argv: list[str] | None = None) -> int:
         "--cad-scale",
         type=float,
         default=1.0,
-        help="Bir çalışma koordinatının CAD birimindeki uzunluğu",
+        help="Length of one working coordinate in CAD units",
     )
     parser.add_argument(
         "--cad-tolerance",
         type=float,
         default=0.01,
-        help="CAD aktarım toleransı, seçilmiş CAD biriminde",
+        help="CAD export tolerance, in the selected CAD unit",
     )
     parser.add_argument(
         "--cad-approximate",
         action="store_true",
-        help="Fourier gibi eğrilerde kontrollü yaklaşımı kabul et",
+        help="Accept controlled approximation for curves such as Fourier",
     )
     args = parser.parse_args(argv)
     try:
@@ -113,9 +113,9 @@ def main(argv: list[str] | None = None) -> int:
         )
         paths = export_result(result, args.output, formats=args.formats, options=options)
     except (OSError, ValueError, RuntimeError) as error:
-        print(f"Hata: {error}", file=sys.stderr)
+        print(f"Error: {error}", file=sys.stderr)
         return 2
-    print(f"{result.metrics['boundary_count']} sınır, {result.metrics['exported_segments']} parça.")
+    print(f"{result.metrics['boundary_count']} boundaries, {result.metrics['exported_segments']} pieces.")
     for path in paths:
         print(path.resolve())
     return 0

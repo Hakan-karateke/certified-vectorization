@@ -132,7 +132,7 @@
       }
     ],
     "equations": [
-      "r(t)=(500.00390625000034, 500.00390624999989)+sum[k=1..8](a_k cos(kt)+b_k sin(kt)); a=[[-13.352953938876517, 299.6631135316588], [0.005524271728071017, 0.0055242717280563625], [-0.6613562664287524, -4.907584628640095], [2.842170943040401e-14, 1.4210854715202004e-14], [-1.0941850077437012, 4.868117840883798], [-0.005524271728054586, -0.00552427172809189], [-0.24940724774708123, -0.8411105694102119], [-0.007812499999998224, -0.0078124999999573674]]; b=[[299.66734162619133, 13.342746415713478], [0.005524271728015506, 0.005524271728027941], [4.8973771054768465, -0.6655843609611622], [0.007812499999962252, 0.007812500000042633], [4.85791031772075, 1.089956913211381], [0.005524271727997021, 0.005524271728031049], [0.8453386639425347, -0.259614770910261], [4.1300296516055823e-14, 4.263256414560601e-14]]; 0<=t<=6.2831853071795862; yön 0 -> 6.2831853071795862"
+      "r(t)=(500.00390625000034, 500.00390624999989)+sum[k=1..8](a_k cos(kt)+b_k sin(kt)); a=[[-13.352953938876517, 299.6631135316588], [0.005524271728071017, 0.0055242717280563625], [-0.6613562664287524, -4.907584628640095], [2.842170943040401e-14, 1.4210854715202004e-14], [-1.0941850077437012, 4.868117840883798], [-0.005524271728054586, -0.00552427172809189], [-0.24940724774708123, -0.8411105694102119], [-0.007812499999998224, -0.0078124999999573674]]; b=[[299.66734162619133, 13.342746415713478], [0.005524271728015506, 0.005524271728027941], [4.8973771054768465, -0.6655843609611622], [0.007812499999962252, 0.007812500000042633], [4.85791031772075, 1.089956913211381], [0.005524271727997021, 0.005524271728031049], [0.8453386639425347, -0.259614770910261], [4.1300296516055823e-14, 4.263256414560601e-14]]; 0<=t<=6.2831853071795862; direction 0 -> 6.2831853071795862"
     ],
     "complexity": {
       "score_bits": 2376,
@@ -143,10 +143,10 @@
       "control_points": 0,
       "knots": 0,
       "max_degree": 0,
-      "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+      "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
       "interval_constraints": 1,
       "encoding": "fixed64_v1",
-      "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+      "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
     },
     "metrics": {
       "sampled_hausdorff": 1.669618462889485,
@@ -245,7 +245,7 @@
       0,
       1000
     ],
-    "coordinate_convention": "x sağa, y yukarı; piksel (r,c) = [c,c+1] × [999-r,1000-r]",
+    "coordinate_convention": "x right, y up; pixel (r,c) = [c,c+1] × [999-r,1000-r]",
     "foreground_pixels": 282790,
     "resampling": "threshold_then_nearest",
     "threshold_method": "global_inclusive",
@@ -2910,7 +2910,7 @@
     "reference_closure_roundoff": 7.105427357601002e-15,
     "verified_numerical_certificate": false,
     "analytic_isotopy_proven_for_cad_file": false,
-    "scope": "CAD okuyucusundan tekrar alınan geometri; float64 kontrollü poligonlar. Kaynak model sertifikasından ayrıdır."
+    "scope": "Geometry re-read from the CAD reader; float64 controlled polygons. Separate from the source model certificate."
   },
   "physical_error_summary": {
     "unit": "mm",

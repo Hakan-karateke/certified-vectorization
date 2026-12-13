@@ -1,4 +1,4 @@
-"""Rasyonel konik yaylarda bağımsız kimlik, geometri ve sertifika sınamaları."""
+"""Independent identity, geometry and certificate tests for rational conic arcs."""
 
 import copy
 from fractions import Fraction as Q
@@ -20,7 +20,7 @@ from certified_vectorization.rational_arcs import homogeneous_controls
 
 
 def arc(kind="circle"):
-    """Dyadik katsayılı, üst yarı düzlemde saat yönlü bir konik yay kurar."""
+    """Builds a clockwise conic arc with dyadic coefficients in the upper half-plane."""
     params = (
         {"a": [100, 100], "b": [900, 100], "bulge": -0.5}
         if kind == "circle"
@@ -31,7 +31,7 @@ def arc(kind="circle"):
 
 @pytest.mark.parametrize("bulge", [-0.85, -0.5, 0.125, 0.75])
 def test_circle_identity_is_exact_at_rational_parameters(bulge):
-    """Değerlendirme kodundan bağımsız tam rasyonel çember kimliği doğrular."""
+    """Verifies the exact rational circle identity independently of the evaluation code."""
     p = new_piece("circle", {"arc": {"a": [30, 80], "b": [350, 240], "bulge": bulge}}, [0, 1], 0, 0)
     h = homogeneous_controls(p)
     a, b = h[0][:2], h[2][:2]
@@ -55,7 +55,7 @@ def test_circle_identity_is_exact_at_rational_parameters(bulge):
 
 @pytest.mark.parametrize("kind", ["circle", "ellipse"])
 def test_entire_arc_enclosed_by_verified_flattening(kind):
-    """30.001 gerçek eğri noktasını bağımsız GEOS uzaklığıyla ölçer; uç/türev sınar."""
+    """Measures 30,001 true curve points with an independent GEOS distance; tests endpoints/derivatives."""
     p = arc(kind)
     dense = evaluate(p, np.linspace(2, 5, 30001))
     assert np.array_equal(dense[[0, -1]], [p.start, p.end])
@@ -72,13 +72,13 @@ def test_entire_arc_enclosed_by_verified_flattening(kind):
     assert complexity(Candidate("arc", "mixed", [p]))["score_bits"] == (
         488 if kind == "circle" else 616
     )
-    with pytest.raises(ValueError, match="aralığının"):
+    with pytest.raises(ValueError, match="validity interval"):
         evaluate(p, [6])
 
 
 @pytest.mark.parametrize("kind", ["circle", "ellipse"])
 def test_closed_mixed_arc_certificate_and_exact_join_rejection(kind):
-    """Yay/doğru halkasını kanıtlar; en küçük gerçek uç açıklığını gizlemez."""
+    """Proves an arc/line ring; does not hide the smallest true endpoint gap."""
     p = arc(kind)
     line = new_piece("line", {"a": p.end, "b": p.start}, [0, 1], 0, 0)
     ref = Boundary(flatten(p, 0.005)[:-1].tolist() + [p.end], "outer", 100)
@@ -93,7 +93,7 @@ def test_closed_mixed_arc_certificate_and_exact_join_rejection(kind):
     assert proof["status"] == "undetermined"
     assert any("C0" in r for r in proof["reasons"])
     crossed = new_piece("line", {"a": [900, 100], "b": [100, 100]}, [0, 1], 0, 0)
-    # İki karşı yönlü aynı yay üst üste biner: kapalı olması Jordan olmasına yetmez.
+    # Two copies of the same arc in opposite directions overlap: being closed is not enough to be Jordan.
     reverse = new_piece("circle", {"arc": {"a": p.end, "b": p.start, "bulge": 0.5}}, [0, 1], 0, 0)
     if kind == "circle":
         assert (
@@ -113,13 +113,13 @@ def test_closed_mixed_arc_certificate_and_exact_join_rejection(kind):
     ],
 )
 def test_degenerate_or_nonpositive_weight_arcs_rejected(kind, params):
-    """Payda kutbu ve dejenere konik sessizce çizilmez/kanıtlanmaz."""
+    """A denominator pole and a degenerate conic are not silently drawn/proven."""
     with pytest.raises(ValueError):
         new_piece(kind, {"arc": params}, [0, 1], 0, 0)
 
 
 def test_mixed_raster_roundtrip_schema_and_svg(tmp_path, monkeypatch):
-    """Karma aile gerçek rasterden açılır; parametreler kaynak/uydurmadan bağımsızdır."""
+    """A mixed family opens from a real raster; parameters are independent of source/fit."""
     import json
     import xml.etree.ElementTree as ET
 
@@ -143,7 +143,7 @@ def test_mixed_raster_roundtrip_schema_and_svg(tmp_path, monkeypatch):
     jsonschema.Draft202012Validator(schema).validate(json.loads(json.dumps(result.to_dict())))
     saved = save_project(result, tmp_path / "model.json")
     monkeypatch.setattr(
-        "certified_vectorization.fitting.circle_arc", lambda *a: pytest.fail("Yeniden uydurma")
+        "certified_vectorization.fitting.circle_arc", lambda *a: pytest.fail("Refit")
     )
     loaded = load_project(saved)
     assert loaded.selected.pieces == result.selected.pieces
@@ -166,7 +166,7 @@ def test_mixed_raster_roundtrip_schema_and_svg(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("interval", [[0, 0], [1, 0], [0, float("inf")]])
 def test_invalid_parameter_domain_is_never_certified(interval):
-    """Nokta kümesi kapansa bile tanımsız/ters/sonsuz parametre aralığı reddedilir."""
+    """An undefined/reversed/infinite parameter interval is rejected even if the point set closes."""
     p = arc()
     line = new_piece("line", {"a": p.end, "b": p.start}, [0, 1], 0, 0)
     ref = Boundary(flatten(p, 0.005)[:-1].tolist() + [p.end], "outer", 100)
@@ -176,10 +176,10 @@ def test_invalid_parameter_domain_is_never_certified(interval):
 
 
 def test_rational_arc_cached_endpoint_cannot_drift_by_one_ulp():
-    """Yeniden çizimde kullanılan uç önbelleği asıl katsayılarla tam eşleşir."""
+    """The endpoint cache used for redrawing matches the primary coefficients exactly."""
     from certified_vectorization.project import _validate_piece
 
     p = arc()
     p.end[0] = float(np.nextafter(p.end[0], 1000))
-    with pytest.raises(ValueError, match="tam eşleş"):
+    with pytest.raises(ValueError, match="exactly match"):
         _validate_piece(p, 1)

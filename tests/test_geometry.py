@@ -1,4 +1,4 @@
-"""Sınır algoritmasını küçük maskelerin tamamında bağımsız piksel kenarlarıyla sınar."""
+"""Tests the boundary algorithm on all small masks against independent pixel edges."""
 
 import numpy as np
 import pytest
@@ -7,7 +7,7 @@ from certified_vectorization.geometry import sample_boundaries, simplify_boundar
 
 
 def expected_edges(mask):
-    """Piksel karelerinin ortak kenarlarını iptal ederek yönsüz dış kenar kümesi üretir."""
+    """Produces the undirected outer edge set by cancelling shared edges of pixel squares."""
     edges = set()
     height = mask.shape[0]
     for row, col in zip(*np.nonzero(mask), strict=True):
@@ -23,7 +23,7 @@ def expected_edges(mask):
 
 
 def test_every_three_by_three_mask_preserves_all_edges_and_area():
-    """512 olasılıkta iç boşluk, sınır teması ve köşegen temas geometrisini doğrular."""
+    """Verifies hole, boundary-contact and diagonal-contact geometry over 512 cases."""
     for bits in range(512):
         mask = np.array([(bits >> i) & 1 for i in range(9)], dtype=bool).reshape(3, 3)
         boundaries = trace_boundaries(mask)
@@ -46,7 +46,7 @@ def test_every_three_by_three_mask_preserves_all_edges_and_area():
 
 
 def test_diagonal_touch_and_hole_classification():
-    """Dört-komşuluk ve yönlü alan işaretinin sözleşmeye uyduğunu doğrular."""
+    """Verifies that 4-connectivity and the signed area sign follow the contract."""
     diagonal = np.eye(3, dtype=bool)
     assert len(trace_boundaries(diagonal)) == 3
     ring = np.ones((5, 5), dtype=bool)
@@ -55,7 +55,7 @@ def test_diagonal_touch_and_hole_classification():
 
 
 def test_simplification_is_optional_and_sampling_stays_on_square():
-    """Kesin modun sınırı koruduğunu ve örneklerin kenar üzerinde kaldığını doğrular."""
+    """Verifies that exact mode preserves the boundary and samples stay on the edges."""
     boundary = trace_boundaries(np.ones((10, 10), dtype=bool))[0]
     assert simplify_boundary(boundary, 0) is boundary
     assert len(simplify_boundary(boundary, 1).vertices) == 4
@@ -65,7 +65,7 @@ def test_simplification_is_optional_and_sampling_stays_on_square():
 
 
 def test_pathological_noise_is_rejected_before_building_graph():
-    """Yoğun dama deseninde belleği tüketmeden kontrollü hata döndüğünü doğrular."""
+    """Verifies that a dense checkerboard returns a controlled error without exhausting memory."""
     mask = np.indices((1000, 1000)).sum(axis=0) % 2 == 0
     with pytest.raises(ValueError, match="400.000"):
         trace_boundaries(mask)

@@ -1,4 +1,4 @@
-"""python -m certified_vectorization giriş noktası."""
+"""python -m certified_vectorization entry point."""
 
 from .cli import main
 

@@ -1,8 +1,8 @@
-"""CAD aktarımında ortak geometri, fiziksel ölçek ve bağımsız poligon denetimi.
+"""Shared geometry, physical scale and independent polygon checks for CAD export.
 
-DXF kapalı eğri grupları, STEP/IGES bunlarla sınırlı düzlemsel yüzlerdir;
-katı veya ölçü/kısıt geçmişi değildir. Sayısal aktarım denetimi, kaynak modelin aralık sertifikasından
-ayrı raporlanır. Bütün bu modüldeki CAD uzunlukları seçilmiş çıktı birimindedir.
+DXF holds closed curve groups, STEP/IGES planar faces bounded by them;
+not solids or dimension/constraint history. The numerical transfer check is reported separately
+from the source model's interval certificate. All CAD lengths in this module are in the selected output unit.
 """
 
 import math
@@ -26,13 +26,13 @@ UNIT_MM = {"mm": 1.0, "cm": 10.0, "m": 1000.0, "in": 25.4}
 
 @dataclass(frozen=True)
 class CadOptions:
-    """CAD birimi, ölçek eşlemesi ve aktarım sapmasını tanımlar.
+    """Defines the CAD unit, scale mapping and transfer deviation.
 
-    scale: Bir çalışma koordinatının kaç çıktı birimi olduğu. Bu bir kullanıcı
-        eşlemesidir; görselden fiziksel kalibrasyon çıkarıldığı anlamına gelmez.
-    tolerance: CAD geometri aktarım sapması hedefi, seçilen çıktı biriminde.
-    allow_approximation: Fourier gibi yerel temsili bulunmayan eğrileri kontrollü
-        doğru parçalarıyla aktarmaya açıkça izin verir.
+    scale: Number of output units per working coordinate. This is a user
+        mapping; it does not imply a physical calibration derived from the image.
+    tolerance: Target CAD geometry transfer deviation, in the selected output unit.
+    allow_approximation: Explicitly allows exporting curves without a native
+        representation, such as Fourier, as controlled line segments.
     """
 
     unit: str = "mm"
@@ -41,20 +41,20 @@ class CadOptions:
     allow_approximation: bool = False
 
     def __post_init__(self) -> None:
-        """Birim ve sayısal kaynak sınırlarını kontrol eder; toleransı gevşetmez."""
+        """Checks unit and numerical resource limits; never relaxes the tolerance."""
         if self.unit not in UNIT_MM:
-            raise ValueError("CAD birimi mm, cm, m veya in olmalıdır.")
+            raise ValueError("CAD unit must be mm, cm, m or in.")
         if not math.isfinite(self.scale) or not 0.001 <= self.scale <= 1000:
-            raise ValueError("CAD ölçeği 0.001..1000 çıktı birimi/koordinat olmalıdır.")
+            raise ValueError("CAD scale must be 0.001..1000 output units per coordinate.")
         if not math.isfinite(self.tolerance) or not 1e-6 <= self.tolerance <= 10:
-            raise ValueError("CAD aktarım toleransı 0.000001..10 çıktı birimi olmalıdır.")
+            raise ValueError("CAD transfer tolerance must be 0.000001..10 output units.")
         if self.tolerance * UNIT_MM[self.unit] < 1e-6:
-            raise ValueError("CAD toleransı çekirdek çözünürlüğü için en az 0.000001 mm olmalıdır.")
+            raise ValueError("CAD tolerance must be at least 0.000001 mm for kernel resolution.")
 
 
 @dataclass
 class CadCurve:
-    """Bir yerel CAD eğrisini asıl model parçasına ve sınırına bağlar."""
+    """Links a native CAD curve to its original model piece and boundary."""
 
     kind: str
     params: dict[str, Any]
@@ -73,7 +73,7 @@ def _spline(
     index: int,
     scale: float,
 ) -> CadCurve:
-    """Kontrol/düğüm/ağırlıkları yeniden uydurmadan CAD spline katsayılarına çevirir."""
+    """Converts controls/knots/weights to CAD spline coefficients without refitting."""
     return CadCurve(
         "bspline",
         {
@@ -89,7 +89,7 @@ def _spline(
 
 
 def native_curves(piece: CurvePiece, index: int, options: CadOptions) -> list[CadCurve]:
-    """Sonlu geometriyi yerel doğru/konik/NURBS'e çevirir; bilinmeyeni açıkça reddeder."""
+    """Converts finite geometry to native lines/conics/NURBS; explicitly rejects anything unknown."""
     p, scale = piece.params, options.scale
     common = (index, piece.boundary_id, list(piece.interval))
     if piece.kind == "line":
@@ -144,8 +144,8 @@ def native_curves(piece: CurvePiece, index: int, options: CadOptions) -> list[Ca
     if piece.kind == "bspline":
         if piece.interval == [p["knots"][3], p["knots"][-4]]:
             return [_spline(p["controls"], 3, p["knots"], None, piece, index, scale)]
-        # DXF SPLINE'da ayrı kırpma aralığı yoktur; sonlu alt aralıklar tam
-        # Bernstein eşdeğerleriyle taşınır, dışarıdaki dallar dosyaya sızmaz.
+        # DXF SPLINE has no separate trim interval; finite sub-intervals are carried
+        # as exact Bernstein equivalents, so outside branches do not leak into the file.
         breaks = sorted(
             {
                 piece.interval[0],
@@ -184,11 +184,11 @@ def native_curves(piece: CurvePiece, index: int, options: CadOptions) -> list[Ca
             a, b = direction * a, direction * b
         params.update(start=min(a, b), end=max(a, b), full=is_full_conic(piece))
         if params["end"] - params["start"] > 2 * np.pi + 1e-12:
-            raise ValueError("CAD aktarımı bir turu aşan konik aralıklarını desteklemiyor.")
+            raise ValueError("CAD export does not support conic intervals exceeding one full turn.")
         return [CadCurve(kind, params, *common, reversed=direction < 0)]
     if not options.allow_approximation:
         raise ValueError(
-            f"{piece.kind} CAD'de tam temsil edilemiyor; kontrollü yaklaşımı açıkça seçin."
+            f"{piece.kind} cannot be represented exactly in CAD; explicitly select controlled approximation."
         )
     q = flatten(piece, options.tolerance / (8 * scale)) * scale
     return [
@@ -201,13 +201,13 @@ def native_curves(piece: CurvePiece, index: int, options: CadOptions) -> list[Ca
 
 
 def prepare_geometry(result: AnalysisResult, options: CadOptions) -> tuple[list[CadCurve], dict]:
-    """Kayıtlı modeli CAD'e hazırlar; açık, temaslı veya geçersiz profili reddeder."""
+    """Prepares the stored model for CAD; rejects open, touching or invalid profiles."""
     from .project import _validate_piece
 
     if result.selected is None or not result.selected.accepted:
-        raise ValueError("CAD aktarımı kabul edilmiş seçili model gerektirir.")
+        raise ValueError("CAD export requires an accepted selected model.")
     if len(result.selected.pieces) > 20000:
-        raise ValueError("CAD aktarımı en çok 20.000 model parçası destekler.")
+        raise ValueError("CAD export supports at most 20,000 model pieces.")
     curves = []
     for i, p in enumerate(result.selected.pieces):
         _validate_piece(p, len(result.reference_boundaries))
@@ -215,7 +215,7 @@ def prepare_geometry(result: AnalysisResult, options: CadOptions) -> tuple[list[
     for i in range(len(result.reference_boundaries)):
         parts = pieces_for_boundary(result.selected.pieces, i)
         if not parts:
-            raise ValueError("CAD aktarımında bir referans sınırı eksik.")
+            raise ValueError("A reference boundary is missing from the CAD export.")
         for a, b in zip(parts, parts[1:] + parts[:1], strict=True):
             gap = (
                 float(
@@ -227,7 +227,7 @@ def prepare_geometry(result: AnalysisResult, options: CadOptions) -> tuple[list[
             )
             if gap > min(1e-7 * options.scale, options.tolerance / 16):
                 raise ValueError(
-                    "Kaynak modelde açık parça birleşimi var; CAD profili kapatılamaz."
+                    "Source model has an open piece join; the CAD profile cannot be closed."
                 )
     rings = {
         i: q * options.scale
@@ -236,20 +236,20 @@ def prepare_geometry(result: AnalysisResult, options: CadOptions) -> tuple[list[
         ).items()
     }
     if sum(len(q) for q in rings.values()) > 250000:
-        raise ValueError("CAD profil denetimi 250.000 köşe sınırını aştı.")
+        raise ValueError("CAD profile check exceeded the 250,000-vertex limit.")
     rings = dict(sorted(rings.items()))
     nesting_signature(rings)
     return curves, rings
 
 
 def flatten_homogeneous(h: np.ndarray, tolerance: float) -> np.ndarray:
-    """Pozitif ağırlıklı CAD Bézier'ini sonlu kiriş kapsülüyle float64'te böler.
+    """Subdivides a positively weighted CAD Bézier with finite chord capsules in float64.
 
-    Girdi (n,4) homojen 3B kontrollerdir. Denetim aralık sertifikası değildir;
-    bütün gerçek eğri için dışbükey zarf yeter koşulu kullanılır.
+    Input is (n,4) homogeneous 3D controls. The check is not an interval certificate;
+    the convex-hull sufficient condition is used for the whole real curve.
     """
     if not np.isfinite(h).all() or np.any(h[:, -1] <= 0):
-        raise ValueError("CAD okuyucusu pozitif sonlu spline ağırlıkları üretmedi.")
+        raise ValueError("CAD reader did not produce positive finite spline weights.")
     pending = [(h, 0)]
     output = [h[0, :3] / h[0, 3]]
     while pending:
@@ -272,21 +272,21 @@ def flatten_homogeneous(h: np.ndarray, tolerance: float) -> np.ndarray:
                 ]
             )
         else:
-            raise ValueError("CAD spline değerlendirmesi toleransa yakınsamadı.")
+            raise ValueError("CAD spline evaluation did not converge to the tolerance.")
     return np.array(output)
 
 
 def nesting_signature(rings: dict[int, np.ndarray]) -> list[int | None]:
-    """Basit ayrık poligonlarda kaynak sıra numarasıyla ebeveyn listesini hesaplar."""
+    """Computes the parent list by source index for simple disjoint polygons."""
     if set(rings) != set(range(len(rings))):
-        raise ValueError("CAD sınır kimlikleri eksik veya sırasız.")
-    # Son nokta kapanış etiketidir. Bir ULP yuvarlama farkını ayrı bir kısa
-    # kenara dönüştürmek GEOS'ta sahte öz-kesişim oluşturabilir; kapanış farkı
-    # validate_roundtrip içinde ayrıca ölçülüp aktarım bütçesine eklenir.
+        raise ValueError("CAD boundary IDs are missing or out of order.")
+    # The last point is a closure marker. Turning a one-ULP rounding difference
+    # into a separate short edge can create a spurious self-intersection in GEOS; the
+    # closure gap is measured separately in validate_roundtrip and added to the budget.
     polygons = [Polygon(rings[i][:-1, :2]) for i in range(len(rings))]
     if any(not p.is_valid or p.area == 0 for p in polygons):
         raise ValueError(
-            "CAD profil aktarımı basit kapalı halkalar ister; öz-temas/kesişim giderilmelidir."
+            "CAD profile export requires simple closed rings; self-touching/self-intersection must be removed."
         )
     parents = []
     for i, p in enumerate(polygons):
@@ -295,7 +295,7 @@ def nesting_signature(rings: dict[int, np.ndarray]) -> list[int | None]:
             if i == j:
                 continue
             if not p.exterior.disjoint(other.exterior):
-                raise ValueError("CAD profil sınırları kesişiyor veya birbirine temas ediyor.")
+                raise ValueError("CAD profile boundaries intersect or touch each other.")
             if other.contains(p):
                 containers.append(j)
         parents.append(min(containers, key=lambda j: polygons[j].area) if containers else None)
@@ -305,13 +305,13 @@ def nesting_signature(rings: dict[int, np.ndarray]) -> list[int | None]:
 def flatten_bspline(
     controls: np.ndarray, knots: list, degree: int, weights: list | None, tolerance: float
 ) -> np.ndarray:
-    """DXF NURBS'ünü homojen polinom aralıklarından kontrollü değerlendirir.
+    """Evaluates a DXF NURBS in a controlled way from homogeneous polynomial spans.
 
-    Derece en çok üçtür. Her açık düğüm aralığında Taylor→Bernstein dönüşümü
-    uygulanır; eğri yeniden uydurulmaz. Türevlerin float64 hesabı ayrıca etiketlidir.
+    Degree is at most three. A Taylor→Bernstein conversion is applied on each open
+    knot span; the curve is not refitted. The float64 derivative computation is labelled separately.
     """
     if degree not in {1, 2, 3}:
-        raise ValueError("CAD okuyucusu desteklenmeyen spline derecesi üretti.")
+        raise ValueError("CAD reader produced an unsupported spline degree.")
     w = np.ones(len(controls)) if weights is None or len(weights) == 0 else np.array(weights)
     h = np.column_stack([controls * w[:, None], w])
     spline = BSpline(knots, h, degree, extrapolate=False)
@@ -329,16 +329,16 @@ def flatten_bspline(
         )
         output.append(flatten_homogeneous(c, tolerance)[:-1])
     if not output:
-        raise ValueError("CAD spline düğüm aralığı boş.")
+        raise ValueError("CAD spline knot span is empty.")
     return np.vstack([*output, spline(breaks[-1])[:3] / spline(breaks[-1])[3]])
 
 
 def _directed_cover(source: np.ndarray, target: np.ndarray, budget: float) -> tuple[float, int]:
-    """Bütün doğru parçalarını tek sonlu kenar tanığının dışbükey uzaklığıyla kapsar.
+    """Covers whole line segments via the convex distance to a single finite edge witness.
 
-    dist(.,segment) dışbükeydir; uç uzaklıklarının maksimumu bütün kirişi kapsar.
-    Tanık yetersizse kiriş ikiye bölünür. GEOS tanık seçimi ve float64 uzaklıkları
-    kullanılır; verified numerical certificate etiketi verilmez.
+    dist(.,segment) is convex; the maximum of the endpoint distances covers the whole chord.
+    If the witness is insufficient, the chord is bisected. GEOS witness selection and float64
+    distances are used; no verified numerical certificate label is assigned.
     """
     segments = np.stack([target[:-1], target[1:]], axis=1)
     segments = segments[np.any(segments[:, 0] != segments[:, 1], axis=1)]
@@ -366,27 +366,27 @@ def _directed_cover(source: np.ndarray, target: np.ndarray, budget: float) -> tu
             shapely.points(endpoints), tree.geometries.take(tree.nearest(shapely.points(endpoints)))
         )
         if measured.max() > budget:
-            raise ValueError(f"CAD yeniden açma sapması toleransı aşıyor: {measured.max():.6g}.")
+            raise ValueError(f"CAD reopen deviation exceeds the tolerance: {measured.max():.6g}.")
         mid = remaining.mean(axis=1)
         pending = np.concatenate(
             [np.stack([remaining[:, 0], mid], axis=1), np.stack([mid, remaining[:, 1]], axis=1)]
         )
         if len(pending) + count > 500000:
             break
-    raise ValueError("CAD sonlu kenar uzaklık denetimi kaynak sınırında belirsiz kaldı.")
+    raise ValueError("CAD finite-edge distance check remained undetermined at the resource limit.")
 
 
 def validate_roundtrip(
     reference: dict, imported: list[np.ndarray], options: CadOptions, join_margin: float = 0.0
 ) -> dict:
-    """Her halkayı iki yönde kapsar, Z düzlemi/kapanış ve yuvalanmayı karşılaştırır."""
+    """Covers each ring in both directions and compares the Z plane/closure and nesting."""
     if len(imported) != len(reference):
         raise ValueError(
-            f"CAD yeniden açmada sınır kaybı: {len(reference)} yerine {len(imported)}."
+            f"Boundary loss on CAD reopen: {len(imported)} instead of {len(reference)}."
         )
     reference_closure = max(float(np.linalg.norm(q[0] - q[-1])) for q in reference.values())
     if reference_closure > options.tolerance / 8:
-        raise ValueError("Kaynak modelin CAD referans poligonu kapanmıyor.")
+        raise ValueError("The source model's CAD reference polygon is not closed.")
     reference = {i: q.copy() for i, q in reference.items()}
     for q in reference.values():
         q[-1] = q[0]
@@ -394,14 +394,14 @@ def validate_roundtrip(
     zmax = 0.0
     for ring in imported:
         if not np.isfinite(ring).all() or len(ring) < 4:
-            raise ValueError("CAD yeniden açmada boş/sonlu olmayan sınır.")
+            raise ValueError("Empty/non-finite boundary on CAD reopen.")
         closure = max(closure, float(np.linalg.norm(ring[0] - ring[-1])))
         zmax = max(zmax, float(np.max(np.abs(ring[:, 2]))))
     if max(closure, zmax) > options.tolerance / 8:
-        raise ValueError("CAD sınırı kapanmıyor veya Z=0 düzleminden sapıyor.")
+        raise ValueError("CAD boundary is not closed or deviates from the Z=0 plane.")
 
     def bounds(q: np.ndarray) -> np.ndarray:
-        """Halka eşlemesi için fiziksel eksen kutusunu verir."""
+        """Returns the physical axis-aligned box used for ring matching."""
         return np.r_[q[:, :2].min(axis=0), q[:, :2].max(axis=0)]
 
     cost = np.array(
@@ -412,7 +412,7 @@ def validate_roundtrip(
     for q in mapped.values():
         q[-1] = q[0]
     if nesting_signature(reference) != nesting_signature(mapped):
-        raise ValueError("CAD yeniden açmada bileşen/boşluk yuvalanması değişti.")
+        raise ValueError("Component/hole nesting changed on CAD reopen.")
     maximum = 0.0
     witnesses = 0
     numeric_margin = max(
@@ -423,7 +423,7 @@ def validate_roundtrip(
         options.tolerance * 0.75 - numeric_margin - closure - zmax - join_margin - reference_closure
     )
     if budget <= 0:
-        raise ValueError("CAD toleransı koordinat büyüklüğüne göre sayısal olarak çok küçük.")
+        raise ValueError("CAD tolerance is numerically too small for the coordinate magnitude.")
     for i, q in reference.items():
         for a, b in [(q, mapped[i]), (mapped[i], q)]:
             upper, count = _directed_cover(a, b, budget)
@@ -439,7 +439,7 @@ def validate_roundtrip(
         + reference_closure
     )
     if total > options.tolerance:
-        raise ValueError("CAD aktarım hata hedefi sağlanamadı.")
+        raise ValueError("CAD transfer error target was not met.")
     return {
         "method": "bidirectional_finite_segment_convex_witness_cover_float64",
         "transfer_upper_estimate": total,
@@ -456,5 +456,5 @@ def validate_roundtrip(
         "reference_closure_roundoff": reference_closure,
         "verified_numerical_certificate": False,
         "analytic_isotopy_proven_for_cad_file": False,
-        "scope": "CAD okuyucusundan tekrar alınan geometri; float64 kontrollü poligonlar. Kaynak model sertifikasından ayrıdır.",
+        "scope": "Geometry re-read from the CAD reader; float64 controlled polygons. Separate from the source model certificate.",
     }

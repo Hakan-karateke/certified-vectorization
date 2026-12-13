@@ -1,4 +1,4 @@
-"""Gerçek Tk olay döngüsünde temel masaüstü kabul akışı (ekran varsa)."""
+"""Basic desktop acceptance flow in a real Tk event loop (if a display is available)."""
 
 import time
 import tkinter as tk
@@ -12,11 +12,11 @@ from certified_vectorization.gui import VIEWS, AnalysisWindow
 
 
 def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monkeypatch):
-    """Gerçek widget komutlarını çalıştırır; sistem dosya kutularını deterministik seçer."""
+    """Runs real widget commands; picks system file dialogs deterministically."""
     try:
         root = tk.Tk()
     except tk.TclError as error:
-        pytest.skip(f"Tk ekranı kullanılamıyor: {error}")
+        pytest.skip(f"Tk display unavailable: {error}")
     root.withdraw()
     app = AnalysisWindow(root)
     errors = []
@@ -25,7 +25,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
     )
 
     def finish():
-        """Pencerenin gerçekten yanıt verdiği olay döngüsünde işi bekler."""
+        """Waits for the job in an event loop where the window really responds."""
         deadline = time.monotonic() + 90
         ticks = 0
 
@@ -40,7 +40,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         root.after(10, tick)
         root.mainloop()
         root.update()
-        assert app.future is None, "Masaüstü işi zamanında tamamlanmadı."
+        assert app.future is None, "Desktop job did not finish in time."
         assert not errors, errors
         return ticks
 
@@ -52,13 +52,13 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         )
         app.choose_image()
         assert finish() > 0
-        assert "Ön izleme" in app.status.get()
-        app.family.set("Kesin piksel sınırı")
-        app.search.set("Bütçeli simüle tavlama")
+        assert "Preview:" in app.status.get()
+        app.family.set("Exact pixel boundary")
+        app.search.set("Budgeted simulated annealing")
         app.search_budget.set("4")
         app.seed.set("17")
         app.workers.set("2")
-        app.certificate.set("Sertifikalı sonuç zorunlu")
+        app.certificate.set("Certified result required")
         app.run()
         finish()
         assert app.result is not None
@@ -96,7 +96,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         app.use_candidate()
         assert app.future is not None
         assert finish() > 0
-        assert "Kullanıcı" in app.result.provenance["selection_reason"]
+        assert "User selected" in app.result.provenance["selection_reason"]
         output = tmp_path / "exports"
         monkeypatch.setattr(
             "certified_vectorization.gui.filedialog.askdirectory", lambda **_: str(output)
@@ -106,7 +106,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         assert len(dialogs) == 1
 
         def descendants(widget):
-            """Kayıt düğmesini gerçek widget ağacından bulur."""
+            """Finds the save button in the real widget tree."""
             for child in widget.winfo_children():
                 yield child
                 yield from descendants(child)
@@ -114,7 +114,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         button = next(
             w
             for w in descendants(dialogs[0])
-            if isinstance(w, ttk.Button) and w.cget("text") == "Seçilen çıktıları kaydet"
+            if isinstance(w, ttk.Button) and w.cget("text") == "Save selected outputs"
         )
         button.invoke()
         finish()
@@ -126,8 +126,8 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
             ".json",
             ".txt",
         }
-        assert "doğrulandı" in app.status.get()
-        # Veri taraması mevcut modele dokunmadan aynı arka plan/iptal kanalını kullanır.
+        assert "verified" in app.status.get()
+        # The data sweep uses the same background/cancel channel without touching the current model.
         manifest = tmp_path / "manifest.json"
         model_before_stress = app.result
         monkeypatch.setattr(
@@ -137,7 +137,7 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
         def grid(manifest_path, directory, *, cancel, progress):
             assert manifest_path == str(manifest) and directory == str(output)
             assert cancel is app.cancel_event
-            progress("1/1 test taraması")
+            progress("1/1 test sweep")
             return output / "results.json"
 
         monkeypatch.setattr("certified_vectorization.stress.run_grid", grid)
@@ -150,14 +150,14 @@ def test_desktop_end_to_end_preview_cancel_save_reopen_and_export(tmp_path, monk
 
 
 def test_desktop_cad_dialog_exports_three_real_formats_and_preserves_model(tmp_path, monkeypatch):
-    """Gerçek Tk CAD kutusundan üç dosyayı fiziksel birimle, arayüzü kilitlemeden yazar."""
+    """Writes three files with physical units from the real Tk CAD dialog without blocking the UI."""
     import json
 
     from certified_vectorization import analyze
     from certified_vectorization.cad import available_formats
 
     if not all(available_formats().values()):
-        pytest.skip("CAD eklentisi kurulu değil.")
+        pytest.skip("CAD add-on not installed.")
     try:
         root = tk.Tk()
     except tk.TclError as error:
@@ -191,7 +191,7 @@ def test_desktop_cad_dialog_exports_three_real_formats_and_preserves_model(tmp_p
         button = next(
             w
             for w in children
-            if isinstance(w, ttk.Button) and w.cget("text") == "Seçilen CAD biçimlerini kaydet"
+            if isinstance(w, ttk.Button) and w.cget("text") == "Save selected CAD formats"
         )
         button.invoke()
         assert app.future is not None and str(app.cad_button.cget("state")) == "disabled"
@@ -220,6 +220,6 @@ def test_desktop_cad_dialog_exports_three_real_formats_and_preserves_model(tmp_p
             assert (
                 metadata["cad_options"]["unit"] == "cm" and metadata["cad_options"]["scale"] == 0.1
             )
-        assert "doğrulandı" in app.status.get()
+        assert "verified" in app.status.get()
     finally:
         app.close()

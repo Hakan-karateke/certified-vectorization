@@ -156,7 +156,7 @@
    "certified_upper_bound": null,
    "topology_method": null,
    "certificate_reasons": [
-    "Sertifika 500.000 örnek sınırını aşıyor."
+    "Certificate exceeds the 500.000-sample limit."
    ]
   },
   "kind": "terrain",
@@ -250,7 +250,7 @@
    "certified_upper_bound": 0.9997756765920468,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   "kind": "drawing",

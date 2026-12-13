@@ -1,0 +1,534 @@
+[
+ {
+  "id": "piston_face",
+  "merge": {
+   "changed_pixels": 127,
+   "changed_share_of_ink": 0.005289903365544819,
+   "rings": 307,
+   "components": 64,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 2.5
+  },
+  "split": {
+   "changed_pixels": 134,
+   "changed_share_of_ink": 0.005581472842385872,
+   "rings": 259,
+   "components": 83,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 3.3000946956110213
+  },
+  "original": {
+   "rings": 280,
+   "components": 92,
+   "contacts": 40,
+   "pinches": 84,
+   "ink_pixels": 24008
+  }
+ },
+ {
+  "id": "packing_ring",
+  "merge": {
+   "changed_pixels": 8,
+   "changed_share_of_ink": 0.0005728607232366631,
+   "rings": 73,
+   "components": 42,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "split": {
+   "changed_pixels": 8,
+   "changed_share_of_ink": 0.0005728607232366631,
+   "rings": 71,
+   "components": 45,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "original": {
+   "rings": 71,
+   "components": 45,
+   "contacts": 3,
+   "pinches": 5,
+   "ink_pixels": 13965
+  }
+ },
+ {
+  "id": "piston_section",
+  "merge": {
+   "changed_pixels": 29,
+   "changed_share_of_ink": 0.0011178783439981497,
+   "rings": 347,
+   "components": 68,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.8027756377319946
+  },
+  "split": {
+   "changed_pixels": 30,
+   "changed_share_of_ink": 0.0011564258731015342,
+   "rings": 341,
+   "components": 76,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 2.0155644370746373
+  },
+  "original": {
+   "rings": 346,
+   "components": 79,
+   "contacts": 13,
+   "pinches": 16,
+   "ink_pixels": 25942
+  }
+ },
+ {
+  "id": "spool",
+  "merge": {
+   "changed_pixels": 0,
+   "changed_share_of_ink": 0.0,
+   "rings": 112,
+   "components": 37,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 0.0
+  },
+  "split": {
+   "changed_pixels": 0,
+   "changed_share_of_ink": 0.0,
+   "rings": 112,
+   "components": 37,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 0.0
+  },
+  "original": {
+   "rings": 112,
+   "components": 37,
+   "contacts": 0,
+   "pinches": 0,
+   "ink_pixels": 6009
+  }
+ },
+ {
+  "id": "valve_stem_head",
+  "merge": {
+   "changed_pixels": 3,
+   "changed_share_of_ink": 0.0004911591355599214,
+   "rings": 75,
+   "components": 37,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.4142135623730951
+  },
+  "split": {
+   "changed_pixels": 4,
+   "changed_share_of_ink": 0.0006548788474132286,
+   "rings": 72,
+   "components": 37,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "original": {
+   "rings": 73,
+   "components": 37,
+   "contacts": 0,
+   "pinches": 3,
+   "ink_pixels": 6108
+  }
+ },
+ {
+  "id": "short_rocker_arm",
+  "merge": {
+   "changed_pixels": 5,
+   "changed_share_of_ink": 0.00098405825624877,
+   "rings": 82,
+   "components": 50,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "split": {
+   "changed_pixels": 5,
+   "changed_share_of_ink": 0.00098405825624877,
+   "rings": 85,
+   "components": 54,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "original": {
+   "rings": 85,
+   "components": 54,
+   "contacts": 4,
+   "pinches": 1,
+   "ink_pixels": 5081
+  }
+ },
+ {
+  "id": "long_rocker_arm",
+  "merge": {
+   "changed_pixels": 4,
+   "changed_share_of_ink": 0.000974184120798831,
+   "rings": 37,
+   "components": 22,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "split": {
+   "changed_pixels": 4,
+   "changed_share_of_ink": 0.000974184120798831,
+   "rings": 39,
+   "components": 25,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "original": {
+   "rings": 39,
+   "components": 25,
+   "contacts": 3,
+   "pinches": 1,
+   "ink_pixels": 4106
+  }
+ },
+ {
+  "id": "valve_stem_link",
+  "merge": {
+   "changed_pixels": 3,
+   "changed_share_of_ink": 0.0006666666666666666,
+   "rings": 56,
+   "components": 34,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "split": {
+   "changed_pixels": 5,
+   "changed_share_of_ink": 0.0011111111111111111,
+   "rings": 55,
+   "components": 36,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "original": {
+   "rings": 55,
+   "components": 35,
+   "contacts": 1,
+   "pinches": 2,
+   "ink_pixels": 4500
+  }
+ },
+ {
+  "id": "plunger_end_view",
+  "merge": {
+   "changed_pixels": 4,
+   "changed_share_of_ink": 0.00021955101816784674,
+   "rings": 34,
+   "components": 19,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 2.0155644370746373
+  },
+  "split": {
+   "changed_pixels": 4,
+   "changed_share_of_ink": 0.00021955101816784674,
+   "rings": 35,
+   "components": 20,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "original": {
+   "rings": 36,
+   "components": 20,
+   "contacts": 2,
+   "pinches": 0,
+   "ink_pixels": 18219
+  }
+ },
+ {
+  "id": "plunger_section",
+  "merge": {
+   "changed_pixels": 3,
+   "changed_share_of_ink": 4.6936604293134737e-05,
+   "rings": 429,
+   "components": 47,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "split": {
+   "changed_pixels": 3,
+   "changed_share_of_ink": 4.6936604293134737e-05,
+   "rings": 430,
+   "components": 49,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "original": {
+   "rings": 430,
+   "components": 49,
+   "contacts": 2,
+   "pinches": 1,
+   "ink_pixels": 63916
+  }
+ },
+ {
+  "id": "cylinder_head",
+  "merge": {
+   "changed_pixels": 51,
+   "changed_share_of_ink": 0.00466434973477227,
+   "rings": 63,
+   "components": 15,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "split": {
+   "changed_pixels": 51,
+   "changed_share_of_ink": 0.00466434973477227,
+   "rings": 76,
+   "components": 44,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 2.0155644370746373
+  },
+  "original": {
+   "rings": 82,
+   "components": 50,
+   "contacts": 39,
+   "pinches": 7,
+   "ink_pixels": 10934
+  }
+ },
+ {
+  "id": "cylinder_head_section",
+  "merge": {
+   "changed_pixels": 186,
+   "changed_share_of_ink": 0.03567318757192175,
+   "rings": 115,
+   "components": 2,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 2.5
+  },
+  "split": {
+   "changed_pixels": 172,
+   "changed_share_of_ink": 0.03298810893747603,
+   "rings": 96,
+   "components": 24,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 2.8284271247461903
+  },
+  "original": {
+   "rings": 194,
+   "components": 121,
+   "contacts": 138,
+   "pinches": 20,
+   "ink_pixels": 5214
+  }
+ },
+ {
+  "id": "valve_port_face",
+  "merge": {
+   "changed_pixels": 1,
+   "changed_share_of_ink": 7.236937328122738e-05,
+   "rings": 70,
+   "components": 11,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "split": {
+   "changed_pixels": 1,
+   "changed_share_of_ink": 7.236937328122738e-05,
+   "rings": 69,
+   "components": 11,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "original": {
+   "rings": 69,
+   "components": 11,
+   "contacts": 0,
+   "pinches": 1,
+   "ink_pixels": 13818
+  }
+ },
+ {
+  "id": "bolted_flange",
+  "merge": {
+   "changed_pixels": 13,
+   "changed_share_of_ink": 0.0020850040096230954,
+   "rings": 57,
+   "components": 6,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "split": {
+   "changed_pixels": 13,
+   "changed_share_of_ink": 0.0020850040096230954,
+   "rings": 48,
+   "components": 6,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.118033988749895
+  },
+  "original": {
+   "rings": 53,
+   "components": 10,
+   "contacts": 5,
+   "pinches": 4,
+   "ink_pixels": 6235
+  }
+ },
+ {
+  "id": "small_flange",
+  "merge": {
+   "changed_pixels": 0,
+   "changed_share_of_ink": 0.0,
+   "rings": 13,
+   "components": 3,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 0.0
+  },
+  "split": {
+   "changed_pixels": 0,
+   "changed_share_of_ink": 0.0,
+   "rings": 13,
+   "components": 3,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 0.0
+  },
+  "original": {
+   "rings": 13,
+   "components": 3,
+   "contacts": 0,
+   "pinches": 0,
+   "ink_pixels": 1605
+  }
+ },
+ {
+  "id": "gland",
+  "merge": {
+   "changed_pixels": 0,
+   "changed_share_of_ink": 0.0,
+   "rings": 13,
+   "components": 6,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 0.0
+  },
+  "split": {
+   "changed_pixels": 0,
+   "changed_share_of_ink": 0.0,
+   "rings": 13,
+   "components": 6,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 0.0
+  },
+  "original": {
+   "rings": 13,
+   "components": 6,
+   "contacts": 0,
+   "pinches": 0,
+   "ink_pixels": 1869
+  }
+ },
+ {
+  "id": "steam_cylinder_end",
+  "merge": {
+   "changed_pixels": 723,
+   "changed_share_of_ink": 0.04637290744660381,
+   "rings": 331,
+   "components": 53,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 3.605551275463989
+  },
+  "split": {
+   "changed_pixels": 726,
+   "changed_share_of_ink": 0.04656532614970175,
+   "rings": 251,
+   "components": 142,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 3.605551275463989
+  },
+  "original": {
+   "rings": 492,
+   "components": 370,
+   "contacts": 384,
+   "pinches": 165,
+   "ink_pixels": 15591
+  }
+ },
+ {
+  "id": "crank_and_eccentric_1",
+  "merge": {
+   "changed_pixels": 6,
+   "changed_share_of_ink": 0.0005484962062345736,
+   "rings": 71,
+   "components": 45,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.4142135623730951
+  },
+  "split": {
+   "changed_pixels": 6,
+   "changed_share_of_ink": 0.0005484962062345736,
+   "rings": 68,
+   "components": 46,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 1.0
+  },
+  "original": {
+   "rings": 68,
+   "components": 46,
+   "contacts": 1,
+   "pinches": 5,
+   "ink_pixels": 10939
+  }
+ },
+ {
+  "id": "crank_and_eccentric_2",
+  "merge": {
+   "changed_pixels": 0,
+   "changed_share_of_ink": 0.0,
+   "rings": 31,
+   "components": 20,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 0.0
+  },
+  "split": {
+   "changed_pixels": 0,
+   "changed_share_of_ink": 0.0,
+   "rings": 31,
+   "components": 20,
+   "contacts": 0,
+   "pinches": 0,
+   "hausdorff_to_original": 0.0
+  },
+  "original": {
+   "rings": 31,
+   "components": 20,
+   "contacts": 0,
+   "pinches": 0,
+   "ink_pixels": 9501
+  }
+ }
+]

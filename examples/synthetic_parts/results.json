@@ -1,0 +1,2452 @@
+{
+ "records": [
+  {
+   "part": "flange",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    208,
+    208
+   ],
+   "rings": 8,
+   "pixel_edges": 920,
+   "design_primitives": 16,
+   "pieces": 27,
+   "arcs": 22,
+   "lower_bound": 27,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.958441869767346,
+   "design_deviation_px": 0.40172118512334826,
+   "design_deviation_mm": 0.20086059256167413,
+   "circles": [
+    {
+     "radius_px": 96.0,
+     "pieces": 6,
+     "arcs": 6,
+     "max_radius_error": 0.02768193381834812,
+     "max_centre_offset_px": 2.6663693041253653
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.002018135004212418,
+     "max_centre_offset_px": 0.08317837187079943
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0075067451439704055,
+     "max_centre_offset_px": 0.1358015544373909
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.008805723027229284,
+     "max_centre_offset_px": 0.1322445702693321
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.008805723027229284,
+     "max_centre_offset_px": 0.13224457026933148
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0075067451439704055,
+     "max_centre_offset_px": 0.13580155443737668
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.8988263067816362,
+     "max_centre_offset_px": 9.388383778001044
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.8988263067816362,
+     "max_centre_offset_px": 9.388383778001025
+    }
+   ],
+   "search_seconds": 52.74568290000025
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    208,
+    208
+   ],
+   "rings": 8,
+   "pixel_edges": 920,
+   "design_primitives": 16,
+   "pieces": 24,
+   "arcs": 22,
+   "lower_bound": 24,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9586690498959745,
+   "design_deviation_px": 0.40172118512334826,
+   "design_deviation_mm": 0.20086059256167413,
+   "circles": [
+    {
+     "radius_px": 96.0,
+     "pieces": 6,
+     "arcs": 6,
+     "max_radius_error": 0.02768193381834812,
+     "max_centre_offset_px": 2.6663693041253653
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0006264689776633858,
+     "max_centre_offset_px": 0.07299773921848283
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.006241844864108259,
+     "max_centre_offset_px": 0.04759238964773406
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.008805723027229284,
+     "max_centre_offset_px": 0.1322445702693321
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.008805723027229284,
+     "max_centre_offset_px": 0.13224457026933148
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.006241844864108259,
+     "max_centre_offset_px": 0.047592389647740416
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.8988263067816362,
+     "max_centre_offset_px": 9.388383778001044
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.8988263067816362,
+     "max_centre_offset_px": 9.388383778001025
+    }
+   ],
+   "search_seconds": 55.71345830000064
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    208,
+    208
+   ],
+   "rings": 8,
+   "pixel_edges": 920,
+   "design_primitives": 16,
+   "pieces": 24,
+   "arcs": 17,
+   "lower_bound": 24,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9312246056748361,
+   "design_deviation_px": 1.0330398439944615,
+   "design_deviation_mm": 0.5165199219972307,
+   "circles": [
+    {
+     "radius_px": 96.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.011185241394880455,
+     "max_centre_offset_px": 1.067260125742714
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.990339576921465
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.03551403554974932,
+     "max_centre_offset_px": 1.154174081199726
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.011349379354955502,
+     "max_centre_offset_px": 0.8987739767590474
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.011349379354955502,
+     "max_centre_offset_px": 0.8987739767590618
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.03551403554974932,
+     "max_centre_offset_px": 1.154174081199742
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.010921402926467039,
+     "max_centre_offset_px": 0.8821236660858233
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.010921402926467039,
+     "max_centre_offset_px": 0.8821236660857965
+    }
+   ],
+   "search_seconds": 28.484614100001636
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    208,
+    208
+   ],
+   "rings": 8,
+   "pixel_edges": 920,
+   "design_primitives": 16,
+   "pieces": 18,
+   "arcs": 17,
+   "lower_bound": 17,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9328076954319717,
+   "design_deviation_px": 1.0330398439944615,
+   "design_deviation_mm": 0.5165199219972307,
+   "circles": [
+    {
+     "radius_px": 96.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.011185241394880455,
+     "max_centre_offset_px": 1.067260125742714
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.990339576921465
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.021562807514206563,
+     "max_centre_offset_px": 1.154174081199726
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.04453269687297059,
+     "max_centre_offset_px": 1.285897980527527
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.04453269687297059,
+     "max_centre_offset_px": 1.2858979805275415
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.021562807514206563,
+     "max_centre_offset_px": 1.154174081199742
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.04169490104456593,
+     "max_centre_offset_px": 1.3053227852189915
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.04169490104456593,
+     "max_centre_offset_px": 1.3053227852189588
+    }
+   ],
+   "search_seconds": 25.70821419999993
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    416,
+    416
+   ],
+   "rings": 8,
+   "pixel_edges": 1824,
+   "design_primitives": 16,
+   "pieces": 54,
+   "arcs": 48,
+   "lower_bound": 54,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9726479428269469,
+   "design_deviation_px": 0.6599913150460562,
+   "design_deviation_mm": 0.16499782876151406,
+   "circles": [
+    {
+     "radius_px": 192.0,
+     "pieces": 16,
+     "arcs": 12,
+     "max_radius_error": 0.6772300132438893,
+     "max_centre_offset_px": 253.82011651034242
+    },
+    {
+     "radius_px": 80.0,
+     "pieces": 12,
+     "arcs": 12,
+     "max_radius_error": 1.001220661923546,
+     "max_centre_offset_px": 240.01949156083163
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0005299263710234925,
+     "max_centre_offset_px": 0.029017032711849074
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.28579961247130525,
+     "max_centre_offset_px": 5.777873484549464
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.28579961247130525,
+     "max_centre_offset_px": 5.777873484549522
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0005299263710234925,
+     "max_centre_offset_px": 0.02901703271182545
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.28579961247130525,
+     "max_centre_offset_px": 5.777873484549481
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.28579961247130525,
+     "max_centre_offset_px": 5.777873484549493
+    }
+   ],
+   "search_seconds": 100.1391183000087
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    416,
+    416
+   ],
+   "rings": 8,
+   "pixel_edges": 1824,
+   "design_primitives": 16,
+   "pieces": 52,
+   "arcs": 48,
+   "lower_bound": 52,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9726479428269469,
+   "design_deviation_px": 0.6599913150460562,
+   "design_deviation_mm": 0.16499782876151406,
+   "circles": [
+    {
+     "radius_px": 192.0,
+     "pieces": 16,
+     "arcs": 12,
+     "max_radius_error": 0.6772300132438893,
+     "max_centre_offset_px": 253.82011651034242
+    },
+    {
+     "radius_px": 80.0,
+     "pieces": 12,
+     "arcs": 12,
+     "max_radius_error": 1.001220661923546,
+     "max_centre_offset_px": 240.01949156083163
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 9.293273382837697e-07,
+     "max_centre_offset_px": 0.027266503553846633
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.28579961247130525,
+     "max_centre_offset_px": 5.777873484549464
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.28579961247130525,
+     "max_centre_offset_px": 5.777873484549522
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 9.293273382837697e-07,
+     "max_centre_offset_px": 0.02726650355386937
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.28579961247130525,
+     "max_centre_offset_px": 5.777873484549481
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.28579961247130525,
+     "max_centre_offset_px": 5.777873484549493
+    }
+   ],
+   "search_seconds": 99.60984190000454
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    416,
+    416
+   ],
+   "rings": 8,
+   "pixel_edges": 1824,
+   "design_primitives": 16,
+   "pieces": 27,
+   "arcs": 21,
+   "lower_bound": 27,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9502079103317729,
+   "design_deviation_px": 1.0442662814593615,
+   "design_deviation_mm": 0.2610665703648404,
+   "circles": [
+    {
+     "radius_px": 192.0,
+     "pieces": 6,
+     "arcs": 6,
+     "max_radius_error": 0.019278962161523545,
+     "max_centre_offset_px": 3.724294296052912
+    },
+    {
+     "radius_px": 80.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.005286919670055035,
+     "max_centre_offset_px": 0.8741123929331469
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0017565915585791459,
+     "max_centre_offset_px": 1.0553068666694858
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.007128959341191887,
+     "max_centre_offset_px": 0.860294048727511
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.007128959341191887,
+     "max_centre_offset_px": 0.8602940487274934
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0017565915585791459,
+     "max_centre_offset_px": 1.055306866669479
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.022504519414046343,
+     "max_centre_offset_px": 1.167670456977617
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.022504519414046343,
+     "max_centre_offset_px": 1.1676704569775311
+    }
+   ],
+   "search_seconds": 15.965877300011925
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    416,
+    416
+   ],
+   "rings": 8,
+   "pixel_edges": 1824,
+   "design_primitives": 16,
+   "pieces": 23,
+   "arcs": 21,
+   "lower_bound": 21,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9502079103317729,
+   "design_deviation_px": 1.0442662814593615,
+   "design_deviation_mm": 0.2610665703648404,
+   "circles": [
+    {
+     "radius_px": 192.0,
+     "pieces": 6,
+     "arcs": 6,
+     "max_radius_error": 0.019278962161523545,
+     "max_centre_offset_px": 3.724294296052912
+    },
+    {
+     "radius_px": 80.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.005286919670055035,
+     "max_centre_offset_px": 0.8741123929331469
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0017565915585791459,
+     "max_centre_offset_px": 1.0553068666694858
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.03720933807642979,
+     "max_centre_offset_px": 1.6371147825452965
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.03720933807642979,
+     "max_centre_offset_px": 1.6371147825453232
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0017565915585791459,
+     "max_centre_offset_px": 1.055306866669479
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.02187082827556832,
+     "max_centre_offset_px": 1.3850793398313155
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.02187082827556832,
+     "max_centre_offset_px": 1.385079339831281
+    }
+   ],
+   "search_seconds": 24.01812130000326
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    832,
+    832
+   ],
+   "rings": 8,
+   "pixel_edges": 3672,
+   "design_primitives": 16,
+   "pieces": 146,
+   "arcs": 142,
+   "lower_bound": 146,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9655110605221433,
+   "design_deviation_px": 0.6698662929658231,
+   "design_deviation_mm": 0.08373328662072789,
+   "circles": [
+    {
+     "radius_px": 384.0,
+     "pieces": 56,
+     "arcs": 56,
+     "max_radius_error": 1.5015019027594425,
+     "max_centre_offset_px": 826.2434993358717
+    },
+    {
+     "radius_px": 160.0,
+     "pieces": 32,
+     "arcs": 32,
+     "max_radius_error": 0.9602674948693475,
+     "max_centre_offset_px": 455.2119025423966
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.002018135004212418,
+     "max_centre_offset_px": 0.08317837187079961
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 13,
+     "arcs": 12,
+     "max_radius_error": 0.9064665881619964,
+     "max_centre_offset_px": 36.54710406268374
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 13,
+     "arcs": 12,
+     "max_radius_error": 0.9064665881619964,
+     "max_centre_offset_px": 36.5471040626838
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.002018135004212418,
+     "max_centre_offset_px": 0.08317837187074259
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 13,
+     "arcs": 13,
+     "max_radius_error": 0.9331826217189582,
+     "max_centre_offset_px": 70.3431063752191
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 13,
+     "arcs": 13,
+     "max_radius_error": 0.9331826217189582,
+     "max_centre_offset_px": 70.34310637521914
+    }
+   ],
+   "search_seconds": 398.48095620000095
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    832,
+    832
+   ],
+   "rings": 8,
+   "pixel_edges": 3672,
+   "design_primitives": 16,
+   "pieces": 144,
+   "arcs": 142,
+   "lower_bound": 144,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9657382406507817,
+   "design_deviation_px": 0.6698662929658231,
+   "design_deviation_mm": 0.08373328662072789,
+   "circles": [
+    {
+     "radius_px": 384.0,
+     "pieces": 56,
+     "arcs": 56,
+     "max_radius_error": 1.5015019027594425,
+     "max_centre_offset_px": 826.2434993358717
+    },
+    {
+     "radius_px": 160.0,
+     "pieces": 32,
+     "arcs": 32,
+     "max_radius_error": 0.9602674948693475,
+     "max_centre_offset_px": 455.2119025423966
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0006264689776633858,
+     "max_centre_offset_px": 0.07299773921849988
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 13,
+     "arcs": 12,
+     "max_radius_error": 0.9064665881619964,
+     "max_centre_offset_px": 36.54710406268374
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 13,
+     "arcs": 12,
+     "max_radius_error": 0.9064665881619964,
+     "max_centre_offset_px": 36.5471040626838
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0006264689776633858,
+     "max_centre_offset_px": 0.07299773921855526
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 13,
+     "arcs": 13,
+     "max_radius_error": 0.9331826217189582,
+     "max_centre_offset_px": 70.3431063752191
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 13,
+     "arcs": 13,
+     "max_radius_error": 0.9331826217189582,
+     "max_centre_offset_px": 70.34310637521914
+    }
+   ],
+   "search_seconds": 386.5501138999971
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    832,
+    832
+   ],
+   "rings": 8,
+   "pixel_edges": 3672,
+   "design_primitives": 16,
+   "pieces": 35,
+   "arcs": 29,
+   "lower_bound": 35,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9159215290528602,
+   "design_deviation_px": 1.0015702126618031,
+   "design_deviation_mm": 0.1251962765827254,
+   "circles": [
+    {
+     "radius_px": 384.0,
+     "pieces": 12,
+     "arcs": 12,
+     "max_radius_error": 0.027231009452019766,
+     "max_centre_offset_px": 10.633514881674202
+    },
+    {
+     "radius_px": 160.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.016710955100202086,
+     "max_centre_offset_px": 2.6512655042288324
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.990339576921467
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0033641104272957635,
+     "max_centre_offset_px": 0.9959986244532444
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0033641104272957635,
+     "max_centre_offset_px": 0.9959986244533117
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.9903395769215304
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.003393242022232812,
+     "max_centre_offset_px": 0.9941968373973591
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.003393242022232812,
+     "max_centre_offset_px": 0.9941968373972759
+    }
+   ],
+   "search_seconds": 341.22640330001013
+  },
+  {
+   "part": "flange",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    832,
+    832
+   ],
+   "rings": 8,
+   "pixel_edges": 3672,
+   "design_primitives": 16,
+   "pieces": 35,
+   "arcs": 29,
+   "lower_bound": 29,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9159215290528602,
+   "design_deviation_px": 1.0015702126618031,
+   "design_deviation_mm": 0.1251962765827254,
+   "circles": [
+    {
+     "radius_px": 384.0,
+     "pieces": 12,
+     "arcs": 12,
+     "max_radius_error": 0.027231009452019766,
+     "max_centre_offset_px": 10.633514881674202
+    },
+    {
+     "radius_px": 160.0,
+     "pieces": 5,
+     "arcs": 5,
+     "max_radius_error": 0.016710955100202086,
+     "max_centre_offset_px": 2.6512655042288324
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.990339576921467
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0033641104272957635,
+     "max_centre_offset_px": 0.9959986244532444
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0033641104272957635,
+     "max_centre_offset_px": 0.9959986244533117
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.9903395769215304
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.003393242022232812,
+     "max_centre_offset_px": 0.9941968373973591
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.003393242022232812,
+     "max_centre_offset_px": 0.9941968373972759
+    }
+   ],
+   "search_seconds": 96.0589323000022
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    168,
+    248
+   ],
+   "rings": 4,
+   "pixel_edges": 288,
+   "design_primitives": 16,
+   "pieces": 18,
+   "arcs": 10,
+   "lower_bound": 18,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9602679826766722,
+   "design_deviation_px": 0.4931150854739159,
+   "design_deviation_mm": 0.24655754273695796,
+   "circles": [
+    {
+     "radius_px": 16.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.009734388874077737,
+     "max_centre_offset_px": 0.09228740726053457
+    },
+    {
+     "radius_px": 16.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.009734388874077737,
+     "max_centre_offset_px": 0.0922874072605404
+    }
+   ],
+   "search_seconds": 4.685535500000697
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    168,
+    248
+   ],
+   "rings": 4,
+   "pixel_edges": 288,
+   "design_primitives": 16,
+   "pieces": 16,
+   "arcs": 10,
+   "lower_bound": 16,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9572288335901663,
+   "design_deviation_px": 0.4931150854739159,
+   "design_deviation_mm": 0.24655754273695796,
+   "circles": [
+    {
+     "radius_px": 16.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.009734388874077737,
+     "max_centre_offset_px": 0.09091333882501561
+    },
+    {
+     "radius_px": 16.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.009734388874077737,
+     "max_centre_offset_px": 0.09091333882501826
+    }
+   ],
+   "search_seconds": 4.809029099997133
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    168,
+    248
+   ],
+   "rings": 4,
+   "pixel_edges": 288,
+   "design_primitives": 16,
+   "pieces": 18,
+   "arcs": 14,
+   "lower_bound": 18,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9537132117805156,
+   "design_deviation_px": 1.637901840663591,
+   "design_deviation_mm": 0.8189509203317955,
+   "circles": [
+    {
+     "radius_px": 16.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0165828106053314,
+     "max_centre_offset_px": 1.0783119593721473
+    },
+    {
+     "radius_px": 16.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0165828106053314,
+     "max_centre_offset_px": 1.0783119593721573
+    }
+   ],
+   "search_seconds": 8.302563500008546
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    168,
+    248
+   ],
+   "rings": 4,
+   "pixel_edges": 288,
+   "design_primitives": 16,
+   "pieces": 16,
+   "arcs": 14,
+   "lower_bound": 16,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9541455763993902,
+   "design_deviation_px": 1.637901840663591,
+   "design_deviation_mm": 0.8189509203317955,
+   "circles": [
+    {
+     "radius_px": 16.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.031276519092805266,
+     "max_centre_offset_px": 1.434018371621259
+    },
+    {
+     "radius_px": 16.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.031276519092805266,
+     "max_centre_offset_px": 1.434018371621259
+    }
+   ],
+   "search_seconds": 7.135838799993508
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    336,
+    496
+   ],
+   "rings": 4,
+   "pixel_edges": 560,
+   "design_primitives": 16,
+   "pieces": 22,
+   "arcs": 14,
+   "lower_bound": 22,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9607993463883026,
+   "design_deviation_px": 0.49550307367374113,
+   "design_deviation_mm": 0.12387576841843528,
+   "circles": [
+    {
+     "radius_px": 32.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0010985894375414862,
+     "max_centre_offset_px": 0.03386786687973866
+    },
+    {
+     "radius_px": 32.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0010985894375414862,
+     "max_centre_offset_px": 0.033867866879726906
+    }
+   ],
+   "search_seconds": 13.102527399998507
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    336,
+    496
+   ],
+   "rings": 4,
+   "pixel_edges": 560,
+   "design_primitives": 16,
+   "pieces": 20,
+   "arcs": 14,
+   "lower_bound": 20,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9607993463882978,
+   "design_deviation_px": 0.49550307367374113,
+   "design_deviation_mm": 0.12387576841843528,
+   "circles": [
+    {
+     "radius_px": 32.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0010985894375414862,
+     "max_centre_offset_px": 0.033867866879750415
+    },
+    {
+     "radius_px": 32.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0010985894375414862,
+     "max_centre_offset_px": 0.033867866879750415
+    }
+   ],
+   "search_seconds": 11.32439369999338
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    336,
+    496
+   ],
+   "rings": 4,
+   "pixel_edges": 560,
+   "design_primitives": 16,
+   "pieces": 18,
+   "arcs": 12,
+   "lower_bound": 18,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.949606110952201,
+   "design_deviation_px": 1.6444619176884119,
+   "design_deviation_mm": 0.41111547942210297,
+   "circles": [
+    {
+     "radius_px": 32.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012510220455377308,
+     "max_centre_offset_px": 1.0653298354911522
+    },
+    {
+     "radius_px": 32.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012510220455377308,
+     "max_centre_offset_px": 1.0653298354911522
+    }
+   ],
+   "search_seconds": 17.43984819999605
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    336,
+    496
+   ],
+   "rings": 4,
+   "pixel_edges": 560,
+   "design_primitives": 16,
+   "pieces": 18,
+   "arcs": 12,
+   "lower_bound": 16,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.949606110952201,
+   "design_deviation_px": 1.6444619176884119,
+   "design_deviation_mm": 0.41111547942210297,
+   "circles": [
+    {
+     "radius_px": 32.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012510220455377308,
+     "max_centre_offset_px": 1.0653298354911522
+    },
+    {
+     "radius_px": 32.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012510220455377308,
+     "max_centre_offset_px": 1.0653298354911522
+    }
+   ],
+   "search_seconds": 16.86472800000047
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    672,
+    992
+   ],
+   "rings": 4,
+   "pixel_edges": 1128,
+   "design_primitives": 16,
+   "pieces": 18,
+   "arcs": 10,
+   "lower_bound": 18,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9595960611949035,
+   "design_deviation_px": 0.49790507894964686,
+   "design_deviation_mm": 0.06223813486870586,
+   "circles": [
+    {
+     "radius_px": 64.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0007040028500522322,
+     "max_centre_offset_px": 0.011187213530209475
+    },
+    {
+     "radius_px": 64.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0007040028500522322,
+     "max_centre_offset_px": 0.011187213530227048
+    }
+   ],
+   "search_seconds": 32.69853400001011
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    672,
+    992
+   ],
+   "rings": 4,
+   "pixel_edges": 1128,
+   "design_primitives": 16,
+   "pieces": 16,
+   "arcs": 10,
+   "lower_bound": 16,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9595960611949035,
+   "design_deviation_px": 0.49790507894964686,
+   "design_deviation_mm": 0.06223813486870586,
+   "circles": [
+    {
+     "radius_px": 64.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0012510035754713655,
+     "max_centre_offset_px": 0.0680556463486583
+    },
+    {
+     "radius_px": 64.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0012510035754713655,
+     "max_centre_offset_px": 0.0680556463486583
+    }
+   ],
+   "search_seconds": 31.969834899995476
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    672,
+    992
+   ],
+   "rings": 4,
+   "pixel_edges": 1128,
+   "design_primitives": 16,
+   "pieces": 18,
+   "arcs": 12,
+   "lower_bound": 18,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9437923386302252,
+   "design_deviation_px": 1.6363261641316844,
+   "design_deviation_mm": 0.20454077051646055,
+   "circles": [
+    {
+     "radius_px": 64.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.007864859515420264,
+     "max_centre_offset_px": 0.8260093150640583
+    },
+    {
+     "radius_px": 64.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.007864859515420264,
+     "max_centre_offset_px": 0.8260093150640654
+    }
+   ],
+   "search_seconds": 46.06469040000229
+  },
+  {
+   "part": "plate",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    672,
+    992
+   ],
+   "rings": 4,
+   "pixel_edges": 1128,
+   "design_primitives": 16,
+   "pieces": 16,
+   "arcs": 12,
+   "lower_bound": 16,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9437923386302252,
+   "design_deviation_px": 1.6363261641316844,
+   "design_deviation_mm": 0.20454077051646055,
+   "circles": [
+    {
+     "radius_px": 64.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.007864859515420264,
+     "max_centre_offset_px": 0.8260093150640583
+    },
+    {
+     "radius_px": 64.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.007864859515420264,
+     "max_centre_offset_px": 0.8260093150640654
+    }
+   ],
+   "search_seconds": 45.71079080000345
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    176,
+    196
+   ],
+   "rings": 3,
+   "pixel_edges": 116,
+   "design_primitives": 11,
+   "pieces": 13,
+   "arcs": 5,
+   "lower_bound": 13,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9592708081467155,
+   "design_deviation_px": 0.5,
+   "design_deviation_mm": 0.25,
+   "circles": [
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0075067451439704055,
+     "max_centre_offset_px": 0.13580155443740508
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0075067451439704055,
+     "max_centre_offset_px": 0.1358015544373909
+    }
+   ],
+   "search_seconds": 1.744094399997266
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    176,
+    196
+   ],
+   "rings": 3,
+   "pixel_edges": 116,
+   "design_primitives": 11,
+   "pieces": 11,
+   "arcs": 5,
+   "lower_bound": 11,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9595274260411147,
+   "design_deviation_px": 0.5,
+   "design_deviation_mm": 0.25,
+   "circles": [
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.006241844864108259,
+     "max_centre_offset_px": 0.047592389647727704
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.006241844864108259,
+     "max_centre_offset_px": 0.04759238964773723
+    }
+   ],
+   "search_seconds": 1.744045899991761
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    176,
+    196
+   ],
+   "rings": 3,
+   "pixel_edges": 116,
+   "design_primitives": 11,
+   "pieces": 13,
+   "arcs": 6,
+   "lower_bound": 13,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9566114052036514,
+   "design_deviation_px": 1.649747636859673,
+   "design_deviation_mm": 0.8248738184298365,
+   "circles": [
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.03551403554974932,
+     "max_centre_offset_px": 1.1541740811997308
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.03551403554974932,
+     "max_centre_offset_px": 1.1541740811997199
+    }
+   ],
+   "search_seconds": 2.2904865000018617
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    176,
+    196
+   ],
+   "rings": 3,
+   "pixel_edges": 116,
+   "design_primitives": 11,
+   "pieces": 11,
+   "arcs": 6,
+   "lower_bound": 11,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9566114052036514,
+   "design_deviation_px": 1.649747636859673,
+   "design_deviation_mm": 0.8248738184298365,
+   "circles": [
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.021562807514206563,
+     "max_centre_offset_px": 1.1541740811997308
+    },
+    {
+     "radius_px": 10.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.021562807514206563,
+     "max_centre_offset_px": 1.1541740811997199
+    }
+   ],
+   "search_seconds": 2.7856979000061983
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    352,
+    392
+   ],
+   "rings": 3,
+   "pixel_edges": 236,
+   "design_primitives": 11,
+   "pieces": 13,
+   "arcs": 5,
+   "lower_bound": 13,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.955311973538063,
+   "design_deviation_px": 0.5,
+   "design_deviation_mm": 0.125,
+   "circles": [
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0005299263710234925,
+     "max_centre_offset_px": 0.02901703271185474
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0005299263710234925,
+     "max_centre_offset_px": 0.029017032711849074
+    }
+   ],
+   "search_seconds": 3.498028699992574
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    352,
+    392
+   ],
+   "rings": 3,
+   "pixel_edges": 236,
+   "design_primitives": 11,
+   "pieces": 11,
+   "arcs": 5,
+   "lower_bound": 11,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.953188094492197,
+   "design_deviation_px": 0.5,
+   "design_deviation_mm": 0.125,
+   "circles": [
+    {
+     "radius_px": 20.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 9.293273382837697e-07,
+     "max_centre_offset_px": 0.027266503553846633
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 9.293273382837697e-07,
+     "max_centre_offset_px": 0.027266503553846633
+    }
+   ],
+   "search_seconds": 3.577218799997354
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    352,
+    392
+   ],
+   "rings": 3,
+   "pixel_edges": 236,
+   "design_primitives": 11,
+   "pieces": 13,
+   "arcs": 6,
+   "lower_bound": 13,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.949028016508124,
+   "design_deviation_px": 1.61869631796461,
+   "design_deviation_mm": 0.4046740794911525,
+   "circles": [
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0017565915585791459,
+     "max_centre_offset_px": 1.055306866669479
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0017565915585791459,
+     "max_centre_offset_px": 1.0553068666694858
+    }
+   ],
+   "search_seconds": 5.302935699990485
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    352,
+    392
+   ],
+   "rings": 3,
+   "pixel_edges": 236,
+   "design_primitives": 11,
+   "pieces": 13,
+   "arcs": 6,
+   "lower_bound": 11,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.949028016508124,
+   "design_deviation_px": 1.61869631796461,
+   "design_deviation_mm": 0.4046740794911525,
+   "circles": [
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0017565915585791459,
+     "max_centre_offset_px": 1.055306866669479
+    },
+    {
+     "radius_px": 20.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0017565915585791459,
+     "max_centre_offset_px": 1.0553068666694858
+    }
+   ],
+   "search_seconds": 5.9232442999928026
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    704,
+    784
+   ],
+   "rings": 3,
+   "pixel_edges": 474,
+   "design_primitives": 11,
+   "pieces": 16,
+   "arcs": 8,
+   "lower_bound": 16,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9666295812329226,
+   "design_deviation_px": 0.6599913150460562,
+   "design_deviation_mm": 0.08249891438075703,
+   "circles": [
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.002018135004212418,
+     "max_centre_offset_px": 0.08317837187074259
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.002018135004212418,
+     "max_centre_offset_px": 0.08317837187079961
+    }
+   ],
+   "search_seconds": 13.843744600002537
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    704,
+    784
+   ],
+   "rings": 3,
+   "pixel_edges": 474,
+   "design_primitives": 11,
+   "pieces": 14,
+   "arcs": 8,
+   "lower_bound": 14,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9666295812329226,
+   "design_deviation_px": 0.6599913150460562,
+   "design_deviation_mm": 0.08249891438075703,
+   "circles": [
+    {
+     "radius_px": 40.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0006264689776633858,
+     "max_centre_offset_px": 0.07299773921849669
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0006264689776633858,
+     "max_centre_offset_px": 0.07299773921848603
+    }
+   ],
+   "search_seconds": 14.235674299998209
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    704,
+    784
+   ],
+   "rings": 3,
+   "pixel_edges": 474,
+   "design_primitives": 11,
+   "pieces": 13,
+   "arcs": 5,
+   "lower_bound": 13,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9396550569070208,
+   "design_deviation_px": 1.6449629117924656,
+   "design_deviation_mm": 0.2056203639740582,
+   "circles": [
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.9903395769214892
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.9903395769214428
+    }
+   ],
+   "search_seconds": 23.426572299998952
+  },
+  {
+   "part": "bracket",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    704,
+    784
+   ],
+   "rings": 3,
+   "pixel_edges": 474,
+   "design_primitives": 11,
+   "pieces": 13,
+   "arcs": 5,
+   "lower_bound": 11,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9396550569070208,
+   "design_deviation_px": 1.6449629117924656,
+   "design_deviation_mm": 0.2056203639740582,
+   "circles": [
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.9903395769214892
+    },
+    {
+     "radius_px": 40.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.0012245409795097473,
+     "max_centre_offset_px": 0.9903395769214428
+    }
+   ],
+   "search_seconds": 25.841398699994897
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    88,
+    248
+   ],
+   "rings": 4,
+   "pixel_edges": 384,
+   "design_primitives": 12,
+   "pieces": 14,
+   "arcs": 8,
+   "lower_bound": 14,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9574352950927321,
+   "design_deviation_px": 0.48444793346586484,
+   "design_deviation_mm": 0.24222396673293242,
+   "circles": [
+    {
+     "radius_px": 36.0,
+     "pieces": 1,
+     "arcs": 1,
+     "max_radius_error": 0.00034046836708216216,
+     "max_centre_offset_px": 0.05103342425886417
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 1,
+     "arcs": 1,
+     "max_radius_error": 0.00034046836708216216,
+     "max_centre_offset_px": 0.05103342425887837
+    },
+    {
+     "radius_px": 18.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.006554832088323279,
+     "max_centre_offset_px": 0.10701457898007861
+    },
+    {
+     "radius_px": 18.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.006554832088323279,
+     "max_centre_offset_px": 0.10701457898008196
+    }
+   ],
+   "search_seconds": 4.347514799999772
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    88,
+    248
+   ],
+   "rings": 4,
+   "pixel_edges": 384,
+   "design_primitives": 12,
+   "pieces": 12,
+   "arcs": 8,
+   "lower_bound": 12,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.9559200235025691,
+   "design_deviation_px": 0.48444793346586484,
+   "design_deviation_mm": 0.24222396673293242,
+   "circles": [
+    {
+     "radius_px": 36.0,
+     "pieces": 1,
+     "arcs": 1,
+     "max_radius_error": 0.00034046836708216216,
+     "max_centre_offset_px": 0.05103342425886417
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 1,
+     "arcs": 1,
+     "max_radius_error": 0.00034046836708216216,
+     "max_centre_offset_px": 0.05103342425887837
+    },
+    {
+     "radius_px": 18.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0015457400118388006,
+     "max_centre_offset_px": 0.04912906287748064
+    },
+    {
+     "radius_px": 18.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.0015457400118388006,
+     "max_centre_offset_px": 0.049129062877483004
+    }
+   ],
+   "search_seconds": 4.424874599993927
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    88,
+    248
+   ],
+   "rings": 4,
+   "pixel_edges": 384,
+   "design_primitives": 12,
+   "pieces": 14,
+   "arcs": 12,
+   "lower_bound": 14,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9365201537046055,
+   "design_deviation_px": 1.6253950644896316,
+   "design_deviation_mm": 0.8126975322448158,
+   "circles": [
+    {
+     "radius_px": 36.0,
+     "pieces": 0,
+     "arcs": 0,
+     "max_radius_error": null,
+     "max_centre_offset_px": null
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 0,
+     "arcs": 0,
+     "max_radius_error": null,
+     "max_centre_offset_px": null
+    },
+    {
+     "radius_px": 18.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.005705078177450041,
+     "max_centre_offset_px": 0.9330695691160769
+    },
+    {
+     "radius_px": 18.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.005705078177450041,
+     "max_centre_offset_px": 0.9330695691160806
+    }
+   ],
+   "search_seconds": 4.276294800001779
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 2.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    88,
+    248
+   ],
+   "rings": 4,
+   "pixel_edges": 384,
+   "design_primitives": 12,
+   "pieces": 12,
+   "arcs": 12,
+   "lower_bound": 12,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9221496898885253,
+   "design_deviation_px": 1.6253950644896316,
+   "design_deviation_mm": 0.8126975322448158,
+   "circles": [
+    {
+     "radius_px": 36.0,
+     "pieces": 0,
+     "arcs": 0,
+     "max_radius_error": null,
+     "max_centre_offset_px": null
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 0,
+     "arcs": 0,
+     "max_radius_error": null,
+     "max_centre_offset_px": null
+    },
+    {
+     "radius_px": 18.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.02982763498953922,
+     "max_centre_offset_px": 1.4679968427232868
+    },
+    {
+     "radius_px": 18.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.02982763498953922,
+     "max_centre_offset_px": 1.467996842723282
+    }
+   ],
+   "search_seconds": 4.651147900003707
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    176,
+    496
+   ],
+   "rings": 4,
+   "pixel_edges": 776,
+   "design_primitives": 12,
+   "pieces": 36,
+   "arcs": 32,
+   "lower_bound": 36,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.958201176729507,
+   "design_deviation_px": 0.5521211923643263,
+   "design_deviation_mm": 0.13803029809108158,
+   "circles": [
+    {
+     "radius_px": 72.0,
+     "pieces": 7,
+     "arcs": 7,
+     "max_radius_error": 0.5551567958830739,
+     "max_centre_offset_px": 40.04078062933844
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 7,
+     "arcs": 7,
+     "max_radius_error": 0.4363794304831339,
+     "max_centre_offset_px": 31.51039383189067
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 8,
+     "arcs": 8,
+     "max_radius_error": 0.039474277378134325,
+     "max_centre_offset_px": 1.4725445254573895
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 8,
+     "arcs": 8,
+     "max_radius_error": 0.039474277378134325,
+     "max_centre_offset_px": 1.4725445254573795
+    }
+   ],
+   "search_seconds": 61.62108920000901
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    176,
+    496
+   ],
+   "rings": 4,
+   "pixel_edges": 776,
+   "design_primitives": 12,
+   "pieces": 36,
+   "arcs": 32,
+   "lower_bound": 36,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.958201176729507,
+   "design_deviation_px": 0.5521211923643263,
+   "design_deviation_mm": 0.13803029809108158,
+   "circles": [
+    {
+     "radius_px": 72.0,
+     "pieces": 7,
+     "arcs": 7,
+     "max_radius_error": 0.5551567958830739,
+     "max_centre_offset_px": 40.04078062933844
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 7,
+     "arcs": 7,
+     "max_radius_error": 0.4363794304831339,
+     "max_centre_offset_px": 31.51039383189067
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 8,
+     "arcs": 8,
+     "max_radius_error": 0.039474277378134325,
+     "max_centre_offset_px": 1.4725445254573895
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 8,
+     "arcs": 8,
+     "max_radius_error": 0.039474277378134325,
+     "max_centre_offset_px": 1.4725445254573795
+    }
+   ],
+   "search_seconds": 61.71017200000642
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    176,
+    496
+   ],
+   "rings": 4,
+   "pixel_edges": 776,
+   "design_primitives": 12,
+   "pieces": 14,
+   "arcs": 10,
+   "lower_bound": 14,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9518713672062578,
+   "design_deviation_px": 1.5812756733465116,
+   "design_deviation_mm": 0.3953189183366279,
+   "circles": [
+    {
+     "radius_px": 72.0,
+     "pieces": 1,
+     "arcs": 1,
+     "max_radius_error": 0.004850982256451728,
+     "max_centre_offset_px": 0.4240763410059844
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 1,
+     "arcs": 1,
+     "max_radius_error": 0.004850982256451728,
+     "max_centre_offset_px": 0.42407634100597186
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.006870674027399677,
+     "max_centre_offset_px": 0.7559599921018689
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.006870674027399677,
+     "max_centre_offset_px": 0.7559599921018487
+    }
+   ],
+   "search_seconds": 18.344954600004712
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 4.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    176,
+    496
+   ],
+   "rings": 4,
+   "pixel_edges": 776,
+   "design_primitives": 12,
+   "pieces": 14,
+   "arcs": 10,
+   "lower_bound": 12,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.9518713672062578,
+   "design_deviation_px": 1.5812756733465116,
+   "design_deviation_mm": 0.3953189183366279,
+   "circles": [
+    {
+     "radius_px": 72.0,
+     "pieces": 1,
+     "arcs": 1,
+     "max_radius_error": 0.004850982256451728,
+     "max_centre_offset_px": 0.4240763410059844
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 1,
+     "arcs": 1,
+     "max_radius_error": 0.004850982256451728,
+     "max_centre_offset_px": 0.42407634100597186
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.006870674027399677,
+     "max_centre_offset_px": 0.7559599921018689
+    },
+    {
+     "radius_px": 36.0,
+     "pieces": 3,
+     "arcs": 2,
+     "max_radius_error": 0.006870674027399677,
+     "max_centre_offset_px": 0.7559599921018487
+    }
+   ],
+   "search_seconds": 19.556176800004323
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 1.0,
+   "two_pieces": false,
+   "image": [
+    352,
+    992
+   ],
+   "rings": 4,
+   "pixel_edges": 1544,
+   "design_primitives": 12,
+   "pieces": 36,
+   "arcs": 32,
+   "lower_bound": 36,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.955165457698849,
+   "design_deviation_px": 0.5521211923643311,
+   "design_deviation_mm": 0.06901514904554139,
+   "circles": [
+    {
+     "radius_px": 144.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.001969464663090411,
+     "max_centre_offset_px": 0.3120939386025725
+    },
+    {
+     "radius_px": 144.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.001969464663090411,
+     "max_centre_offset_px": 0.31209393860262935
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 12,
+     "arcs": 12,
+     "max_radius_error": 0.5551567958830739,
+     "max_centre_offset_px": 40.040780629338435
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 12,
+     "arcs": 12,
+     "max_radius_error": 0.5551567958830739,
+     "max_centre_offset_px": 40.04078062933847
+    }
+   ],
+   "search_seconds": 58.76245110000309
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 1.0,
+   "two_pieces": true,
+   "image": [
+    352,
+    992
+   ],
+   "rings": 4,
+   "pixel_edges": 1544,
+   "design_primitives": 12,
+   "pieces": 36,
+   "arcs": 32,
+   "lower_bound": 36,
+   "certificate_status": "proven",
+   "certified_upper_bound": 0.955165457698849,
+   "design_deviation_px": 0.5521211923643311,
+   "design_deviation_mm": 0.06901514904554139,
+   "circles": [
+    {
+     "radius_px": 144.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.001969464663090411,
+     "max_centre_offset_px": 0.3120939386025725
+    },
+    {
+     "radius_px": 144.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.001969464663090411,
+     "max_centre_offset_px": 0.31209393860262935
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 12,
+     "arcs": 12,
+     "max_radius_error": 0.5551567958830739,
+     "max_centre_offset_px": 40.040780629338435
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 12,
+     "arcs": 12,
+     "max_radius_error": 0.5551567958830739,
+     "max_centre_offset_px": 40.04078062933847
+    }
+   ],
+   "search_seconds": 57.39418000000296
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 2.0,
+   "two_pieces": false,
+   "image": [
+    352,
+    992
+   ],
+   "rings": 4,
+   "pixel_edges": 1544,
+   "design_primitives": 12,
+   "pieces": 18,
+   "arcs": 16,
+   "lower_bound": 18,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.954768227058618,
+   "design_deviation_px": 1.6486548567485448,
+   "design_deviation_mm": 0.2060818570935681,
+   "circles": [
+    {
+     "radius_px": 144.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.004574894715842209,
+     "max_centre_offset_px": 0.6571641845060797
+    },
+    {
+     "radius_px": 144.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.004574894715842209,
+     "max_centre_offset_px": 0.6571641845060664
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.023122934900583775,
+     "max_centre_offset_px": 2.450717664227118
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.023122934900583775,
+     "max_centre_offset_px": 2.4507176642270636
+    }
+   ],
+   "search_seconds": 8.135245500001474
+  },
+  {
+   "part": "link",
+   "scale_px_per_mm": 8.0,
+   "epsilon": 2.0,
+   "two_pieces": true,
+   "image": [
+    352,
+    992
+   ],
+   "rings": 4,
+   "pixel_edges": 1544,
+   "design_primitives": 12,
+   "pieces": 18,
+   "arcs": 16,
+   "lower_bound": 18,
+   "certificate_status": "proven",
+   "certified_upper_bound": 1.954768227058618,
+   "design_deviation_px": 1.6486548567485448,
+   "design_deviation_mm": 0.2060818570935681,
+   "circles": [
+    {
+     "radius_px": 144.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.004574894715842209,
+     "max_centre_offset_px": 0.6571641845060797
+    },
+    {
+     "radius_px": 144.0,
+     "pieces": 2,
+     "arcs": 2,
+     "max_radius_error": 0.004574894715842209,
+     "max_centre_offset_px": 0.6571641845060664
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.023122934900583775,
+     "max_centre_offset_px": 2.450717664227118
+    },
+    {
+     "radius_px": 72.0,
+     "pieces": 3,
+     "arcs": 3,
+     "max_radius_error": 0.023122934900583775,
+     "max_centre_offset_px": 2.4507176642270636
+    }
+   ],
+   "search_seconds": 7.728233100002399
+  }
+ ]
+}

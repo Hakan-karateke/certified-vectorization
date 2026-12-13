@@ -1,4 +1,4 @@
-"""Temas koruyan sadeleştirmede yerel izotopi tanığı ve bağımsız olumsuz testler."""
+"""Local isotopy witness and independent negative tests for contact-preserving simplification."""
 
 import copy
 from pathlib import Path
@@ -19,7 +19,7 @@ from certified_vectorization.topology_simplification import (
 
 
 def test_triangle_test_detects_contained_hole_and_allows_only_fixed_endpoints():
-    """Üçgenin içindeki küçük bileşen ve sınırdaki örtüşme gözden kaçmaz."""
+    """A small component inside the triangle and an overlap on the boundary are not missed."""
     a, b, c = (0, 0), (0, 10), (10, 0)
     assert not _intersection_allowed(a, b, c, (2, 2), (2, 3))
     assert not _intersection_allowed(a, b, c, (0, 2), (0, 8))
@@ -29,7 +29,7 @@ def test_triangle_test_detects_contained_hole_and_allows_only_fixed_endpoints():
 
 
 def test_replayed_witness_rejects_changed_coefficients_and_branch_deletion():
-    """Kaydedilmiş başarı bayrağı, değiştirilmiş geometriye veya temas silmeye yetmez."""
+    """A stored success flag is not enough for modified geometry or contact deletion."""
     boundary = Boundary(
         [
             (100, 100),
@@ -51,7 +51,7 @@ def test_replayed_witness_rejects_changed_coefficients_and_branch_deletion():
     assert verify_simplification(candidate, [boundary])["verified_removals"] == 4
     bad = copy.deepcopy(candidate)
     bad.pieces[0].params["a"][0] += 1
-    with pytest.raises(ValueError, match="katsayı"):
+    with pytest.raises(ValueError, match="coefficients"):
         verify_simplification(bad, [boundary])
     contact = Boundary(
         [
@@ -73,15 +73,15 @@ def test_replayed_witness_rejects_changed_coefficients_and_branch_deletion():
         [],
         {"topology_witness": {"version": "empty_triangles_v1", "removed_vertices": [3]}},
     )
-    with pytest.raises(ValueError, match="üçgen"):
+    with pytest.raises(ValueError, match="triangle"):
         verify_simplification(bad, [contact])
 
 
 def test_deer_contacts_simplify_with_verified_error_and_survive_reopen(tmp_path):
-    """Önceden yalnız kesin modele dönen 90 halkalı gerçek girdiyi sınar."""
+    """Tests a 90-ring real input that previously fell back to the exact model only."""
     source = Path(__file__).parents[1] / "examples/complex_inputs/png/mpeg7_deer.png"
     if not source.exists():
-        pytest.skip("İndirilen dış veri bulunamadı.")
+        pytest.skip("Downloaded external data not found.")
     result = analyze(
         source, AnalysisConfig(family="topology", tolerance=2, certificate_mode="strict")
     )
@@ -100,7 +100,7 @@ def test_deer_contacts_simplify_with_verified_error_and_survive_reopen(tmp_path)
 
 
 def test_topology_search_honors_cancellation():
-    """İptal, kullanılabilir bir kısmi aday gibi dönmez."""
+    """Cancellation does not return as a usable partial candidate."""
     event = Event()
     event.set()
     with pytest.raises(AnalysisCancelled):

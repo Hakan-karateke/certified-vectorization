@@ -47,7 +47,7 @@
       0,
       1000
     ],
-    "coordinate_convention": "x sağa, y yukarı; piksel (r,c) = [c,c+1] × [999-r,1000-r]",
+    "coordinate_convention": "x right, y up; pixel (r,c) = [c,c+1] × [999-r,1000-r]",
     "foreground_pixels": 136572,
     "resampling": "threshold_then_nearest",
     "threshold_method": "global_inclusive",
@@ -31224,10 +31224,10 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 1,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 664,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": true,
       "reasons": [],
@@ -42548,10 +42548,10 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 1,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 268,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": true,
       "reasons": [],
@@ -44128,10 +44128,10 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 1,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 36,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": true,
       "reasons": [],
@@ -45372,10 +45372,10 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 1,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 28,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": true,
       "reasons": [],
@@ -45530,14 +45530,14 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 2,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -45698,14 +45698,14 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 2,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -47418,14 +47418,14 @@
         "control_points": 120,
         "knots": 0,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 30,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -48148,14 +48148,14 @@
         "control_points": 48,
         "knots": 0,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 12,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -48414,14 +48414,14 @@
         "control_points": 22,
         "knots": 30,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -48760,14 +48760,14 @@
         "control_points": 38,
         "knots": 46,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -49266,14 +49266,14 @@
         "control_points": 70,
         "knots": 78,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -50092,14 +50092,14 @@
         "control_points": 134,
         "knots": 142,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -51328,14 +51328,14 @@
         "control_points": 56,
         "knots": 0,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 26,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -51940,14 +51940,14 @@
         "control_points": 20,
         "knots": 0,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 12,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -52420,10 +52420,10 @@
         "control_points": 16,
         "knots": 0,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 8,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": true,
       "reasons": [],
@@ -52888,10 +52888,10 @@
         "control_points": 12,
         "knots": 0,
         "max_degree": 3,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 8,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": true,
       "reasons": [],
@@ -53108,14 +53108,14 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 0,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -53394,14 +53394,14 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 0,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -53808,14 +53808,14 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 0,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": false,
       "reasons": [
-        "Geometrik hata üst sınırı kullanıcı toleransını aşıyor."
+        "Geometric error upper bound exceeds the user tolerance."
       ],
       "pareto": false
     },
@@ -54478,10 +54478,10 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 0,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 2,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": true,
       "reasons": [],
@@ -54776,10 +54776,10 @@
         "control_points": 0,
         "knots": 0,
         "max_degree": 2,
-        "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+        "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
         "interval_constraints": 5,
         "encoding": "fixed64_v1",
-        "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+        "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
       },
       "accepted": true,
       "reasons": [],
@@ -54851,8 +54851,8 @@
       "pillow": "12.3.0",
       "shapely": "2.2.0"
     },
-    "selection_reason": "İncelenen kabul edilmiş adayların Pareto kümesi; tercih=simple.",
-    "optimality": "Sınırlı aile/ölçek araması; küresel optimum iddiası yok.",
-    "topology_scope": "Analitik kanıt durumu selected.metrics.certification içinde; kanıtlanamayan aday sertifikalı sayılmaz."
+    "selection_reason": "Pareto set of examined accepted candidates; preference=simple.",
+    "optimality": "Bounded family/scale search; no claim of global optimality.",
+    "topology_scope": "Analytic proof status is in selected.metrics.certification; an unproven candidate is not counted as certified."
   }
 }

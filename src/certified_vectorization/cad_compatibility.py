@@ -1,4 +1,4 @@
-"""Ayrı FreeCAD sürecindeki ürün deneyi ve kaynak CAD eşleme kaydı karşılaştırması."""
+"""Product trial in a separate FreeCAD process, compared against the source CAD mapping record."""
 
 import hashlib
 import json
@@ -23,23 +23,23 @@ from .pilot import _table, atomic_text, html_page, utc_now
 
 
 def inspect_cad(path: str | Path) -> tuple[dict[str, Any], dict[int, np.ndarray]]:
-    """CAD hash'ini ve katsayılarını doğrular; beklenen geometriyi mm'ye çevirir."""
+    """Validates the CAD hash and coefficients; converts the expected geometry to mm."""
     path = Path(path).resolve()
     if path.suffix.lower() not in {".step", ".iges", ".dxf"} or path.stat().st_size > 150_000_000:
-        raise ValueError("En çok 150 MB STEP/IGES/DXF seçin.")
+        raise ValueError("Select a STEP/IGES/DXF file of at most 150 MB.")
     sidecar = path.with_name(path.name + ".cad.json")
     if sidecar.stat().st_size > 100_000_000:
-        raise ValueError("CAD eşleme kaydı 100 MB sınırını aşıyor.")
+        raise ValueError("CAD mapping record exceeds the 100 MB limit.")
     try:
         data = json.loads(sidecar.read_text(encoding="utf8"))
         if data["schema_version"] != "1.0" or data["format"] != path.suffix.lower()[1:]:
-            raise ValueError("CAD eşleme sürümü/biçimi uyumsuz.")
+            raise ValueError("CAD mapping version/format mismatch.")
         if hashlib.sha256(path.read_bytes()).hexdigest() != data["cad_sha256"]:
-            raise ValueError("CAD dosyası eşleme hash'iyle uyuşmuyor.")
+            raise ValueError("CAD file does not match the mapping hash.")
         options = CadOptions(**data["cad_options"])
         pieces = [CurvePiece(**p) for p in data["selected_model"]["pieces"]]
         if not pieces or len(pieces) > 20000:
-            raise ValueError("CAD parça sayısı kaynak sınırını aşıyor.")
+            raise ValueError("CAD piece count exceeds the resource limit.")
         from .project import _validate_piece
 
         for piece in pieces:
@@ -50,15 +50,15 @@ def inspect_cad(path: str | Path) -> tuple[dict[str, Any], dict[int, np.ndarray]
             for k, v in model_rings(pieces, options.tolerance / (8 * options.scale)).items()
         }
         if sum(len(r) for r in rings.values()) > 250000:
-            raise ValueError("CAD referansı 250.000 nokta sınırını aşıyor.")
+            raise ValueError("CAD reference exceeds the 250,000-point limit.")
         nesting_signature(rings)
         return data, rings
     except (KeyError, TypeError, UnicodeError, json.JSONDecodeError) as error:
-        raise ValueError("CAD eşleme kaydı eksik veya bozuk.") from error
+        raise ValueError("CAD mapping record is incomplete or corrupt.") from error
 
 
 def evaluate_product(data: dict, reference: dict[int, np.ndarray], measured: dict) -> dict:
-    """Ürün ölçümlerini boyut/topoloji/alan/hacimle karşılaştırır; formal kanıt değildir."""
+    """Compares product measurements by dimensions/topology/area/volume; not a formal proof."""
     tolerance = data["cad_options"]["tolerance"] * UNIT_MM[data["cad_options"]["unit"]]
     parents = nesting_signature(reference)
     depths = {}
@@ -82,7 +82,7 @@ def evaluate_product(data: dict, reference: dict[int, np.ndarray], measured: dic
         dtype=float,
     )
     if not np.isfinite(values).all():
-        raise ValueError("CAD ürününden sonlu olmayan ölçüm geldi.")
+        raise ValueError("Non-finite measurement received from the CAD product.")
     checks = {
         "dimensions_mm": bool(np.max(np.abs(bounds - values[:6])) <= tolerance),
         "component_count": measured["profile_face_count"] == data["topology"]["component_count"],
@@ -136,10 +136,10 @@ def run_freecad_check(
     progress: Callable[[str], None] | None = None,
     timeout: float = 120,
 ) -> Path:
-    """Kullanıcının seçtiği FreeCADCmd'yi yalıtılmış tercihlerle, iptal/süre sınırıyla çalıştırır.
+    """Runs the user-selected FreeCADCmd with isolated preferences, cancellation and a time limit.
 
-    Yürütülebilir dosya otomatik indirilmez. Başka çalışan CAD süreçlerine dokunmaz.
-    Süreç dışındaki ürün başarısızlığı rapora yazılır; tamamlandı bildirimi geçiş değildir.
+    The executable is never downloaded automatically. Other running CAD processes are not touched.
+    Out-of-process product failures are written to the report; a completion notice is not a pass.
     """
     executable, cad_path, directory = (
         Path(executable).resolve(),
@@ -147,12 +147,12 @@ def run_freecad_check(
         Path(directory),
     )
     if not executable.is_file() or "freecadcmd" not in executable.stem.lower():
-        raise ValueError("FreeCADCmd yürütülebilir dosyasını seçin.")
+        raise ValueError("Select the FreeCADCmd executable.")
     if not math.isfinite(timeout) or not 1 <= timeout <= 600:
-        raise ValueError("Ürün deneyi süre sınırı 1–600 saniye olmalıdır.")
+        raise ValueError("Product trial time limit must be 1–600 seconds.")
     data, reference = inspect_cad(cad_path)
     directory.mkdir(parents=True, exist_ok=True)
-    # Kopya çalıştırma dizini kalıcıdır: çökme/günlük/request sonradan incelenebilir.
+    # The run directory is kept: crash/log/request can be inspected afterwards.
     run_dir = Path(tempfile.mkdtemp(prefix="freecad-", dir=directory)).resolve()
     request = {
         "cad_path": str(cad_path),
@@ -165,7 +165,7 @@ def run_freecad_check(
     env = os.environ.copy()
     for key in ("PYTHONPATH", "PYTHONHOME"):
         env.pop(key, None)
-    # FreeCAD mevcut olmayan çevre-yolu değerlerini yok sayar; önce oluşturulur.
+    # FreeCAD ignores environment path values that do not exist, so create them first.
     for name in ("user", "data", "temp"):
         (run_dir / name).mkdir()
     env.update(
@@ -185,7 +185,7 @@ def run_freecad_check(
     ]
     started = time.monotonic()
     if progress:
-        progress("FreeCAD gerçek içe alıcısı çalışıyor; geometri ve 5 mm ekstrüzyon denetleniyor…")
+        progress("Running the real FreeCAD importer; checking geometry and a 5 mm extrusion…")
     with (run_dir / "process.log").open("wb") as log:
         process = subprocess.Popen(
             command,
@@ -199,10 +199,10 @@ def run_freecad_check(
             while process.poll() is None:
                 if cancel is not None and cancel.is_set():
                     raise AnalysisCancelled(
-                        "FreeCAD deneyi iptal edildi; pilot kayıtları korunuyor."
+                        "FreeCAD trial cancelled; pilot records are preserved."
                     )
                 if time.monotonic() - started > timeout:
-                    raise TimeoutError("FreeCAD deneyi süre sınırını aştı.")
+                    raise TimeoutError("FreeCAD trial exceeded the time limit.")
                 time.sleep(0.1)
         except BaseException:
             process.kill()
@@ -211,7 +211,7 @@ def run_freecad_check(
     raw_path = Path(request["response_path"])
     if not raw_path.is_file() or raw_path.stat().st_size > 100_000_000:
         raise ValueError(
-            f"FreeCAD sonuç üretemedi (çıkış {process.returncode}). Günlük: {run_dir / 'process.log'}"
+            f"FreeCAD produced no result (exit {process.returncode}). Log: {run_dir / 'process.log'}"
         )
     measured = json.loads(raw_path.read_text(encoding="utf8"))
     report = {
@@ -232,21 +232,21 @@ def run_freecad_check(
     else:
         report["evaluation"] = {
             "status": "failed",
-            "reason": measured.get("reason", "FreeCAD süreç hatası"),
+            "reason": measured.get("reason", "FreeCAD process error"),
         }
     report_path = atomic_text(
         run_dir / "compatibility.json",
         json.dumps(report, ensure_ascii=False, allow_nan=False, indent=2),
     )
-    body = "<p>Bu kayıt ayrı FreeCAD uygulamasının başsız içe alma deneyidir. OCCT çekirdeği ortaktır; insan pilotu veya CAD arayüz testi değildir. DXF için yerel kenarlardan yüz oluşturma adımı ayrıca yazılır. Eğri kopyasının parametre deneyi native sketch geçmişi anlamına gelmez.</p>"
+    body = "<p>This record is a headless import trial in the separate FreeCAD application. The OCCT kernel is shared; it is not a human pilot or a CAD GUI test. For DXF, the step that builds faces from native edges is recorded separately. The parameter trial on a curve copy does not imply native sketch history.</p>"
     body += _table(
-        ["Denetim", "Sonuç"], [[k, v] for k, v in report["evaluation"].get("checks", {}).items()]
+        ["Check", "Result"], [[k, v] for k, v in report["evaluation"].get("checks", {}).items()]
     )
     import html
 
     body += "<pre>" + html.escape(json.dumps(report, ensure_ascii=False, indent=2)) + "</pre>"
     atomic_text(
         run_dir / "compatibility.html",
-        html_page("FreeCAD uyumluluk: " + report["evaluation"]["status"], body),
+        html_page("FreeCAD compatibility: " + report["evaluation"]["status"], body),
     )
     return report_path

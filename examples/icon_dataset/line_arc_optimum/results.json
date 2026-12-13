@@ -7326,7 +7326,7 @@
    "certified_upper_bound": 0.9309362203393942,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -7350,7 +7350,7 @@
    "certified_upper_bound": 1.9236627749729769,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -7374,7 +7374,7 @@
    "certified_upper_bound": 2.7991641811916974,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -7398,7 +7398,7 @@
    "certified_upper_bound": 4.6773291516642095,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -15254,7 +15254,7 @@
    "certified_upper_bound": 0.9239602337553888,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -15278,7 +15278,7 @@
    "certified_upper_bound": 1.885514588133666,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -15302,7 +15302,7 @@
    "certified_upper_bound": 2.7732471094246787,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -15326,7 +15326,7 @@
    "certified_upper_bound": 4.62946273877968,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -15350,7 +15350,7 @@
    "certified_upper_bound": 0.9351062280988119,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -15374,7 +15374,7 @@
    "certified_upper_bound": 1.915034627330087,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -15398,7 +15398,7 @@
    "certified_upper_bound": 2.778216676475709,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {
@@ -15422,7 +15422,7 @@
    "certified_upper_bound": 4.666731109969811,
    "topology_method": null,
    "certificate_reasons": [
-    "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+    "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
    ]
   },
   {

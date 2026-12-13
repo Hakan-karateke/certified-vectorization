@@ -1,4 +1,4 @@
-"""Aralık kapsamı, analitik yeter koşullar, köşe araması ve Fourier kabul testleri."""
+"""Interval enclosure, analytic sufficient conditions, corner search and Fourier acceptance tests."""
 
 import xml.etree.ElementTree as ET
 from fractions import Fraction
@@ -23,7 +23,7 @@ from certified_vectorization.project import load_project, save_project
 
 
 def test_outward_intervals_contain_exact_rational_results():
-    """500 rastgele dyadik çiftte dört temel işlemi tam Fraction ile karşılaştırır."""
+    """Compares the four basic operations with exact Fraction on 500 random dyadic pairs."""
     rng = np.random.default_rng(771)
     a = rng.uniform(-2, 2, 500) * np.exp2(rng.integers(-200, 200, 500))
     b = rng.uniform(0.5, 2, 500) * np.exp2(rng.integers(-200, 200, 500))
@@ -39,7 +39,7 @@ def test_outward_intervals_contain_exact_rational_results():
 
 
 def fixture_model(loop: bool = False) -> tuple[Candidate, list[Boundary]]:
-    """Aynı Jordan halkası veya gizli geri dönüş içeren kübik aday kurar."""
+    """Builds a cubic candidate for the same Jordan ring or with a hidden backtrack."""
     boundary = Boundary([(100, 100), (100, 200), (200, 200), (200, 100)], "outer", 4)
     controls = [[100, 100], [105, 133], [105, 166], [100, 200]]
     if loop:
@@ -52,7 +52,7 @@ def fixture_model(loop: bool = False) -> tuple[Candidate, list[Boundary]]:
 
 
 def test_interval_error_and_analytic_jordan_certificate():
-    """Basit kübik/doğru karışımında hata ve analitik izotopi yeter koşullarını sınar."""
+    """Tests error and analytic isotopy sufficient conditions on a simple cubic/line mix."""
     candidate, reference = fixture_model()
     proof = certify(candidate, reference, 10)
     assert proof["status"] == "proven"
@@ -61,7 +61,7 @@ def test_interval_error_and_analytic_jordan_certificate():
 
 
 def test_hidden_retracing_is_not_certified_as_embedded_curve():
-    """Aynı nokta kümesi üzerinde gidip gelen kübiğe izotopi kanıtı verilmez."""
+    """No isotopy proof is given for a cubic going back and forth over the same point set."""
     candidate, reference = fixture_model(True)
     proof = certify(candidate, reference, 10)
     assert proof["verified_numerical_certificate"]
@@ -70,7 +70,7 @@ def test_hidden_retracing_is_not_certified_as_embedded_curve():
 
 
 def test_unsupported_family_never_gets_a_fabricated_certificate():
-    """Transandantal aile desteklenmediğinde belirsizlik açıkça kalır."""
+    """Undetermined status remains explicit when a transcendental family is unsupported."""
     p = new_piece(
         "fourier", {"center": [150, 150], "cos": [[50, 0]], "sin": [[0, 50]]}, [0, 2 * np.pi], 0, 0
     )
@@ -81,7 +81,7 @@ def test_unsupported_family_never_gets_a_fabricated_certificate():
 
 @pytest.mark.parametrize("epsilon,spacing", [(-1, 0.5), (float("nan"), 0.5), (1, 0)])
 def test_invalid_certificate_request_cannot_report_success(epsilon, spacing):
-    """Yapısal özdeşlik dahi geçersiz ölçüm isteğine başarı bayrağı vermemelidir."""
+    """Even a structural identity must not set a success flag for an invalid measurement request."""
     reference = fixture_model()[1]
     candidate = Candidate("exact", "exact", polygon_pieces(reference[0], 0, 0))
     proof = certify(candidate, reference, epsilon, spacing=spacing)
@@ -89,7 +89,7 @@ def test_invalid_certificate_request_cannot_report_success(epsilon, spacing):
 
 
 def test_exact_nesting_proof_handles_holes_and_rejects_moved_hole():
-    """Sayısal içerilme sonucuna güvenmeden delik ağacını rasyonel olarak doğrular."""
+    """Verifies the hole tree rationally without trusting the numerical containment result."""
     outer = Boundary([(100, 100), (100, 200), (200, 200), (200, 100)], "outer", 4)
     hole = Boundary([(120, 120), (180, 120), (180, 180), (120, 180)], "hole", 4)
     moved = Boundary([(105, 100), (105, 200), (200, 200), (200, 100)], "outer", 4)
@@ -107,10 +107,10 @@ def test_exact_nesting_proof_handles_holes_and_rejects_moved_hole():
 
 
 def test_corner_graph_reduces_snowflake_with_certified_error():
-    """Gerçek kar tanesinde 469 parça gerilemesini sınırlı DAG aramasıyla yakalar."""
+    """Catches the 469-piece regression on a real snowflake with the bounded DAG search."""
     path = Path(__file__).parents[1] / "examples/complex_inputs/png/fa_snowflake.png"
     if not path.exists():
-        pytest.skip("İndirilen dış veri yerel ortamda bulunmuyor.")
+        pytest.skip("Downloaded external data is not available locally.")
     result = analyze(path, AnalysisConfig(family="adaptive", tolerance=2))
     assert len(result.selected.pieces) < 100
     proof = result.selected.metrics["certification"]
@@ -120,7 +120,7 @@ def test_corner_graph_reduces_snowflake_with_certified_error():
 
 
 def test_parallel_segment_index_matches_single_worker():
-    """İki halkada CPU paralelliği ve ortak referans dizini ölçümü değiştirmez."""
+    """CPU parallelism and the shared reference index do not change the measurement on two rings."""
     a = fixture_model()[1][0]
     b = Boundary([(300, 100), (300, 200), (400, 200), (400, 100)], "outer", 4)
     boundaries = [a, b]
@@ -135,7 +135,7 @@ def test_parallel_segment_index_matches_single_worker():
 
 
 def test_fourier_evaluation_flattening_and_project_roundtrip(tmp_path):
-    """Yeni aileyi katsayı, süreklilik, geometrik sınır ve serileştirme ile sınar."""
+    """Tests the new family for coefficients, continuity, geometric bound and serialization."""
     image = Image.new("L", (1000, 1000), 255)
     ImageDraw.Draw(image).ellipse((200, 200, 799, 799), fill=0)
     path = tmp_path / "circle.png"
@@ -168,7 +168,7 @@ def test_fourier_evaluation_flattening_and_project_roundtrip(tmp_path):
 
 
 def test_seeded_annealing_is_bounded_and_reproducible(tmp_path):
-    """Tavlama aday bütçesi ve aynı tohumda aynı geometri önerileri doğrulanır."""
+    """Verifies the annealing candidate budget and identical geometry proposals for the same seed."""
     image = Image.new("L", (1000, 1000), 255)
     ImageDraw.Draw(image).polygon(
         [(100, 100), (200, 800), (700, 900), (850, 300), (500, 450)], fill=0
@@ -193,7 +193,7 @@ def test_seeded_annealing_is_bounded_and_reproducible(tmp_path):
 
 
 def test_strict_mode_rejects_unproven_fourier_and_preserves_certificate_on_reopen(tmp_path):
-    """Sıkı mod desteklenmeyen Fourier'i seçmez; sertifika yeniden hesaplanır."""
+    """Strict mode does not select unsupported Fourier; the certificate is recomputed."""
     image = Image.new("L", (1000, 1000), 255)
     ImageDraw.Draw(image).ellipse((200, 200, 799, 799), fill=0)
     path = tmp_path / "circle.png"

@@ -1,4 +1,4 @@
-"""Sonlu eğrilerin ortak değerlendirme, denklem ve kontrollü çokgenleştirme sözleşmesi."""
+"""Shared evaluation, equation and controlled polygonization contract for finite curves."""
 
 import math
 from typing import Any
@@ -14,11 +14,11 @@ Array = NDArray[np.float64]
 
 
 def is_full_conic(piece: CurvePiece) -> bool:
-    """Kanonik [0,float(2π)] aralığının tam halka sözleşmesini tanır.
+    """Recognizes the full-ring contract of the canonical [0,float(2π)] interval.
 
-    full_turn=False açık yaydır. Eski dosyalarda bayrak yoksa aynı kanonik
-    aralık tam halka olarak yükseltilir. Tam halkada faz 2πt/float(2π)'dir;
-    kayıtlı sağ uç gerçek 2π'nin sayısal parametre etiketidir.
+    full_turn=False is an open arc. In legacy files without the flag the same canonical
+    interval is upgraded to a full ring. On a full ring the phase is 2πt/float(2π);
+    the stored right endpoint is the numerical parameter label of the true 2π.
     """
     return (
         piece.kind in {"circle", "ellipse"}
@@ -29,14 +29,14 @@ def is_full_conic(piece: CurvePiece) -> bool:
 
 
 def evaluate(piece: CurvePiece, t: Array | list[float]) -> Array:
-    """Geçerli aralıktaki t değerlerinde (N,2) çalışma koordinatlarını üretir.
+    """Produces (N,2) working coordinates at t values within the valid interval.
 
-    Aralık dışına uzatma yapılmaz; hatalı parametre ValueError üretir.
+    No extrapolation beyond the interval; an invalid parameter raises ValueError.
     """
     t = np.atleast_1d(np.asarray(t, dtype=float))
     a, b = piece.interval
     if not np.isfinite(t).all() or np.any(t < a - 1e-12) or np.any(t > b + 1e-12):
-        raise ValueError("Eğri parametresi geçerlilik aralığının dışında.")
+        raise ValueError("Curve parameter is outside the validity interval.")
     p = piece.params
     if is_rational_arc(piece):
         return arc_evaluate(piece, t)
@@ -65,23 +65,23 @@ def evaluate(piece: CurvePiece, t: Array | list[float]) -> Array:
             + np.cos(phase) @ np.asarray(p["cos"])
             + np.sin(phase) @ np.asarray(p["sin"])
         )
-    raise ValueError(f"Desteklenmeyen eğri: {piece.kind}")
+    raise ValueError(f"Unsupported curve: {piece.kind}")
 
 
 def new_piece(
     kind: str, params: dict[str, Any], interval: list[float], boundary_id: int, component_id: int
 ) -> CurvePiece:
-    """Uçları katsayılardan hesaplayıp tek koordinat sözleşmesinde parça kurar."""
+    """Builds a piece in the single coordinate contract, computing endpoints from the coefficients."""
     piece = CurvePiece(kind, params, interval, [], [], boundary_id, component_id)
     piece.start, piece.end = evaluate(piece, interval).tolist()
     return piece
 
 
 def _flatten_bezier(controls: Array, tolerance: float) -> Array:
-    """De Casteljau bölmesiyle eğri-kiriş Hausdorff üst sınırını denetler.
+    """Checks a curve-chord Hausdorff upper bound via De Casteljau subdivision.
 
-    Kontrol çokgeninin sonlu kiriş kapsülünde bulunması, dışbükey zarf ve
-    sürekli izdüşümle iki yönlü sınırı verir. Derinlik 24'te yakınsamama hatadır.
+    Containment of the control polygon in the finite chord capsule gives a
+    bidirectional bound via the convex hull and continuous projection. Non-convergence at depth 24 is an error.
     """
     output = [controls[0]]
     stack = [(controls, 0)]
@@ -95,7 +95,7 @@ def _flatten_bezier(controls: Array, tolerance: float) -> Array:
             output.append(c[-1])
             continue
         if depth >= 24 or len(output) + len(stack) > 200000:
-            raise ValueError("Bézier değerlendirmesi toleransa yakınsamadı.")
+            raise ValueError("Bézier evaluation did not converge to the tolerance.")
         c01, c12, c23 = (c[:-1] + c[1:]) / 2
         c012, c123 = (c01 + c12) / 2, (c12 + c23) / 2
         mid = (c012 + c123) / 2
@@ -105,14 +105,14 @@ def _flatten_bezier(controls: Array, tolerance: float) -> Array:
 
 
 def flatten(piece: CurvePiece, tolerance: float) -> Array:
-    """Gerçek eğriye iki yönlü uzaklığı en çok tolerance olan poligon üretir.
+    """Produces a polygon whose bidirectional distance to the true curve is at most tolerance.
 
-    Doğrular tamdır. Elips/çemberde ||r''|| Δt²/8 doğrusal ara değerleme
-    sınırı; kübik spline'da her düğüm aralığının tam Bézier eşdeğeri kullanılır.
-    Bunlar kayan nokta hesabıdır; aralık aritmetiği sertifikası değildir.
+    Lines are exact. For ellipse/circle the ||r''|| Δt²/8 linear interpolation
+    bound is used; for cubic splines the exact Bézier equivalent of each knot interval.
+    These are floating-point computations, not an interval-arithmetic certificate.
     """
     if not math.isfinite(tolerance) or tolerance <= 0:
-        raise ValueError("Değerlendirme toleransı pozitif olmalıdır.")
+        raise ValueError("Evaluation tolerance must be positive.")
     if is_rational_arc(piece):
         return arc_flatten(piece, tolerance)
     if piece.kind == "line":
@@ -133,19 +133,19 @@ def flatten(piece: CurvePiece, tolerance: float) -> Array:
         )
         count = max(16, math.ceil((b - a) * math.sqrt(bound / (8 * tolerance))))
         if count > 200000:
-            raise ValueError("Fourier değerlendirmesi nokta sınırını aşıyor.")
+            raise ValueError("Fourier evaluation exceeds the point limit.")
         return evaluate(piece, np.linspace(a, b, count + 1))
     if piece.kind in {"circle", "ellipse"}:
         radius = piece.params["radius"] if piece.kind == "circle" else max(piece.params["radii"])
         count = max(4, math.ceil(abs(b - a) * math.sqrt(radius / (8 * tolerance))))
         if count > 200000:
-            raise ValueError("Eğri değerlendirme nokta sınırı aşıldı.")
+            raise ValueError("Curve evaluation point limit exceeded.")
         return evaluate(piece, np.linspace(a, b, count + 1))
     if piece.kind == "bspline":
         p = piece.params
         spline = BSpline(p["knots"], p["controls"], p["degree"], extrapolate=False)
         if p["degree"] != 3:
-            raise ValueError("Yalnızca kübik B-spline desteklenir.")
+            raise ValueError("Only cubic B-splines are supported.")
         knots = np.unique([a, *[k for k in p["knots"] if a < k < b], b])
         parts = []
         for left, right in zip(knots[:-1], knots[1:], strict=True):
@@ -160,11 +160,11 @@ def flatten(piece: CurvePiece, tolerance: float) -> Array:
             )
             parts.append(_flatten_bezier(controls, tolerance)[:-1])
         return np.vstack([*parts, evaluate(piece, [b])])
-    raise ValueError("Bilinmeyen eğri türü.")
+    raise ValueError("Unknown curve kind.")
 
 
 def model_rings(pieces: list[CurvePiece], tolerance: float) -> dict[int, Array]:
-    """Sınır kimliğine göre kapalı, sıralı poligonları üretir; aralıkları korur."""
+    """Produces closed, ordered polygons per boundary ID; preserves the intervals."""
     grouped: dict[int, list[Array]] = {}
     for piece in pieces:
         grouped.setdefault(piece.boundary_id, []).append(flatten(piece, tolerance)[:-1])
@@ -175,12 +175,12 @@ def model_rings(pieces: list[CurvePiece], tolerance: float) -> dict[int, Array]:
 
 
 def pieces_for_boundary(pieces: list[CurvePiece], boundary_id: int) -> list[CurvePiece]:
-    """Belirtilen sınırın parçalarını kayıt sırasıyla döndürür."""
+    """Returns the pieces of the given boundary in stored order."""
     return [p for p in pieces if p.boundary_id == boundary_id]
 
 
 def tangent(piece: CurvePiece, end: bool = False) -> Array:
-    """Birleşim tanısı için ilerleme yönündeki birinci türevi döndürür."""
+    """Returns the first derivative in the direction of travel, for join diagnostics."""
     a, b = piece.interval
     t = b if end else a
     p = piece.params
@@ -210,7 +210,7 @@ def tangent(piece: CurvePiece, end: bool = False) -> Array:
 
 
 def equation(piece: CurvePiece) -> str:
-    """Katsayıları 17 anlamlı basamakla ve geçerlilik aralığıyla yazdırır."""
+    """Prints coefficients with 17 significant digits together with the validity interval."""
     p = piece.params
 
     def fmt(values):
@@ -227,7 +227,7 @@ def equation(piece: CurvePiece) -> str:
         phase = "φ" if is_full_conic(piece) else "t"
         body = f"r(t)={fmt(p['center'])}+R({p.get('rotation', 0):.17g})*({radii[0]:.17g} cos({p.get('direction', 1)}{phase}), {radii[1]:.17g} sin({p.get('direction', 1)}{phase}))"
         if is_full_conic(piece):
-            body += f"; φ=2πt/({b:.17g}); tam kapalı halka"
+            body += f"; φ=2πt/({b:.17g}); full closed ring"
     elif piece.kind == "bezier":
         body = "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; "
         body += "u=(t-a)/(b-a); P=" + ", ".join(fmt(c) for c in p["controls"])
@@ -235,4 +235,4 @@ def equation(piece: CurvePiece) -> str:
         body = f"r(t)={fmt(p['center'])}+sum[k=1..{len(p['cos'])}](a_k cos(kt)+b_k sin(kt)); a={p['cos']}; b={p['sin']}"
     else:
         body = f"r(t)=sum c_i N_(i,3)(t); c={p['controls']}; knots={p['knots']}"
-    return body + f"; {min(a, b):.17g}<=t<={max(a, b):.17g}; yön {a:.17g} -> {b:.17g}"
+    return body + f"; {min(a, b):.17g}<=t<={max(a, b):.17g}; direction {a:.17g} -> {b:.17g}"

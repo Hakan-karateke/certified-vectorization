@@ -1,4 +1,4 @@
-"""Yerel görsel analizini iptal edilebilir ve yeniden üretilebilir adımlarla yürütür."""
+"""Runs local image analysis in cancellable and reproducible steps."""
 
 import base64
 import hashlib
@@ -33,18 +33,18 @@ def analyze(
     cancel: Event | None = None,
     progress: Callable[[str], None] | None = None,
 ) -> AnalysisResult:
-    """Görselden referans sınır, ölçülmüş adaylar ve seçilen modeli üretir.
+    """Produces the reference boundary, measured candidates and the selected model from an image.
 
-    path tek kareli raster görseldir; tolerans çalışma birimindedir (varsayılan
-    ayarda bir birim bir kaynak pikseli).
-    İptal AnalysisCancelled üretir; çağıranın önceki sonucu değiştirilmez.
-    Kaynak okuma/GEOS/SVD çağrıları tamamlanınca iptal kontrol edilir.
+    path is a single-frame raster image; tolerance is in working units (with the default
+    settings one unit is one source pixel).
+    Cancellation raises AnalysisCancelled; the caller's previous result is not changed.
+    Cancellation is checked once source reading/GEOS/SVD calls complete.
     """
     started = time.perf_counter()
     config = config or AnalysisConfig()
     checkpoint(cancel)
     if progress:
-        progress("Görsel normalize ediliyor…")
+        progress("Normalizing image…")
     image_bytes = Path(path).read_bytes()
     mask, metadata = normalize_image(
         io.BytesIO(image_bytes), config.threshold, config.padding, config.working_size or None
@@ -53,11 +53,11 @@ def analyze(
     original = trace_boundaries(mask)
     if len(original) > 512:
         raise ValueError(
-            "512'den fazla sınır var; topoloji karşılaştırması için daha sade bir girdi kullanın."
+            "More than 512 boundaries; use a simpler input for topology comparison."
         )
     checkpoint(cancel)
     if progress:
-        progress("Sınır ilişkileri ve aday modeller hesaplanıyor…")
+        progress("Computing boundary relations and candidate models…")
     topology = reference_topology(original)
     candidates, selected_id = fit_models(original, topology, config, cancel, progress, plane)
     selected = next(c for c in candidates if c.id == selected_id)
@@ -70,7 +70,7 @@ def analyze(
     if config.degree is not None:
         checkpoint(cancel)
         if progress:
-            progress("Keşif amaçlı örtük polinom ve sıfır dalları inceleniyor…")
+            progress("Examining exploratory implicit polynomial and zero branches…")
         polynomial_started = time.perf_counter()
         fit = fit_polynomial(
             sample_boundaries(original, config.max_fit_points), config.degree, plane
@@ -110,9 +110,9 @@ def analyze(
             "pillow": PIL.__version__,
             "shapely": shapely.__version__,
         },
-        "selection_reason": f"İncelenen kabul edilmiş adayların Pareto kümesi; tercih={config.preference}.",
-        "optimality": "Sınırlı aile/ölçek araması; küresel optimum iddiası yok.",
-        "topology_scope": "Analitik kanıt durumu selected.metrics.certification içinde; kanıtlanamayan aday sertifikalı sayılmaz.",
+        "selection_reason": f"Pareto set of examined accepted candidates; preference={config.preference}.",
+        "optimality": "Bounded family/scale search; no claim of global optimality.",
+        "topology_scope": "Analytic proof status is in selected.metrics.certification; an unproven candidate is not counted as certified.",
     }
     metrics = {
         "boundary_count": len(original),

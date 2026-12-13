@@ -23,6 +23,7 @@ Usage:
 import argparse
 import io
 import json
+import os
 import statistics
 import subprocess
 import sys
@@ -37,7 +38,10 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).parent))
 
 EPSILONS = (1.0, 2.0)
-SEARCH_LIMIT = 300
+# Sensitivity runs override these through the environment (inherited by the workers).
+SEARCH_LIMIT = int(os.environ.get("CV_SEARCH_LIMIT", "300"))
+CLEARANCE = float(os.environ.get("CV_CLEARANCE", "0.25"))
+TWO_PIECES = os.environ.get("CV_TWO_PIECES", "0") == "1"
 
 
 def _load(png: str, native: bool) -> np.ndarray:
@@ -199,7 +203,7 @@ def case(arguments: tuple) -> dict:
     if native:
         started = time.perf_counter()
         nodes = [node_sequence(boundary, 2) for boundary in boundaries]
-        info = constrained_min_link(nodes, epsilon - spacing / 2 - 1e-6, 0.25, SEARCH_LIMIT)
+        info = constrained_min_link(nodes, epsilon - spacing / 2 - 1e-6, CLEARANCE, SEARCH_LIMIT)
         seconds = time.perf_counter() - started
         polygon = {
             key: info[key]
@@ -235,7 +239,7 @@ def case(arguments: tuple) -> dict:
         if not info["optimal"]:
             # Same limit without the dive: what the search alone would return.
             plain = constrained_min_link(
-                nodes, epsilon - spacing / 2 - 1e-6, 0.25, SEARCH_LIMIT, dive=False
+                nodes, epsilon - spacing / 2 - 1e-6, CLEARANCE, SEARCH_LIMIT, dive=False
             )
             polygon["without_dive"] = {
                 "edge_count": plain["edge_count"] if plain["feasible"] else None,
@@ -247,9 +251,14 @@ def case(arguments: tuple) -> dict:
     tolerance = epsilon - spacing / 2 - 2 * delta - 1e-6
     started = time.perf_counter()
     point_sets = [dense_nodes(boundary) for boundary in boundaries]
-    ringwise = [min_piece_ring(points, tolerance) for points in point_sets]
+    if TWO_PIECES:
+        ringwise = [min_piece_ring(points, tolerance, two_pieces=True) for points in point_sets]
+    else:
+        ringwise = [min_piece_ring(points, tolerance) for points in point_sets]
     ringwise_seconds = time.perf_counter() - started
-    results, clearance = clear_line_arc_rings(point_sets, tolerance, results=ringwise)
+    results, clearance = clear_line_arc_rings(
+        point_sets, tolerance, clearance=CLEARANCE, results=ringwise, two_pieces=TWO_PIECES
+    )
     line_arc_seconds = time.perf_counter() - started
     record["line_arc_ringwise"] = {
         "pieces": sum(r["piece_count"] for r in ringwise),

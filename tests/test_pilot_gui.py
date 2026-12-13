@@ -1,4 +1,4 @@
-"""Gerçek Tk olay döngüsünde üç ürünlü pilot kayıt ve araştırma ekranı."""
+"""Three-product pilot recording and research screen in a real Tk event loop."""
 
 import json
 import time
@@ -15,7 +15,7 @@ ROOT = Path(__file__).parents[1]
 
 
 def test_pilot_desktop_records_three_products_saves_reopens_and_reports(tmp_path, monkeypatch):
-    """Deneme verisi insan sonucu olmaz; ana model ve kaydedilmemiş veriler korunur."""
+    """Demo data never becomes a human result; the main model and unsaved data are preserved."""
     try:
         root = tk.Tk()
     except tk.TclError as error:
@@ -53,7 +53,7 @@ def test_pilot_desktop_records_three_products_saves_reopens_and_reports(tmp_path
         root.after(60, root.quit)
         root.mainloop()
         assert pilot.timer.elapsed() > 0
-        pilot.timing.set("Elle ölçüm")
+        pilot.timing.set("Manual")
         assert pilot.timer.started is None
         pilot.fields["seconds"].set("1.5")
         root.after(300, root.quit)
@@ -70,14 +70,14 @@ def test_pilot_desktop_records_three_products_saves_reopens_and_reports(tmp_path
                 "seconds": "1.5",
             }.items():
                 pilot.fields[key].set(value)
-            pilot.timing.set("Elle ölçüm")
-            pilot.task_status.set("Tamamlandı")
-            # Kalite kutularını işaretlemeden başarı kaydı eklenemez.
+            pilot.timing.set("Manual")
+            pilot.task_status.set("Completed")
+            # A success record cannot be added without ticking the quality boxes.
             pilot.record()
             assert errors and not any(t.product == product for t in pilot.study.trials)
             errors.clear()
             for key in REQUIRED["import"]:
-                pilot.check_vars[key].set("Evet")
+                pilot.check_vars[key].set("Yes")
             pilot.record()
             root.update()
         assert len(pilot.study.trials) == 3
@@ -125,10 +125,10 @@ def test_pilot_desktop_records_three_products_saves_reopens_and_reports(tmp_path
 
 
 def test_pilot_desktop_freecad_real_background_product_check(tmp_path, monkeypatch):
-    """Gerçek FreeCAD süreci ve Tk olay döngüsü birlikte çalışır; insan kaydı oluşmaz."""
+    """A real FreeCAD process and the Tk event loop run together; no human record is created."""
     commands = list((ROOT / ".tmp/freecad").glob("*/bin/freecadcmd.exe"))
     if not commands:
-        pytest.skip("Ayrı FreeCADCmd kurulu değil.")
+        pytest.skip("Separate FreeCADCmd not installed.")
     try:
         root = tk.Tk()
     except tk.TclError as error:
@@ -170,7 +170,7 @@ def test_pilot_desktop_freecad_real_background_product_check(tmp_path, monkeypat
 
 
 def test_program_preparation_persistence_and_two_consecutive_cancellations(tmp_path, monkeypatch):
-    """Kaydedilmemiş ayarlar/katılımcı onayı korunur; iptal düğmesi her yeni işte çalışır."""
+    """Unsaved settings/participant consent are protected; the cancel button works for every new job."""
     from certified_vectorization.cad_setup import load_programs
     from certified_vectorization.fitting import AnalysisCancelled
 
@@ -246,12 +246,12 @@ def test_program_preparation_persistence_and_two_consecutive_cancellations(tmp_p
 def test_desktop_builds_nine_cad_files_loads_plan_and_applies_unknown_quality_task(
     tmp_path, monkeypatch
 ):
-    """Gerçek Tk paket üretimi/yeniden açma/form akışı; sahte insan/süre/başarı oluşturmaz."""
+    """Real Tk pack build/reopen/form flow; creates no fake human/time/success data."""
     from certified_vectorization.cad import available_formats
     from certified_vectorization.pilot_pack import load_pack
 
     if not all(available_formats().values()):
-        pytest.skip("CAD ekleri kurulu değil.")
+        pytest.skip("CAD add-ons not installed.")
     try:
         root = tk.Tk()
     except tk.TclError as error:
@@ -318,10 +318,10 @@ def test_desktop_builds_nine_cad_files_loads_plan_and_applies_unknown_quality_ta
                 assert pilot.fields["product"].get() == product
                 assert pilot.fields["seconds"].get() == "0" and pilot.timer.started is None
                 assert pilot.fields["participant"].get() == "UI-DEMO"
-                assert pilot.kind.get().startswith("Eğitim") and not pilot.consent.get()
-                assert all(v.get() == "Bilinmiyor" for v in pilot.check_vars.values())
-                assert pilot.task_status.get() == "Başarısız"
-                assert "yarıçap" in pilot.required_hint.get()
+                assert pilot.kind.get().startswith("Training") and not pilot.consent.get()
+                assert all(v.get() == "Unknown" for v in pilot.check_vars.values())
+                assert pilot.task_status.get() == "Failed"
+                assert "radius" in pilot.required_hint.get()
                 assert not pilot.study.trials and pilot.evidence == {}
         old_plan = prep.plan
         (path.parent / "ring/reconstruction.dxf").write_bytes(b"corrupt")

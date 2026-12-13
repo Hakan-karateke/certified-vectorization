@@ -1,0 +1,1063 @@
+{
+ "wall_seconds": 3249.113174500002,
+ "records": [
+  {
+   "id": "piston_face",
+   "epsilon": 1.0,
+   "width": 520,
+   "height": 530,
+   "rings": 280,
+   "reference_edges": 20730,
+   "contacts": 40,
+   "polygon": {
+    "edge_count": 2333,
+    "lower_bound": 2290,
+    "optimal": false,
+    "feasible": true,
+    "gap": 43,
+    "incumbent_source": "dive",
+    "dive_nodes": 512,
+    "search_nodes": 4006,
+    "ringwise_edge_count": 2057,
+    "search_seconds": 493.2429615000001,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.999912214353604,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 9.649867699990864,
+    "without_dive": {
+     "edge_count": 41460,
+     "gap": 39170,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1349,
+    "lower_bound": 1349,
+    "conflicting_pieces": 119,
+    "search_seconds": 323.61654519999865
+   },
+   "line_arc": {
+    "pieces": 1381,
+    "arcs": 975,
+    "lower_bound": 1349,
+    "gap": 32,
+    "repair_rounds": 6,
+    "search_seconds": 493.8582701999985,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9867874102534251,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 15.944158999991487,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 149869
+   },
+   "g1": {
+    "pieces": 1381,
+    "arcs": 1291,
+    "lower_bound": 1349,
+    "gap": 32,
+    "repair_rounds": 6,
+    "search_seconds": 55.118411599993124,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.0176416903714938,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Certified error upper bound exceeds the user tolerance.",
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 16.353960999986157,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 158399,
+    "design_corners": 880,
+    "before": {
+     "smooth_joints": 501,
+     "max_turn_deg": 139.44361401432354,
+     "median_turn_deg": 21.999771095066897,
+     "share_within_1deg": 0.07584830339321358,
+     "share_within_3deg": 0.1217564870259481
+    },
+    "after": {
+     "smooth_joints": 501,
+     "max_turn_deg": 54.972011981023066,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.7884231536926147,
+     "share_within_3deg": 0.8163672654690619
+    },
+    "node_shifts": 382,
+    "reverted_rings": 18,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "piston_face",
+   "epsilon": 2.0,
+   "width": 520,
+   "height": 530,
+   "rings": 280,
+   "reference_edges": 20730,
+   "contacts": 40,
+   "polygon": {
+    "edge_count": 1586,
+    "lower_bound": 1478,
+    "optimal": false,
+    "feasible": true,
+    "gap": 108,
+    "incumbent_source": "dive",
+    "dive_nodes": 950,
+    "search_nodes": 4749,
+    "ringwise_edge_count": 1313,
+    "search_seconds": 429.2618197999982,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9994346994114147,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 8.662480800005142,
+    "without_dive": {
+     "edge_count": 41460,
+     "gap": 39982,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1031,
+    "lower_bound": 1031,
+    "conflicting_pieces": 529,
+    "search_seconds": 140.10579750000034
+   },
+   "line_arc": {
+    "pieces": 1256,
+    "arcs": 613,
+    "lower_bound": 1031,
+    "gap": 225,
+    "repair_rounds": 30,
+    "search_seconds": 280.5402579999936,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.980856581573412,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 12.001298999995925,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 137510
+   },
+   "g1": {
+    "pieces": 1256,
+    "arcs": 851,
+    "lower_bound": 1031,
+    "gap": 225,
+    "repair_rounds": 30,
+    "search_seconds": 77.40680150000844,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9863734987587134,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 14.283865900011733,
+    "dxf_deviation": 7.275957614183426e-12,
+    "dxf_bytes": 143670,
+    "design_corners": 583,
+    "before": {
+     "smooth_joints": 673,
+     "max_turn_deg": 145.49147701233156,
+     "median_turn_deg": 33.69006752597978,
+     "share_within_1deg": 0.10698365527488855,
+     "share_within_3deg": 0.150074294205052
+    },
+    "after": {
+     "smooth_joints": 673,
+     "max_turn_deg": 144.46232220802563,
+     "median_turn_deg": 11.904782620159946,
+     "share_within_1deg": 0.3952451708766716,
+     "share_within_3deg": 0.4264487369985141
+    },
+    "node_shifts": 158,
+    "reverted_rings": 144,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "piston_section",
+   "epsilon": 1.0,
+   "width": 255,
+   "height": 525,
+   "rings": 346,
+   "reference_edges": 21836,
+   "contacts": 13,
+   "polygon": {
+    "edge_count": 2409,
+    "lower_bound": 2400,
+    "optimal": false,
+    "feasible": true,
+    "gap": 9,
+    "incumbent_source": "dive",
+    "dive_nodes": 104,
+    "search_nodes": 4068,
+    "ringwise_edge_count": 2362,
+    "search_seconds": 1739.2992225999915,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9992581818164084,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 9.834329499994055,
+    "without_dive": {
+     "edge_count": 43672,
+     "gap": 41272,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1704,
+    "lower_bound": 1704,
+    "conflicting_pieces": 69,
+    "search_seconds": 72.23057879999396
+   },
+   "line_arc": {
+    "pieces": 1730,
+    "arcs": 1192,
+    "lower_bound": 1704,
+    "gap": 26,
+    "repair_rounds": 5,
+    "search_seconds": 111.44285859999945,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9888865676399611,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 13.427688700001454,
+    "dxf_deviation": 1.8189894035458565e-12,
+    "dxf_bytes": 181261
+   },
+   "g1": {
+    "pieces": 1730,
+    "arcs": 1618,
+    "lower_bound": 1704,
+    "gap": 26,
+    "repair_rounds": 5,
+    "search_seconds": 46.73352389999491,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9938649070329542,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 11.340663399998448,
+    "dxf_deviation": 5.820766091346741e-11,
+    "dxf_bytes": 192772,
+    "design_corners": 1169,
+    "before": {
+     "smooth_joints": 561,
+     "max_turn_deg": 137.4197958771653,
+     "median_turn_deg": 24.513663729522563,
+     "share_within_1deg": 0.0659536541889483,
+     "share_within_3deg": 0.09982174688057041
+    },
+    "after": {
+     "smooth_joints": 561,
+     "max_turn_deg": 85.18225443861705,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.7397504456327986,
+     "share_within_3deg": 0.7593582887700535
+    },
+    "node_shifts": 413,
+    "reverted_rings": 17,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "piston_section",
+   "epsilon": 2.0,
+   "width": 255,
+   "height": 525,
+   "rings": 346,
+   "reference_edges": 21836,
+   "contacts": 13,
+   "polygon": {
+    "edge_count": 1599,
+    "lower_bound": 1590,
+    "optimal": false,
+    "feasible": true,
+    "gap": 9,
+    "incumbent_source": "dive",
+    "dive_nodes": 215,
+    "search_nodes": 8947,
+    "ringwise_edge_count": 1547,
+    "search_seconds": 1406.3278576000012,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9989496259520338,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 11.691210300006787,
+    "without_dive": {
+     "edge_count": 43672,
+     "gap": 42082,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1266,
+    "lower_bound": 1266,
+    "conflicting_pieces": 606,
+    "search_seconds": 86.62165320001077
+   },
+   "line_arc": {
+    "pieces": 1488,
+    "arcs": 734,
+    "lower_bound": 1266,
+    "gap": 222,
+    "repair_rounds": 18,
+    "search_seconds": 196.31583580000733,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9820159537145945,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 9.314070700012962,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 163605
+   },
+   "g1": {
+    "pieces": 1488,
+    "arcs": 1047,
+    "lower_bound": 1266,
+    "gap": 222,
+    "repair_rounds": 18,
+    "search_seconds": 60.005677399996785,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9850359899901795,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 11.26019840000663,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 171734,
+    "design_corners": 825,
+    "before": {
+     "smooth_joints": 663,
+     "max_turn_deg": 146.58341860468707,
+     "median_turn_deg": 35.16325102470279,
+     "share_within_1deg": 0.07088989441930618,
+     "share_within_3deg": 0.08144796380090498
+    },
+    "after": {
+     "smooth_joints": 663,
+     "max_turn_deg": 146.58341860468707,
+     "median_turn_deg": 11.007275022265018,
+     "share_within_1deg": 0.4117647058823529,
+     "share_within_3deg": 0.43288084464555054
+    },
+    "node_shifts": 227,
+    "reverted_rings": 161,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "plunger_end_view",
+   "epsilon": 1.0,
+   "width": 510,
+   "height": 600,
+   "rings": 36,
+   "reference_edges": 6574,
+   "contacts": 2,
+   "polygon": {
+    "edge_count": 668,
+    "lower_bound": 668,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "search",
+    "dive_nodes": 21,
+    "search_nodes": 232,
+    "ringwise_edge_count": 661,
+    "search_seconds": 14.182040400002734,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9999492668118817,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.9715523999911966
+   },
+   "line_arc_ringwise": {
+    "pieces": 316,
+    "lower_bound": 316,
+    "conflicting_pieces": 6,
+    "search_seconds": 178.14538329999777
+   },
+   "line_arc": {
+    "pieces": 317,
+    "arcs": 254,
+    "lower_bound": 316,
+    "gap": 1,
+    "repair_rounds": 2,
+    "search_seconds": 208.83353960000386,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9857486317857517,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 6.023700500008999,
+    "dxf_deviation": 2.2737367544323206e-13,
+    "dxf_bytes": 41968
+   },
+   "g1": {
+    "pieces": 317,
+    "arcs": 296,
+    "lower_bound": 316,
+    "gap": 1,
+    "repair_rounds": 2,
+    "search_seconds": 25.471050599997398,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9860279014626325,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 6.224415399992722,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 43108,
+    "design_corners": 184,
+    "before": {
+     "smooth_joints": 133,
+     "max_turn_deg": 120.52054856234615,
+     "median_turn_deg": 16.35199310964033,
+     "share_within_1deg": 0.10526315789473684,
+     "share_within_3deg": 0.16541353383458646
+    },
+    "after": {
+     "smooth_joints": 133,
+     "max_turn_deg": 38.58417504141745,
+     "median_turn_deg": 1.4331519970084292,
+     "share_within_1deg": 0.47368421052631576,
+     "share_within_3deg": 0.5864661654135338
+    },
+    "node_shifts": 105,
+    "reverted_rings": 1,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "plunger_end_view",
+   "epsilon": 2.0,
+   "width": 510,
+   "height": 600,
+   "rings": 36,
+   "reference_edges": 6574,
+   "contacts": 2,
+   "polygon": {
+    "edge_count": 405,
+    "lower_bound": 405,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "search",
+    "dive_nodes": 41,
+    "search_nodes": 2101,
+    "ringwise_edge_count": 398,
+    "search_seconds": 69.19056619999174,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9986095558612467,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 0.5931436999962898
+   },
+   "line_arc_ringwise": {
+    "pieces": 231,
+    "lower_bound": 231,
+    "conflicting_pieces": 40,
+    "search_seconds": 79.87119389999134
+   },
+   "line_arc": {
+    "pieces": 250,
+    "arcs": 176,
+    "lower_bound": 231,
+    "gap": 19,
+    "repair_rounds": 6,
+    "search_seconds": 146.46272299998964,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9835184220283661,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 5.627462999997078,
+    "dxf_deviation": 1.7053025658242404e-13,
+    "dxf_bytes": 38338
+   },
+   "g1": {
+    "pieces": 250,
+    "arcs": 207,
+    "lower_bound": 231,
+    "gap": 19,
+    "repair_rounds": 6,
+    "search_seconds": 24.73268040000403,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9857220068720134,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 5.228055799991125,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 39145,
+    "design_corners": 139,
+    "before": {
+     "smooth_joints": 111,
+     "max_turn_deg": 116.56505117707799,
+     "median_turn_deg": 16.967264317522595,
+     "share_within_1deg": 0.10810810810810811,
+     "share_within_3deg": 0.15315315315315314
+    },
+    "after": {
+     "smooth_joints": 111,
+     "max_turn_deg": 55.20248863561756,
+     "median_turn_deg": 0.3614085654825701,
+     "share_within_1deg": 0.5315315315315315,
+     "share_within_3deg": 0.5495495495495496
+    },
+    "node_shifts": 65,
+    "reverted_rings": 7,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "cylinder_head",
+   "epsilon": 1.0,
+   "width": 360,
+   "height": 375,
+   "rings": 82,
+   "reference_edges": 7208,
+   "contacts": 39,
+   "polygon": {
+    "edge_count": 1020,
+    "lower_bound": 1020,
+    "optimal": true,
+    "feasible": true,
+    "gap": 0,
+    "incumbent_source": "dive",
+    "dive_nodes": 6,
+    "search_nodes": 178,
+    "ringwise_edge_count": 1001,
+    "search_seconds": 4.997333399995114,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9997099353110547,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.3635205000027781
+   },
+   "line_arc_ringwise": {
+    "pieces": 502,
+    "lower_bound": 502,
+    "conflicting_pieces": 42,
+    "search_seconds": 157.97259940000367
+   },
+   "line_arc": {
+    "pieces": 513,
+    "arcs": 419,
+    "lower_bound": 502,
+    "gap": 11,
+    "repair_rounds": 7,
+    "search_seconds": 296.31867920000514,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.986606119952985,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 8.107348300007288,
+    "dxf_deviation": 1.4210854715202004e-13,
+    "dxf_bytes": 62663
+   },
+   "g1": {
+    "pieces": 513,
+    "arcs": 479,
+    "lower_bound": 502,
+    "gap": 11,
+    "repair_rounds": 7,
+    "search_seconds": 22.94224759998906,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9869983342471578,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 8.749991599994246,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 64286,
+    "design_corners": 344,
+    "before": {
+     "smooth_joints": 169,
+     "max_turn_deg": 133.1011519585242,
+     "median_turn_deg": 22.40934497092399,
+     "share_within_1deg": 0.07100591715976332,
+     "share_within_3deg": 0.17159763313609466
+    },
+    "after": {
+     "smooth_joints": 169,
+     "max_turn_deg": 82.07569363923427,
+     "median_turn_deg": 0.03821634859720688,
+     "share_within_1deg": 0.591715976331361,
+     "share_within_3deg": 0.6923076923076923
+    },
+    "node_shifts": 104,
+    "reverted_rings": 11,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "cylinder_head",
+   "epsilon": 2.0,
+   "width": 360,
+   "height": 375,
+   "rings": 82,
+   "reference_edges": 7208,
+   "contacts": 39,
+   "polygon": {
+    "edge_count": 618,
+    "lower_bound": 608,
+    "optimal": false,
+    "feasible": true,
+    "gap": 10,
+    "incumbent_source": "dive",
+    "dive_nodes": 40,
+    "search_nodes": 3207,
+    "ringwise_edge_count": 588,
+    "search_seconds": 17.355996899990714,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9986829477059351,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.170752199992421,
+    "without_dive": {
+     "edge_count": 14416,
+     "gap": 13808,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 376,
+    "lower_bound": 376,
+    "conflicting_pieces": 100,
+    "search_seconds": 154.2491000000009
+   },
+   "line_arc": {
+    "pieces": 420,
+    "arcs": 264,
+    "lower_bound": 376,
+    "gap": 44,
+    "repair_rounds": 14,
+    "search_seconds": 316.40912700000627,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9809802347197258,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 6.14350029999332,
+    "dxf_deviation": 1.4210854715202004e-13,
+    "dxf_bytes": 56459
+   },
+   "g1": {
+    "pieces": 420,
+    "arcs": 322,
+    "lower_bound": 376,
+    "gap": 44,
+    "repair_rounds": 14,
+    "search_seconds": 25.19541530001152,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9861433709804446,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 6.880941999988863,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 57954,
+    "design_corners": 231,
+    "before": {
+     "smooth_joints": 189,
+     "max_turn_deg": 148.96152847003603,
+     "median_turn_deg": 24.660126468295235,
+     "share_within_1deg": 0.1164021164021164,
+     "share_within_3deg": 0.1693121693121693
+    },
+    "after": {
+     "smooth_joints": 189,
+     "max_turn_deg": 126.86989764584402,
+     "median_turn_deg": 0.057324436952133934,
+     "share_within_1deg": 0.5767195767195767,
+     "share_within_3deg": 0.6084656084656085
+    },
+    "node_shifts": 67,
+    "reverted_rings": 24,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "cylinder_head_section",
+   "epsilon": 1.0,
+   "width": 80,
+   "height": 355,
+   "rings": 194,
+   "reference_edges": 4770,
+   "contacts": 138,
+   "polygon": {
+    "edge_count": 983,
+    "lower_bound": 872,
+    "optimal": false,
+    "feasible": true,
+    "gap": 111,
+    "incumbent_source": "dive",
+    "dive_nodes": 255,
+    "search_nodes": 3781,
+    "ringwise_edge_count": 901,
+    "search_seconds": 48.888498899992555,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9990723142674011,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.3275378000107594,
+    "without_dive": {
+     "edge_count": 9540,
+     "gap": 8668,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 768,
+    "lower_bound": 768,
+    "conflicting_pieces": 71,
+    "search_seconds": 13.152191999994102
+   },
+   "line_arc": {
+    "pieces": 784,
+    "arcs": 453,
+    "lower_bound": 768,
+    "gap": 16,
+    "repair_rounds": 4,
+    "search_seconds": 18.45347340000444,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.985342910439807,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 5.775853400002234,
+    "dxf_deviation": 1.1790568521519162e-13,
+    "dxf_bytes": 99000
+   },
+   "g1": {
+    "pieces": 784,
+    "arcs": 545,
+    "lower_bound": 768,
+    "gap": 16,
+    "repair_rounds": 4,
+    "search_seconds": 15.553706599996076,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.986061147907375,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 6.550143300002674,
+    "dxf_deviation": 1.8189894035458565e-12,
+    "dxf_bytes": 101496,
+    "design_corners": 577,
+    "before": {
+     "smooth_joints": 207,
+     "max_turn_deg": 114.0505765537473,
+     "median_turn_deg": 1.191416662405145,
+     "share_within_1deg": 0.4927536231884058,
+     "share_within_3deg": 0.5072463768115942
+    },
+    "after": {
+     "smooth_joints": 207,
+     "max_turn_deg": 103.02585592481205,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.8695652173913043,
+     "share_within_3deg": 0.8840579710144928
+    },
+    "node_shifts": 69,
+    "reverted_rings": 10,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "cylinder_head_section",
+   "epsilon": 2.0,
+   "width": 80,
+   "height": 355,
+   "rings": 194,
+   "reference_edges": 4770,
+   "contacts": 138,
+   "polygon": {
+    "edge_count": 798,
+    "lower_bound": 671,
+    "optimal": false,
+    "feasible": true,
+    "gap": 127,
+    "incumbent_source": "dive",
+    "dive_nodes": 298,
+    "search_nodes": 3930,
+    "ringwise_edge_count": 695,
+    "search_seconds": 45.11311389999173,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9914823936126975,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 1.1223785999900429,
+    "without_dive": {
+     "edge_count": 9540,
+     "gap": 8869,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 663,
+    "lower_bound": 663,
+    "conflicting_pieces": 483,
+    "search_seconds": 15.321547100000316
+   },
+   "line_arc": {
+    "pieces": 965,
+    "arcs": 226,
+    "lower_bound": 663,
+    "gap": 302,
+    "repair_rounds": 30,
+    "search_seconds": 43.87010280000686,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.980064152578019,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 4.16333239999949,
+    "dxf_deviation": 1.305622276959184e-13,
+    "dxf_bytes": 97180
+   },
+   "g1": {
+    "pieces": 965,
+    "arcs": 298,
+    "lower_bound": 663,
+    "gap": 302,
+    "repair_rounds": 30,
+    "search_seconds": 47.43086150000454,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9827214756813965,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 4.758668399997987,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 99045,
+    "design_corners": 310,
+    "before": {
+     "smooth_joints": 655,
+     "max_turn_deg": 150.94539590092285,
+     "median_turn_deg": 63.43494882292201,
+     "share_within_1deg": 0.183206106870229,
+     "share_within_3deg": 0.19236641221374046
+    },
+    "after": {
+     "smooth_joints": 655,
+     "max_turn_deg": 150.94539590092285,
+     "median_turn_deg": 51.777347803457374,
+     "share_within_1deg": 0.2580152671755725,
+     "share_within_3deg": 0.2687022900763359
+    },
+    "node_shifts": 43,
+    "reverted_rings": 165,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "steam_cylinder_end",
+   "epsilon": 1.0,
+   "width": 390,
+   "height": 455,
+   "rings": 492,
+   "reference_edges": 12118,
+   "contacts": 384,
+   "polygon": {
+    "edge_count": 3257,
+    "lower_bound": 2754,
+    "optimal": false,
+    "feasible": true,
+    "gap": 503,
+    "incumbent_source": "dive",
+    "dive_nodes": 1136,
+    "search_nodes": 5780,
+    "ringwise_edge_count": 2523,
+    "search_seconds": 654.433770100004,
+    "certificate_status": "proven",
+    "certified_upper_bound": 0.9998883562992051,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 4.8231334000010975,
+    "without_dive": {
+     "edge_count": 24236,
+     "gap": 21482,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1961,
+    "lower_bound": 1961,
+    "conflicting_pieces": 281,
+    "search_seconds": 77.92073310000706
+   },
+   "line_arc": {
+    "pieces": 2041,
+    "arcs": 1162,
+    "lower_bound": 1961,
+    "gap": 80,
+    "repair_rounds": 14,
+    "search_seconds": 151.84261170000536,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9885385741027396,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 13.798163600004045,
+    "dxf_deviation": 9.094947017729282e-13,
+    "dxf_bytes": 226748
+   },
+   "g1": {
+    "pieces": 2041,
+    "arcs": 1401,
+    "lower_bound": 1961,
+    "gap": 80,
+    "repair_rounds": 14,
+    "search_seconds": 41.74943679998978,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 0.9872593748566738,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 13.160355900006834,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 233115,
+    "design_corners": 1422,
+    "before": {
+     "smooth_joints": 619,
+     "max_turn_deg": 135.0,
+     "median_turn_deg": 13.33382046185229,
+     "share_within_1deg": 0.35864297253634897,
+     "share_within_3deg": 0.38287560581583197
+    },
+    "after": {
+     "smooth_joints": 619,
+     "max_turn_deg": 135.0,
+     "median_turn_deg": 0.0,
+     "share_within_1deg": 0.7334410339256866,
+     "share_within_3deg": 0.7609046849757674
+    },
+    "node_shifts": 227,
+    "reverted_rings": 49,
+    "unverified_pieces": 0
+   }
+  },
+  {
+   "id": "steam_cylinder_end",
+   "epsilon": 2.0,
+   "width": 390,
+   "height": 455,
+   "rings": 492,
+   "reference_edges": 12118,
+   "contacts": 384,
+   "polygon": {
+    "edge_count": 2691,
+    "lower_bound": 2144,
+    "optimal": false,
+    "feasible": true,
+    "gap": 547,
+    "incumbent_source": "dive",
+    "dive_nodes": 1298,
+    "search_nodes": 6083,
+    "ringwise_edge_count": 1869,
+    "search_seconds": 643.2257313000009,
+    "certificate_status": "proven",
+    "certified_upper_bound": 1.9985428083517387,
+    "topology_method": "exact_contact_preserving_polygon_embedding",
+    "certificate_reasons": [],
+    "certify_seconds": 4.108280600004946,
+    "without_dive": {
+     "edge_count": 24236,
+     "gap": 22092,
+     "incumbent_source": "all_nodes"
+    }
+   },
+   "line_arc_ringwise": {
+    "pieces": 1688,
+    "lower_bound": 1688,
+    "conflicting_pieces": 1130,
+    "search_seconds": 122.89347700000508
+   },
+   "line_arc": {
+    "pieces": 2726,
+    "arcs": 571,
+    "lower_bound": 1688,
+    "gap": 1038,
+    "repair_rounds": 30,
+    "search_seconds": 207.85738060000585,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.980801503506106,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 7.324878700004774,
+    "dxf_deviation": 4.547473508864641e-13,
+    "dxf_bytes": 227547
+   },
+   "g1": {
+    "pieces": 2726,
+    "arcs": 753,
+    "lower_bound": 1688,
+    "gap": 1038,
+    "repair_rounds": 30,
+    "search_seconds": 75.03799310000613,
+    "certificate_status": "undetermined",
+    "certified_upper_bound": 1.9845055867360542,
+    "topology_method": null,
+    "certificate_reasons": [
+     "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
+    ],
+    "certify_seconds": 8.166311900000437,
+    "dxf_deviation": 3.637978807091713e-12,
+    "dxf_bytes": 232137,
+    "design_corners": 1046,
+    "before": {
+     "smooth_joints": 1680,
+     "max_turn_deg": 149.03624346792648,
+     "median_turn_deg": 33.28059548278523,
+     "share_within_1deg": 0.35833333333333334,
+     "share_within_3deg": 0.368452380952381
+    },
+    "after": {
+     "smooth_joints": 1680,
+     "max_turn_deg": 149.03624346792648,
+     "median_turn_deg": 5.634213302074247,
+     "share_within_1deg": 0.48095238095238096,
+     "share_within_3deg": 0.49166666666666664
+    },
+    "node_shifts": 176,
+    "reverted_rings": 360,
+    "unverified_pieces": 0
+   }
+  }
+ ]
+}

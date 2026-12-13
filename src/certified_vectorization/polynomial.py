@@ -1,4 +1,4 @@
-"""Sınır örneklerine SVD ile sıfır olmayan örtük polinom uydurur."""
+"""Fits a non-zero implicit polynomial to boundary samples via SVD."""
 
 import numpy as np
 from numpy.typing import NDArray
@@ -10,24 +10,24 @@ from .models import PolynomialFit
 def fit_polynomial(
     points: NDArray[np.float64], degree: int, plane: float = 1000.0
 ) -> PolynomialFit:
-    """F(u,v)=sum(c_ij u^i v^j)=0 polinomunun katsayılarını hesaplar.
+    """Computes the coefficients of the polynomial F(u,v)=sum(c_ij u^i v^j)=0.
 
     Args:
-        points: (N, 2) koordinat dizisi; x ve y 0..plane düzlemindedir.
-        degree: Toplam derece üst sınırı; 2..12.
-        plane: Çalışma düzleminin kenarı; normalizasyon yarısına göre yapılır.
+        points: (N, 2) coordinate array; x and y lie in the 0..plane plane.
+        degree: Upper bound on total degree; 2..12.
+        plane: Side of the working plane; normalization is relative to its half.
 
     Returns:
-        ||c||₂=1 koşuluyla ||A c||₂'yi en aza indiren katsayılar ve tanı ölçümleri.
-        u=(x-h)/h ve v=(y-h)/h, h=plane/2 kullanılır. Küçük artık, doğru sıfır
-        kümesini garanti etmez; fazladan dallar ve tekillikler oluşabilir.
+        Coefficients minimising ||A c||₂ subject to ||c||₂=1, and diagnostic measures.
+        Uses u=(x-h)/h and v=(y-h)/h, h=plane/2. A small residual does not guarantee
+        the correct zero set; extra branches and singularities may occur.
 
     Raises:
-        ValueError: Noktalar sonlu değilse, biçim yanlışsa veya örnek sayısı yetersizse.
+        ValueError: If the points are not finite, have the wrong shape or are too few.
     """
     points = np.asarray(points, dtype=float)
     if not isinstance(degree, int) or not 2 <= degree <= 12:
-        raise ValueError("Polinom derecesi 2..12 arasında olmalıdır.")
+        raise ValueError("Polynomial degree must be in 2..12.")
     powers = [(i, total - i) for total in range(degree + 1) for i in range(total + 1)]
     if (
         points.ndim != 2
@@ -35,13 +35,13 @@ def fit_polynomial(
         or len(points) < len(powers)
         or not np.isfinite(points).all()
     ):
-        raise ValueError("Polinom için yeterli sayıda sonlu (x,y) örneği gereklidir.")
+        raise ValueError("Polynomial requires a sufficient number of finite (x,y) samples.")
     half = plane / 2
     u, v = ((points - half) / half).T
     matrix = np.column_stack([u**i * v**j for i, j in powers])
     _, singular_values, vh = svd(matrix, full_matrices=False, lapack_driver="gesvd")
     coefficients = vh[-1]
-    # SVD'nin işaret belirsizliği, en büyük katsayı pozitif yapılarak giderilir.
+    # The sign ambiguity of the SVD is resolved by making the largest coefficient positive.
     coefficients *= 1 if coefficients[np.argmax(np.abs(coefficients))] >= 0 else -1
     residual = matrix @ coefficients
     du = np.zeros_like(u)
@@ -52,7 +52,7 @@ def fit_polynomial(
         if j:
             dv += coefficient * j * u**i * v ** (j - 1)
     gradient = np.hypot(du, dv) / half
-    # Tekil gradyanlarda mesafe yaklaşımı tanımsızdır; küçük bir sayıya bölünmez.
+    # The distance approximation is undefined at singular gradients; do not divide by a tiny number.
     valid = gradient > 1e-12
     distance = float(np.sqrt(np.mean((residual / gradient) ** 2))) if valid.all() else None
     smallest = singular_values[-1]
@@ -75,15 +75,15 @@ def fit_polynomial(
 def evaluate_polynomial(
     fit: PolynomialFit, x: NDArray[np.float64], y: NDArray[np.float64]
 ) -> NDArray[np.float64]:
-    """Verilen x/y dizilerinde F değerlerini, yayınlama kurallarıyla aynı biçimde döndürür.
+    """Returns F values on the given x/y arrays, with the same shape as broadcasting yields.
 
     Args:
-        fit: Normalize koordinatlardaki polinom katsayıları.
-        x: Kartezyen x koordinatları; NumPy broadcasting desteklenir.
-        y: Kartezyen y koordinatları.
+        fit: Polynomial coefficients in normalized coordinates.
+        x: Cartesian x coordinates; NumPy broadcasting is supported.
+        y: Cartesian y coordinates.
 
     Returns:
-        x ve y'nin ortak yayınlama biçiminde F(x,y) değerleri.
+        F(x,y) values in the common broadcast shape of x and y.
     """
     half = float(fit.diagnostics.get("plane", 1000.0)) / 2
     u, v = (np.asarray(x) - half) / half, (np.asarray(y) - half) / half
@@ -94,10 +94,10 @@ def evaluate_polynomial(
 
 
 def polynomial_diagnostics(fit: PolynomialFit, boundaries: list) -> dict:
-    """501x501 ızgarada sıfır dallarını araştırır; tamlık garantisi üretmez.
+    """Searches for zero branches on a 501x501 grid; gives no completeness guarantee.
 
-    Marching-squares alt piksel dalları kaçırabilir. Bu nedenle polinom otomatik
-    kabul edilen sınır modeli değildir; görüntülenen dallar projede saklanır.
+    Marching squares can miss sub-pixel branches. Hence the polynomial is not an
+    automatically accepted boundary model; displayed branches are stored in the project.
     """
     from matplotlib.figure import Figure
     from scipy.spatial import cKDTree
@@ -134,5 +134,5 @@ def polynomial_diagnostics(fit: PolynomialFit, boundaries: list) -> dict:
         "sampled_point_cloud_distance": maximum,
         "sampled_point_cloud_rms": rms,
         "geometric_error_upper_bound": None,
-        "warning": "Izgara ek dalları/kayıp bileşenleri kesin dışlamaz. Cebirsel artık geometrik hata değildir.",
+        "warning": "Grid does not rigorously exclude extra branches/missing components. Algebraic residual is not geometric error.",
     }

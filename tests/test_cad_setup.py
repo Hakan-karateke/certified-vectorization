@@ -1,4 +1,4 @@
-"""Program dosyası, kullanıcı beyanı ve ürün uyumluluğunu ayıran yerel hazırlık testleri."""
+"""Local readiness tests that separate program files, user declarations and product compatibility."""
 
 import json
 from threading import Event
@@ -19,7 +19,7 @@ from certified_vectorization.fitting import AnalysisCancelled
 
 
 def test_programs_roundtrip_moved_path_is_not_ready_and_invalid_save_preserves_old(tmp_path):
-    """Taşınmış uygulama ve geçersiz ilk açılış kaydı yanlış başarı üretmez."""
+    """A moved application and an invalid first-launch record do not yield false success."""
     exe = tmp_path / "FreeCAD.exe"
     exe.write_bytes(b"not executable: path fixture only")
     command = tmp_path / "freecadcmd.exe"
@@ -42,7 +42,7 @@ def test_programs_roundtrip_moved_path_is_not_ready_and_invalid_save_preserves_o
     assert not readiness(load_programs(path))["programs"]["FreeCAD"]["ready_for_manual_trial"]
     original = path.read_bytes()
     loaded.programs["SolidWorks"].first_launch_confirmed = True
-    with pytest.raises(ValueError, match="İlk açılış"):
+    with pytest.raises(ValueError, match="First-launch confirmation"):
         save_programs(loaded, path)
     assert path.read_bytes() == original
 
@@ -69,7 +69,7 @@ def test_corrupt_settings_are_rejected(tmp_path, data):
 
 
 def test_bounded_discovery_cancellation_and_explicit_launch(tmp_path, monkeypatch):
-    """Tarama hiçbir program çalıştırmaz; yalnız açık başlatma eylemi süreç oluşturur."""
+    """Scanning runs no program; only the explicit launch action creates a process."""
     directory = tmp_path / "CAD/AutoCAD/bin"
     directory.mkdir(parents=True)
     exe = directory / "acad.exe"

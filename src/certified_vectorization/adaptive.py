@@ -1,4 +1,4 @@
-"""Çok ölçekli köşeler ve sonlu aday grafiğinde maliyet en küçük yol araması."""
+"""Multi-scale corners and minimum-cost path search in a finite candidate graph."""
 
 from threading import Event
 
@@ -10,11 +10,11 @@ from .models import Boundary, CurvePiece
 
 
 def _fit_cubic(q: np.ndarray, target: float) -> tuple[np.ndarray, float] | None:
-    """Sabit uçlarla kübik uydurur; monoton yeniden parametreleme uygular.
+    """Fits a cubic with fixed endpoints; applies monotone reparametrisation.
 
-    Referansın her kenarına karşı fark kübiğinin Bernstein kontrol normları
-    bütün parametre aralığı için eşleşme üst sınırı verir. Bu aday üretimindeki
-    float64 sınırıdır; bağımsız ölçüm ve isteğe bağlı sertifika ayrıca yapılır.
+    The Bernstein control norms of the difference cubic against each reference edge
+    give a matching upper bound over the whole parameter interval. This is the float64
+    bound in candidate generation; independent measurement and optional certification are done separately.
     """
     if len(q) < 3:
         return None
@@ -97,11 +97,11 @@ def corner_graph(
     target_factor: float = 0.72,
     cancel: Event | None = None,
 ) -> tuple[list[CurvePiece], dict]:
-    """Köşeleri zorunlu düğüm yapıp yerel doğru/kübik grafiğinde DP çalıştırır.
+    """Makes corners mandatory nodes and runs DP on the local line/cubic graph.
 
-    Her kenar referansın ardışık bir alt zincirini temsil eder; aralık uçları
-    piksel sınırı köşeleridir. Sonuç yalnızca kurulan sonlu DAG'de en küçük
-    bit maliyetli yoldur. Global topoloji sonradan bütün modelde doğrulanır.
+    Each edge represents a consecutive sub-chain of the reference; interval endpoints
+    are pixel boundary vertices. The result is only the minimum bit-cost path in the
+    constructed finite DAG. Global topology is verified afterwards on the whole model.
     """
     v = np.asarray(boundary.vertices, dtype=float)
     lengths = np.linalg.norm(np.roll(v, -1, axis=0) - v, axis=1)
@@ -141,8 +141,8 @@ def corner_graph(
     )
     lookup = {tuple(p): i for i, p in enumerate(v)}
     nodes = sorted({0, len(v), *[lookup[tuple(p)] for p in guide.vertices]})
-    # Köşe adayları güvenli RDP kılavuzundaki en yakın köşeye taşınır; yeni
-    # uç eklemek kılavuzun yerel hata koşulunu bozmasın.
+    # Corner candidates are moved to the nearest vertex of the safe RDP guide; adding a new
+    # endpoint must not break the local error condition of the guide.
     corners = sorted(
         {
             min(nodes[:-1], key=lambda i: min(abs(s[i] - s[c]), s[-1] - abs(s[i] - s[c])))
@@ -150,7 +150,7 @@ def corner_graph(
         }
     )
     if len(nodes) > 768:
-        raise ValueError("Köşe grafiği 768 düğüm sınırını aştı.")
+        raise ValueError("Corner graph exceeded the 768-node limit.")
     q = np.vstack([v, v[0]])
     forced = set(corners + [len(v)])
     costs = [float("inf")] * len(nodes)
@@ -162,7 +162,7 @@ def corner_graph(
         if cancel is not None and cancel.is_set():
             from .fitting import AnalysisCancelled
 
-            raise AnalysisCancelled("Köşe grafiği araması iptal edildi.")
+            raise AnalysisCancelled("Corner graph search cancelled.")
         stop = next((j for j in range(i + 1, len(nodes)) if nodes[j] in forced), len(nodes) - 1)
         for j in range(i + 1, min(stop, i + 24) + 1):
             chain = q[start : nodes[j] + 1]
@@ -193,7 +193,7 @@ def corner_graph(
                 costs[j] = costs[i] + weight
                 predecessors[j] = (i, piece)
     if len(nodes) - 1 not in predecessors:
-        raise ValueError("Köşe grafiğinde toleransı sağlayan tam yol bulunamadı.")
+        raise ValueError("No complete path satisfying the tolerance found in the corner graph.")
     pieces = []
     position = len(nodes) - 1
     while position:

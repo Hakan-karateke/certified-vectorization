@@ -1,7 +1,7 @@
-"""Dışa yuvarlanan aralıklar ve rasyonel Bernstein/Jordan yeter koşul sertifikaları.
+"""Outward-rounded intervals and rational Bernstein/Jordan sufficient-condition certificates.
 
-Sertifika kayıtlı binary64 katsayılarını tam dyadik sayılar olarak yorumlar.
-Genel örtük eğri topolojisi çözülmez; desteklenmeyen/belirsiz durumda proven=False.
+The certificate interprets stored binary64 coefficients as exact dyadic numbers.
+General implicit-curve topology is not solved; unsupported/undetermined cases give proven=False.
 """
 
 from fractions import Fraction as Q
@@ -20,12 +20,12 @@ from .topology_simplification import verify_simplification
 CERTIFICATE_VERSION = "1.3"
 
 
-# Halka başına örnek üst sınırı; büyük girdi deneylerinde yükseltilebilir.
+# Per-ring sample limit; can be raised for large-input experiments.
 MAX_SAMPLES = 500_000
 
 
 def _split(c: list[tuple]) -> tuple[list, list]:
-    """Bernstein kontrol dizisini t=1/2'de tam rasyonel olarak böler."""
+    """Splits a Bernstein control sequence exactly (rationally) at t=1/2."""
     levels = [c]
     while len(levels[-1]) > 1:
         levels.append(
@@ -40,10 +40,10 @@ def _split(c: list[tuple]) -> tuple[list, list]:
 def _flatten_rational(
     original: list, tolerance: float, homogeneous: bool = False
 ) -> tuple[list, float]:
-    """Tam katsayılı polinom/rasyonel Bernstein dizisini kontrollü böler.
+    """Subdivides an exact-coefficient polynomial/rational Bernstein sequence under control.
 
-    Homojen kontrollerde bütün ağırlıklar pozitiftir; Öklid kontrollerinin
-    dışbükey zarfı aynı kapsül ve topoloji yeter koşullarını sağlar.
+    In homogeneous controls all weights are positive; the convex hull of the
+    Euclidean controls satisfies the same capsule and topology sufficient conditions.
     """
     pending = [(original, 0)]
     leaves = []
@@ -52,7 +52,7 @@ def _flatten_rational(
         raw, depth = pending.pop()
         if homogeneous:
             if any(h[2] <= 0 for h in raw):
-                raise ValueError("Rasyonel yayda pozitif ağırlık koşulu sağlanmıyor.")
+                raise ValueError("Positive-weight condition fails on the rational arc.")
             c = [(h[0] / h[2], h[1] / h[2]) for h in raw]
         else:
             c = raw
@@ -81,12 +81,12 @@ def _flatten_rational(
             left, right = _split(raw)
             pending.extend([(right, depth + 1), (left, depth + 1)])
         else:
-            raise ValueError("Rasyonel Bézier sertifikası kaynak sınırında belirsiz kaldı.")
+            raise ValueError("Rational Bézier certificate remained undetermined at the resource limit.")
     return leaves, maximum
 
 
 def _verified_leaves(piece: CurvePiece, tolerance: float) -> tuple[list, float]:
-    """Doğru/Bézier/B-spline için tam rasyonel ve aralık kontrollü yapraklar üretir."""
+    """Produces exact rational, interval-controlled leaves for line/Bézier/B-spline."""
     if is_rational_arc(piece):
         return _flatten_rational(homogeneous_controls(piece), tolerance, homogeneous=True)
     if piece.kind == "line":
@@ -96,24 +96,24 @@ def _verified_leaves(piece: CurvePiece, tolerance: float) -> tuple[list, float]:
     elif piece.kind == "bspline":
         spans = bezier_spans(piece)
     else:
-        raise ValueError(f"Bu sertifika {piece.kind} ailesini desteklemiyor.")
+        raise ValueError(f"This certificate does not support the {piece.kind} family.")
     leaves, maximum = [], 0.0
     for controls in spans:
         parts, bound = _flatten_rational(controls, tolerance)
         leaves.extend(parts)
         maximum = max(maximum, bound)
         if len(leaves) > 20000:
-            raise ValueError("Rasyonel eğri 20.000 yaprak sınırını aştı.")
+            raise ValueError("Rational curve exceeded the 20,000-leaf limit.")
     return leaves, maximum
 
 
 def _cover(ring: np.ndarray, spacing: float) -> tuple[Interval, float]:
-    """Her kenardaki gerçek rasyonel k/n örneklerini ve yay boşluğu üstünü kapsar."""
+    """Covers the true rational k/n samples on every edge and the arc-gap upper bound."""
     a, b = ring[:-1], ring[1:]
     lengths = _norm_upper(Interval.point(b) - Interval.point(a))
     counts = np.maximum(1, np.ceil(lengths / spacing).astype(int))
     if counts.sum() > MAX_SAMPLES:
-        raise ValueError(f"Sertifika {MAX_SAMPLES} örnek sınırını aşıyor.")
+        raise ValueError(f"Certificate exceeds the {MAX_SAMPLES}-sample limit.")
     indices = np.repeat(np.arange(len(counts)), counts)
     numerator = np.concatenate([np.arange(n) for n in counts])
     denominator = np.repeat(counts, counts)
@@ -127,7 +127,7 @@ def _cover(ring: np.ndarray, spacing: float) -> tuple[Interval, float]:
 
 
 def _witness_distance(points: Interval, ring: np.ndarray) -> float:
-    """GEOS yalnızca kenar tanığı seçer; uzaklık bağımsız aralık hesabıyla kapsanır."""
+    """GEOS only selects the edge witness; the distance is enclosed by an independent interval computation."""
     a, b = ring[:-1], ring[1:]
     valid = np.any(a != b, axis=1)
     a, b = a[valid], b[valid]
@@ -135,17 +135,17 @@ def _witness_distance(points: Interval, ring: np.ndarray) -> float:
     indices = tree.nearest(shapely.points((points.lo + points.hi) / 2))
     distances = _segment_upper(points, Interval.point(a[indices]), Interval.point(b[indices]))
     if not np.isfinite(distances).all():
-        raise ValueError("Aralık sertifikası sonlu üst sınır üretemedi.")
+        raise ValueError("Interval certificate could not produce a finite upper bound.")
     return float(distances.max())
 
 
 def _cross(a: tuple, b: tuple, c: tuple) -> Q:
-    """Üç rasyonel noktanın yönlü alanının iki katını verir."""
+    """Returns twice the signed area of three rational points."""
     return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
 
 def _hull(points: list[tuple]) -> list[tuple]:
-    """Rasyonel yön testleriyle kontrol noktalarının dışbükey zarfını kurar."""
+    """Builds the convex hull of the control points with rational orientation tests."""
     vertices = sorted(set(points))
     lower = []
     for p in vertices:
@@ -161,7 +161,7 @@ def _hull(points: list[tuple]) -> list[tuple]:
 
 
 def _separated(a: list, b: list) -> bool:
-    """Dışbükey zarflara tam rasyonel ayırıcı eksen tanığı arar."""
+    """Searches for an exact rational separating-axis witness between convex hulls."""
     for hull in (a, b):
         for p, q in zip(hull, hull[1:] + hull[:1], strict=True):
             d = (q[0] - p[0], q[1] - p[1])
@@ -190,7 +190,7 @@ def _adjacent_separated(left: list, right: list) -> bool:
 
 
 def _embedded(leaves: dict[int, list]) -> bool:
-    """Monoton yapraklar, bitişik ayırıcılar ve ayrık zarflarla izotopi kurar."""
+    """Establishes isotopy via monotone leaves, adjacent separators and disjoint hulls."""
     entries = []
     for boundary, parts in leaves.items():
         for index, c in enumerate(parts):
@@ -220,8 +220,8 @@ def _embedded(leaves: dict[int, list]) -> bool:
         return False
     lo = np.asarray([entry[4] for entry in entries])
     hi = np.asarray([entry[5] for entry in entries])
-    # Dışa yuvarlanmış kutuları kesişen çiftler uzamsal dizinle bulunur (dokunma dahil);
-    # aday kümesi, bütün çiftleri tarayan kutu testiyle aynıdır.
+    # Pairs whose outward-rounded boxes intersect are found with a spatial index (touching included);
+    # the candidate set equals that of the box test over all pairs.
     boxes = shapely.box(lo[:, 0], lo[:, 1], hi[:, 0], hi[:, 1])
     first, second = shapely.STRtree(boxes).query(boxes, predicate="intersects")
     for i, j in zip(first.tolist(), second.tolist(), strict=True):
@@ -237,7 +237,7 @@ def _embedded(leaves: dict[int, list]) -> bool:
 
 
 def _inside(point: tuple, vertices: list) -> bool:
-    """Ayrıklığı önceden kanıtlanmış halkalarda tam rasyonel ışın testi yapar."""
+    """Runs an exact rational ray test on rings whose disjointness is already proven."""
     inside = False
     for a, b in zip(vertices, vertices[1:] + vertices[:1], strict=True):
         if (a[1] > point[1]) != (b[1] > point[1]):
@@ -248,7 +248,7 @@ def _inside(point: tuple, vertices: list) -> bool:
 
 
 def _signature(leaves: dict[int, list]) -> dict:
-    """Basit ayrık halkaların ebeveyn ve yön imzasını rasyonel olarak çıkarır."""
+    """Derives the parent and orientation signature of simple disjoint rings rationally."""
     vertices = {i: [c[0] for c in parts] for i, parts in leaves.items()}
     areas = {
         i: sum(a[0] * b[1] - a[1] * b[0] for a, b in zip(v, v[1:] + v[:1], strict=True))
@@ -263,11 +263,12 @@ def _signature(leaves: dict[int, list]) -> dict:
 
 
 def _envelopes_separated(grouped: dict[int, list], envelopes: dict[int, list]) -> bool:
-    """Konik bulunan halkalar arası gerçek eğri zarflarını kesin ayırır.
+    """Strictly separates the true curve hulls between rings that contain a conic.
 
-    Konikte zarf gerçek rasyonel parametreli yayı ve yaklaşık kirişi birlikte
-    kapsar; polinomda kontrol zarfıdır. Ayrıklık, eşzamanlı kiriş homotopisi
-    sırasında halkalar arası sarım/içerilme ilişkisinin değişmesini engeller.
+    For a conic the hull covers both the true rationally parametrised arc and the
+    approximating chord; for a polynomial it is the control hull. Disjointness
+    prevents the winding/containment relation between rings from changing
+    during the simultaneous chord homotopy.
     """
     entries = []
     for boundary, parts in grouped.items():
@@ -295,11 +296,11 @@ def certify(
     spacing: float = 0.5,
     delta: float = 0.025,
 ) -> dict:
-    """Hata kapsaması ve uygun doğru/Bézier ailelerinde analitik topoloji sertifikası.
+    """Error enclosure and an analytic topology certificate for suitable line/Bézier families.
 
-    Desteklenen aritmetik: sonlu normal/subnormal binary64 temel +,-,*,/ ve
-    sqrt; her işlem dışa bir ULP genişletilir. Katsayı uydurmasının doğruluğu
-    veya kaynak ideal eğri hakkında garanti değildir. Belirsizlik kabul edilmez.
+    Supported arithmetic: finite normal/subnormal binary64 basic +,-,*,/ and
+    sqrt; each operation is widened outward by one ULP. No guarantee is made about
+    the correctness of the coefficient fit or about the ideal source curve. Undetermined results are not accepted.
     """
     result = {
         "certificate_version": CERTIFICATE_VERSION,
@@ -322,17 +323,17 @@ def certify(
         or not candidate.pieces
     ):
         result["reasons"].append(
-            "Sertifika için sonlu toleranslar ve boş olmayan geometri gerekir."
+            "Certificate requires finite tolerances and non-empty geometry."
         )
         return result
     if np.finfo(float).bits != 64 or np.finfo(float).tiny / 2 == 0 or np.nextafter(0.0, 1.0) == 0:
-        result["reasons"].append("IEEE-754 binary64/subnormal aritmetik koşulları sağlanmıyor.")
+        result["reasons"].append("IEEE-754 binary64/subnormal arithmetic conditions are not met.")
         return result
     if any(
         len(p.interval) != 2 or not np.isfinite(p.interval).all() or p.interval[0] >= p.interval[1]
         for p in candidate.pieces
     ):
-        result["reasons"].append("Sertifika artan ve sonlu parça aralıkları gerektirir.")
+        result["reasons"].append("Certificate requires increasing and finite piece intervals.")
         return result
     exact = True
     for i, b in enumerate(boundaries):
@@ -361,7 +362,7 @@ def certify(
         for p in candidate.pieces:
             if p.kind in {"circle", "ellipse"} and not is_rational_arc(p):
                 if sum(part.boundary_id == p.boundary_id for part in candidate.pieces) != 1:
-                    raise ValueError("Konik sertifikası halka başına tek tam konik gerektirir.")
+                    raise ValueError("Conic certificate requires exactly one full conic per ring.")
                 parts, bound, boxes = conic_geometry(p, delta)
                 envelopes[p.boundary_id] = boxes
             else:
@@ -369,7 +370,7 @@ def certify(
             grouped.setdefault(p.boundary_id, []).extend(parts)
             maximum_delta = max(maximum_delta, bound)
         if set(grouped) != set(range(len(boundaries))):
-            raise ValueError("Sertifika sınır kimlikleri eksik.")
+            raise ValueError("Certificate is missing boundary IDs.")
         reference = {
             i: [
                 [(Q(a[0]), Q(a[1])), (Q(b[0]), Q(b[1]))]
@@ -385,7 +386,7 @@ def certify(
             parts = grouped[i]
             for a, b in zip(parts, parts[1:] + parts[:1], strict=True):
                 if a[-1] != b[0]:
-                    raise ValueError("Sertifikada tam rasyonel C0 kapanışı yok.")
+                    raise ValueError("Certificate has no exact rational C0 closure.")
             model = np.asarray([*[c[0] for c in parts], parts[-1][-1]], dtype=float)
             r, rh = _cover(ref, spacing)
             m, mh = _cover(model, spacing)
@@ -404,7 +405,7 @@ def certify(
             sample_spacing=spacing,
         )
         if not result["within_tolerance"]:
-            result["reasons"].append("Sertifikalı hata üst sınırı kullanıcı toleransını aşıyor.")
+            result["reasons"].append("Certified error upper bound exceeds the user tolerance.")
         graph_proof = None
         if "topology_witness" in candidate.metrics:
             graph_proof = verify_simplification(candidate, boundaries)
@@ -437,7 +438,7 @@ def certify(
             result["topology_method"] = "exact_contact_preserving_polygon_embedding"
         else:
             result["reasons"].append(
-                "Bernstein/Jordan yeter koşulları sağlanamadı; genel topoloji sonucu çıkarılmaz."
+                "Bernstein/Jordan sufficient conditions could not be established; no general topology conclusion is drawn."
             )
         result["status"] = (
             "proven"

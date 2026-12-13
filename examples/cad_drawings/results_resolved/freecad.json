@@ -1,0 +1,990 @@
+[
+ {
+  "dxf": "bolted_flange_eps1_g1.dxf",
+  "edges": 303,
+  "edge_types": {
+   "Circle": 282,
+   "Line": 21
+  },
+  "wires": 57,
+  "closed_wires": 57,
+  "valid_faces": 57,
+  "rings_in_dxf": 57,
+  "max_sample_distance": 1.9326762412674725e-12
+ },
+ {
+  "dxf": "bolted_flange_eps1_line_arc.dxf",
+  "edges": 303,
+  "edge_types": {
+   "Circle": 240,
+   "Line": 63
+  },
+  "wires": 57,
+  "closed_wires": 57,
+  "valid_faces": 57,
+  "rings_in_dxf": 57,
+  "max_sample_distance": 1.8528687647866062e-13
+ },
+ {
+  "dxf": "bolted_flange_eps2_g1.dxf",
+  "edges": 259,
+  "edge_types": {
+   "Line": 35,
+   "Circle": 224
+  },
+  "wires": 57,
+  "closed_wires": 57,
+  "valid_faces": 57,
+  "rings_in_dxf": 57,
+  "max_sample_distance": 1.8528687647866062e-13
+ },
+ {
+  "dxf": "bolted_flange_eps2_line_arc.dxf",
+  "edges": 259,
+  "edge_types": {
+   "Line": 90,
+   "Circle": 169
+  },
+  "wires": 57,
+  "closed_wires": 57,
+  "valid_faces": 57,
+  "rings_in_dxf": 57,
+  "max_sample_distance": 1.8528687647866062e-13
+ },
+ {
+  "dxf": "crank_and_eccentric_1_eps1_g1.dxf",
+  "edges": 457,
+  "edge_types": {
+   "Circle": 440,
+   "Line": 17
+  },
+  "wires": 71,
+  "closed_wires": 71,
+  "valid_faces": 71,
+  "rings_in_dxf": 71,
+  "max_sample_distance": 2.313883264497192e-11
+ },
+ {
+  "dxf": "crank_and_eccentric_1_eps1_line_arc.dxf",
+  "edges": 457,
+  "edge_types": {
+   "Circle": 383,
+   "Line": 74
+  },
+  "wires": 71,
+  "closed_wires": 71,
+  "valid_faces": 71,
+  "rings_in_dxf": 71,
+  "max_sample_distance": 7.219114195322618e-12
+ },
+ {
+  "dxf": "crank_and_eccentric_1_eps2_g1.dxf",
+  "edges": 363,
+  "edge_types": {
+   "Circle": 310,
+   "Line": 53
+  },
+  "wires": 71,
+  "closed_wires": 71,
+  "valid_faces": 71,
+  "rings_in_dxf": 71,
+  "max_sample_distance": 1.5347723092418164e-12
+ },
+ {
+  "dxf": "crank_and_eccentric_1_eps2_line_arc.dxf",
+  "edges": 363,
+  "edge_types": {
+   "Circle": 266,
+   "Line": 97
+  },
+  "wires": 71,
+  "closed_wires": 71,
+  "valid_faces": 71,
+  "rings_in_dxf": 71,
+  "max_sample_distance": 3.13928041384408e-13
+ },
+ {
+  "dxf": "crank_and_eccentric_2_eps1_g1.dxf",
+  "edges": 262,
+  "edge_types": {
+   "Circle": 236,
+   "Line": 26
+  },
+  "wires": 31,
+  "closed_wires": 31,
+  "valid_faces": 31,
+  "rings_in_dxf": 31,
+  "max_sample_distance": 3.171862772433087e-11
+ },
+ {
+  "dxf": "crank_and_eccentric_2_eps1_line_arc.dxf",
+  "edges": 262,
+  "edge_types": {
+   "Circle": 190,
+   "Line": 72
+  },
+  "wires": 31,
+  "closed_wires": 31,
+  "valid_faces": 31,
+  "rings_in_dxf": 31,
+  "max_sample_distance": 7.844391802791506e-12
+ },
+ {
+  "dxf": "crank_and_eccentric_2_eps2_g1.dxf",
+  "edges": 220,
+  "edge_types": {
+   "Circle": 171,
+   "Line": 49
+  },
+  "wires": 31,
+  "closed_wires": 31,
+  "valid_faces": 31,
+  "rings_in_dxf": 31,
+  "max_sample_distance": 3.410605131648481e-13
+ },
+ {
+  "dxf": "crank_and_eccentric_2_eps2_line_arc.dxf",
+  "edges": 220,
+  "edge_types": {
+   "Circle": 152,
+   "Line": 68
+  },
+  "wires": 31,
+  "closed_wires": 31,
+  "valid_faces": 31,
+  "rings_in_dxf": 31,
+  "max_sample_distance": 1.530555893832145e-13
+ },
+ {
+  "dxf": "cylinder_head_eps1_g1.dxf",
+  "edges": 429,
+  "edge_types": {
+   "Circle": 415,
+   "Line": 14
+  },
+  "wires": 63,
+  "closed_wires": 63,
+  "valid_faces": 63,
+  "rings_in_dxf": 63,
+  "max_sample_distance": 4.061421504478915e-12
+ },
+ {
+  "dxf": "cylinder_head_eps1_line_arc.dxf",
+  "edges": 429,
+  "edge_types": {
+   "Circle": 371,
+   "Line": 58
+  },
+  "wires": 63,
+  "closed_wires": 63,
+  "valid_faces": 63,
+  "rings_in_dxf": 63,
+  "max_sample_distance": 5.240704272917405e-13
+ },
+ {
+  "dxf": "cylinder_head_eps2_g1.dxf",
+  "edges": 334,
+  "edge_types": {
+   "Circle": 283,
+   "Line": 51
+  },
+  "wires": 63,
+  "closed_wires": 63,
+  "valid_faces": 63,
+  "rings_in_dxf": 63,
+  "max_sample_distance": 8.44124770082999e-12
+ },
+ {
+  "dxf": "cylinder_head_eps2_line_arc.dxf",
+  "edges": 334,
+  "edge_types": {
+   "Circle": 248,
+   "Line": 86
+  },
+  "wires": 63,
+  "closed_wires": 63,
+  "valid_faces": 63,
+  "rings_in_dxf": 63,
+  "max_sample_distance": 3.2405734631855066e-13
+ },
+ {
+  "dxf": "cylinder_head_section_eps1_g1.dxf",
+  "edges": 437,
+  "edge_types": {
+   "Circle": 404,
+   "Line": 33
+  },
+  "wires": 115,
+  "closed_wires": 115,
+  "valid_faces": 115,
+  "rings_in_dxf": 115,
+  "max_sample_distance": 2.329443027495599e-11
+ },
+ {
+  "dxf": "cylinder_head_section_eps1_line_arc.dxf",
+  "edges": 437,
+  "edge_types": {
+   "Circle": 303,
+   "Line": 134
+  },
+  "wires": 115,
+  "closed_wires": 115,
+  "valid_faces": 115,
+  "rings_in_dxf": 115,
+  "max_sample_distance": 3.4693117685644956e-13
+ },
+ {
+  "dxf": "cylinder_head_section_eps2_g1.dxf",
+  "edges": 462,
+  "edge_types": {
+   "Circle": 259,
+   "Line": 203
+  },
+  "wires": 115,
+  "closed_wires": 115,
+  "valid_faces": 115,
+  "rings_in_dxf": 115,
+  "max_sample_distance": 1.0289757937229989e-11
+ },
+ {
+  "dxf": "cylinder_head_section_eps2_line_arc.dxf",
+  "edges": 462,
+  "edge_types": {
+   "Circle": 182,
+   "Line": 280
+  },
+  "wires": 115,
+  "closed_wires": 115,
+  "valid_faces": 115,
+  "rings_in_dxf": 115,
+  "max_sample_distance": 1.2789769243681803e-13
+ },
+ {
+  "dxf": "gland_eps1_g1.dxf",
+  "edges": 83,
+  "edge_types": {
+   "Circle": 80,
+   "Line": 3
+  },
+  "wires": 13,
+  "closed_wires": 13,
+  "valid_faces": 13,
+  "rings_in_dxf": 13,
+  "max_sample_distance": 2.0269780536258158e-12
+ },
+ {
+  "dxf": "gland_eps1_line_arc.dxf",
+  "edges": 83,
+  "edge_types": {
+   "Circle": 61,
+   "Line": 22
+  },
+  "wires": 13,
+  "closed_wires": 13,
+  "valid_faces": 13,
+  "rings_in_dxf": 13,
+  "max_sample_distance": 1.1368683772161603e-12
+ },
+ {
+  "dxf": "gland_eps2_g1.dxf",
+  "edges": 60,
+  "edge_types": {
+   "Line": 6,
+   "Circle": 54
+  },
+  "wires": 13,
+  "closed_wires": 13,
+  "valid_faces": 13,
+  "rings_in_dxf": 13,
+  "max_sample_distance": 3.396394276933279e-12
+ },
+ {
+  "dxf": "gland_eps2_line_arc.dxf",
+  "edges": 60,
+  "edge_types": {
+   "Line": 20,
+   "Circle": 40
+  },
+  "wires": 13,
+  "closed_wires": 13,
+  "valid_faces": 13,
+  "rings_in_dxf": 13,
+  "max_sample_distance": 4.973799150320701e-13
+ },
+ {
+  "dxf": "long_rocker_arm_eps1_g1.dxf",
+  "edges": 366,
+  "edge_types": {
+   "Circle": 313,
+   "Line": 53
+  },
+  "wires": 37,
+  "closed_wires": 37,
+  "valid_faces": 37,
+  "rings_in_dxf": 37,
+  "max_sample_distance": 3.750911963176954e-12
+ },
+ {
+  "dxf": "long_rocker_arm_eps1_line_arc.dxf",
+  "edges": 366,
+  "edge_types": {
+   "Circle": 290,
+   "Line": 76
+  },
+  "wires": 37,
+  "closed_wires": 37,
+  "valid_faces": 37,
+  "rings_in_dxf": 37,
+  "max_sample_distance": 3.750911963176954e-12
+ },
+ {
+  "dxf": "long_rocker_arm_eps2_g1.dxf",
+  "edges": 284,
+  "edge_types": {
+   "Circle": 210,
+   "Line": 74
+  },
+  "wires": 37,
+  "closed_wires": 37,
+  "valid_faces": 37,
+  "rings_in_dxf": 37,
+  "max_sample_distance": 8.824471647278656e-13
+ },
+ {
+  "dxf": "long_rocker_arm_eps2_line_arc.dxf",
+  "edges": 284,
+  "edge_types": {
+   "Circle": 194,
+   "Line": 90
+  },
+  "wires": 37,
+  "closed_wires": 37,
+  "valid_faces": 37,
+  "rings_in_dxf": 37,
+  "max_sample_distance": 3.126388037344441e-13
+ },
+ {
+  "dxf": "packing_ring_eps1_g1.dxf",
+  "edges": 576,
+  "edge_types": {
+   "Circle": 528,
+   "Line": 48
+  },
+  "wires": 73,
+  "closed_wires": 73,
+  "valid_faces": 73,
+  "rings_in_dxf": 73,
+  "max_sample_distance": 2.292333764575704e-11
+ },
+ {
+  "dxf": "packing_ring_eps1_line_arc.dxf",
+  "edges": 576,
+  "edge_types": {
+   "Circle": 467,
+   "Line": 109
+  },
+  "wires": 73,
+  "closed_wires": 73,
+  "valid_faces": 73,
+  "rings_in_dxf": 73,
+  "max_sample_distance": 1.5441334513843364e-11
+ },
+ {
+  "dxf": "packing_ring_eps2_g1.dxf",
+  "edges": 466,
+  "edge_types": {
+   "Circle": 385,
+   "Line": 81
+  },
+  "wires": 73,
+  "closed_wires": 73,
+  "valid_faces": 73,
+  "rings_in_dxf": 73,
+  "max_sample_distance": 1.5717205315013416e-11
+ },
+ {
+  "dxf": "packing_ring_eps2_line_arc.dxf",
+  "edges": 466,
+  "edge_types": {
+   "Line": 163,
+   "Circle": 303
+  },
+  "wires": 73,
+  "closed_wires": 73,
+  "valid_faces": 73,
+  "rings_in_dxf": 73,
+  "max_sample_distance": 1.3972963362541412e-12
+ },
+ {
+  "dxf": "piston_face_eps1_g1.dxf",
+  "edges": 1387,
+  "edge_types": {
+   "Circle": 1262,
+   "Line": 125
+  },
+  "wires": 307,
+  "closed_wires": 307,
+  "valid_faces": 307,
+  "rings_in_dxf": 307,
+  "max_sample_distance": 3.432062342492501e-11
+ },
+ {
+  "dxf": "piston_face_eps1_line_arc.dxf",
+  "edges": 1387,
+  "edge_types": {
+   "Circle": 941,
+   "Line": 446
+  },
+  "wires": 307,
+  "closed_wires": 307,
+  "valid_faces": 307,
+  "rings_in_dxf": 307,
+  "max_sample_distance": 8.134767913360665e-12
+ },
+ {
+  "dxf": "piston_face_eps2_g1.dxf",
+  "edges": 1281,
+  "edge_types": {
+   "Circle": 890,
+   "Line": 391
+  },
+  "wires": 307,
+  "closed_wires": 307,
+  "valid_faces": 307,
+  "rings_in_dxf": 307,
+  "max_sample_distance": 2.8413522799043327e-11
+ },
+ {
+  "dxf": "piston_face_eps2_line_arc.dxf",
+  "edges": 1281,
+  "edge_types": {
+   "Circle": 580,
+   "Line": 701
+  },
+  "wires": 307,
+  "closed_wires": 307,
+  "valid_faces": 307,
+  "rings_in_dxf": 307,
+  "max_sample_distance": 5.084229945850415e-13
+ },
+ {
+  "dxf": "piston_section_eps1_g1.dxf",
+  "edges": 1706,
+  "edge_types": {
+   "Circle": 1602,
+   "Line": 104
+  },
+  "wires": 347,
+  "closed_wires": 347,
+  "valid_faces": 347,
+  "rings_in_dxf": 347,
+  "max_sample_distance": 1.0174178042612029e-10
+ },
+ {
+  "dxf": "piston_section_eps1_line_arc.dxf",
+  "edges": 1706,
+  "edge_types": {
+   "Circle": 1175,
+   "Line": 531
+  },
+  "wires": 347,
+  "closed_wires": 347,
+  "valid_faces": 347,
+  "rings_in_dxf": 347,
+  "max_sample_distance": 2.2282620193436742e-11
+ },
+ {
+  "dxf": "piston_section_eps2_g1.dxf",
+  "edges": 1464,
+  "edge_types": {
+   "Circle": 1039,
+   "Line": 425
+  },
+  "wires": 347,
+  "closed_wires": 347,
+  "valid_faces": 347,
+  "rings_in_dxf": 347,
+  "max_sample_distance": 1.9016056526805244e-11
+ },
+ {
+  "dxf": "piston_section_eps2_line_arc.dxf",
+  "edges": 1464,
+  "edge_types": {
+   "Circle": 727,
+   "Line": 737
+  },
+  "wires": 347,
+  "closed_wires": 347,
+  "valid_faces": 347,
+  "rings_in_dxf": 347,
+  "max_sample_distance": 1.9016056526805244e-11
+ },
+ {
+  "dxf": "plunger_end_view_eps1_g1.dxf",
+  "edges": 314,
+  "edge_types": {
+   "Circle": 295,
+   "Line": 19
+  },
+  "wires": 34,
+  "closed_wires": 34,
+  "valid_faces": 34,
+  "rings_in_dxf": 34,
+  "max_sample_distance": 6.037456162564294e-12
+ },
+ {
+  "dxf": "plunger_end_view_eps1_line_arc.dxf",
+  "edges": 314,
+  "edge_types": {
+   "Circle": 254,
+   "Line": 60
+  },
+  "wires": 34,
+  "closed_wires": 34,
+  "valid_faces": 34,
+  "rings_in_dxf": 34,
+  "max_sample_distance": 1.8189894035458565e-12
+ },
+ {
+  "dxf": "plunger_end_view_eps2_g1.dxf",
+  "edges": 246,
+  "edge_types": {
+   "Circle": 210,
+   "Line": 36
+  },
+  "wires": 34,
+  "closed_wires": 34,
+  "valid_faces": 34,
+  "rings_in_dxf": 34,
+  "max_sample_distance": 7.617018127348274e-12
+ },
+ {
+  "dxf": "plunger_end_view_eps2_line_arc.dxf",
+  "edges": 246,
+  "edge_types": {
+   "Circle": 180,
+   "Line": 66
+  },
+  "wires": 34,
+  "closed_wires": 34,
+  "valid_faces": 34,
+  "rings_in_dxf": 34,
+  "max_sample_distance": 5.968558980384842e-13
+ },
+ {
+  "dxf": "plunger_section_eps1_g1.dxf",
+  "edges": 2028,
+  "edge_types": {
+   "Circle": 1945,
+   "Line": 83
+  },
+  "wires": 429,
+  "closed_wires": 429,
+  "valid_faces": 429,
+  "rings_in_dxf": 429,
+  "max_sample_distance": 6.950348751904239e-11
+ },
+ {
+  "dxf": "plunger_section_eps1_line_arc.dxf",
+  "edges": 2028,
+  "edge_types": {
+   "Line": 623,
+   "Circle": 1405
+  },
+  "wires": 429,
+  "closed_wires": 429,
+  "valid_faces": 429,
+  "rings_in_dxf": 429,
+  "max_sample_distance": 2.2396307031158358e-11
+ },
+ {
+  "dxf": "plunger_section_eps2_g1.dxf",
+  "edges": 1735,
+  "edge_types": {
+   "Circle": 1315,
+   "Line": 420
+  },
+  "wires": 429,
+  "closed_wires": 429,
+  "valid_faces": 429,
+  "rings_in_dxf": 429,
+  "max_sample_distance": 1.0606439709309235e-11
+ },
+ {
+  "dxf": "plunger_section_eps2_line_arc.dxf",
+  "edges": 1735,
+  "edge_types": {
+   "Circle": 848,
+   "Line": 887
+  },
+  "wires": 429,
+  "closed_wires": 429,
+  "valid_faces": 429,
+  "rings_in_dxf": 429,
+  "max_sample_distance": 5.845759065861076e-12
+ },
+ {
+  "dxf": "short_rocker_arm_eps1_g1.dxf",
+  "edges": 503,
+  "edge_types": {
+   "Circle": 459,
+   "Line": 44
+  },
+  "wires": 82,
+  "closed_wires": 82,
+  "valid_faces": 82,
+  "rings_in_dxf": 82,
+  "max_sample_distance": 1.2931877790833823e-12
+ },
+ {
+  "dxf": "short_rocker_arm_eps1_line_arc.dxf",
+  "edges": 503,
+  "edge_types": {
+   "Circle": 409,
+   "Line": 94
+  },
+  "wires": 82,
+  "closed_wires": 82,
+  "valid_faces": 82,
+  "rings_in_dxf": 82,
+  "max_sample_distance": 1.2931877790833823e-12
+ },
+ {
+  "dxf": "short_rocker_arm_eps2_g1.dxf",
+  "edges": 388,
+  "edge_types": {
+   "Circle": 315,
+   "Line": 73
+  },
+  "wires": 82,
+  "closed_wires": 82,
+  "valid_faces": 82,
+  "rings_in_dxf": 82,
+  "max_sample_distance": 2.871480830890505e-12
+ },
+ {
+  "dxf": "short_rocker_arm_eps2_line_arc.dxf",
+  "edges": 388,
+  "edge_types": {
+   "Circle": 271,
+   "Line": 117
+  },
+  "wires": 82,
+  "closed_wires": 82,
+  "valid_faces": 82,
+  "rings_in_dxf": 82,
+  "max_sample_distance": 7.307198832326345e-13
+ },
+ {
+  "dxf": "small_flange_eps1_g1.dxf",
+  "edges": 105,
+  "edge_types": {
+   "Circle": 102,
+   "Line": 3
+  },
+  "wires": 13,
+  "closed_wires": 13,
+  "valid_faces": 13,
+  "rings_in_dxf": 13,
+  "max_sample_distance": 1.5866754987980776e-12
+ },
+ {
+  "dxf": "small_flange_eps1_line_arc.dxf",
+  "edges": 105,
+  "edge_types": {
+   "Line": 21,
+   "Circle": 84
+  },
+  "wires": 13,
+  "closed_wires": 13,
+  "valid_faces": 13,
+  "rings_in_dxf": 13,
+  "max_sample_distance": 4.001813022207649e-13
+ },
+ {
+  "dxf": "small_flange_eps2_g1.dxf",
+  "edges": 80,
+  "edge_types": {
+   "Line": 15,
+   "Circle": 65
+  },
+  "wires": 13,
+  "closed_wires": 13,
+  "valid_faces": 13,
+  "rings_in_dxf": 13,
+  "max_sample_distance": 2.8421709430404007e-13
+ },
+ {
+  "dxf": "small_flange_eps2_line_arc.dxf",
+  "edges": 80,
+  "edge_types": {
+   "Line": 23,
+   "Circle": 57
+  },
+  "wires": 13,
+  "closed_wires": 13,
+  "valid_faces": 13,
+  "rings_in_dxf": 13,
+  "max_sample_distance": 2.8421709430404007e-13
+ },
+ {
+  "dxf": "spool_eps1_g1.dxf",
+  "edges": 486,
+  "edge_types": {
+   "Circle": 441,
+   "Line": 45
+  },
+  "wires": 112,
+  "closed_wires": 112,
+  "valid_faces": 112,
+  "rings_in_dxf": 112,
+  "max_sample_distance": 6.110667527536862e-12
+ },
+ {
+  "dxf": "spool_eps1_line_arc.dxf",
+  "edges": 486,
+  "edge_types": {
+   "Circle": 340,
+   "Line": 146
+  },
+  "wires": 112,
+  "closed_wires": 112,
+  "valid_faces": 112,
+  "rings_in_dxf": 112,
+  "max_sample_distance": 3.979039320256561e-13
+ },
+ {
+  "dxf": "spool_eps2_g1.dxf",
+  "edges": 427,
+  "edge_types": {
+   "Circle": 283,
+   "Line": 144
+  },
+  "wires": 112,
+  "closed_wires": 112,
+  "valid_faces": 112,
+  "rings_in_dxf": 112,
+  "max_sample_distance": 5.240704272917405e-13
+ },
+ {
+  "dxf": "spool_eps2_line_arc.dxf",
+  "edges": 427,
+  "edge_types": {
+   "Circle": 235,
+   "Line": 192
+  },
+  "wires": 112,
+  "closed_wires": 112,
+  "valid_faces": 112,
+  "rings_in_dxf": 112,
+  "max_sample_distance": 1.7288250917028504e-13
+ },
+ {
+  "dxf": "steam_cylinder_end_eps1_g1.dxf",
+  "edges": 1318,
+  "edge_types": {
+   "Line": 187,
+   "Circle": 1131
+  },
+  "wires": 331,
+  "closed_wires": 331,
+  "valid_faces": 331,
+  "rings_in_dxf": 331,
+  "max_sample_distance": 1.1647215137477994e-11
+ },
+ {
+  "dxf": "steam_cylinder_end_eps1_line_arc.dxf",
+  "edges": 1318,
+  "edge_types": {
+   "Line": 484,
+   "Circle": 834
+  },
+  "wires": 331,
+  "closed_wires": 331,
+  "valid_faces": 331,
+  "rings_in_dxf": 331,
+  "max_sample_distance": 9.25343817704044e-13
+ },
+ {
+  "dxf": "steam_cylinder_end_eps2_g1.dxf",
+  "edges": 1341,
+  "edge_types": {
+   "Line": 546,
+   "Circle": 795
+  },
+  "wires": 331,
+  "closed_wires": 331,
+  "valid_faces": 331,
+  "rings_in_dxf": 331,
+  "max_sample_distance": 1.6326633222903402e-11
+ },
+ {
+  "dxf": "steam_cylinder_end_eps2_line_arc.dxf",
+  "edges": 1341,
+  "edge_types": {
+   "Line": 791,
+   "Circle": 550
+  },
+  "wires": 331,
+  "closed_wires": 331,
+  "valid_faces": 331,
+  "rings_in_dxf": 331,
+  "max_sample_distance": 1.4953168872541375e-12
+ },
+ {
+  "dxf": "valve_port_face_eps1_g1.dxf",
+  "edges": 603,
+  "edge_types": {
+   "Circle": 532,
+   "Line": 71
+  },
+  "wires": 70,
+  "closed_wires": 70,
+  "valid_faces": 70,
+  "rings_in_dxf": 70,
+  "max_sample_distance": 1.1641887448640516e-10
+ },
+ {
+  "dxf": "valve_port_face_eps1_line_arc.dxf",
+  "edges": 603,
+  "edge_types": {
+   "Line": 159,
+   "Circle": 444
+  },
+  "wires": 70,
+  "closed_wires": 70,
+  "valid_faces": 70,
+  "rings_in_dxf": 70,
+  "max_sample_distance": 5.9969806898152456e-12
+ },
+ {
+  "dxf": "valve_port_face_eps2_g1.dxf",
+  "edges": 483,
+  "edge_types": {
+   "Line": 130,
+   "Circle": 353
+  },
+  "wires": 70,
+  "closed_wires": 70,
+  "valid_faces": 70,
+  "rings_in_dxf": 70,
+  "max_sample_distance": 6.240944032552328e-12
+ },
+ {
+  "dxf": "valve_port_face_eps2_line_arc.dxf",
+  "edges": 483,
+  "edge_types": {
+   "Line": 184,
+   "Circle": 299
+  },
+  "wires": 70,
+  "closed_wires": 70,
+  "valid_faces": 70,
+  "rings_in_dxf": 70,
+  "max_sample_distance": 1.946005200878027e-12
+ },
+ {
+  "dxf": "valve_stem_head_eps1_g1.dxf",
+  "edges": 539,
+  "edge_types": {
+   "Line": 52,
+   "Circle": 487
+  },
+  "wires": 75,
+  "closed_wires": 75,
+  "valid_faces": 75,
+  "rings_in_dxf": 75,
+  "max_sample_distance": 5.1401665330687594e-12
+ },
+ {
+  "dxf": "valve_stem_head_eps1_line_arc.dxf",
+  "edges": 539,
+  "edge_types": {
+   "Line": 120,
+   "Circle": 419
+  },
+  "wires": 75,
+  "closed_wires": 75,
+  "valid_faces": 75,
+  "rings_in_dxf": 75,
+  "max_sample_distance": 6.844854043943255e-13
+ },
+ {
+  "dxf": "valve_stem_head_eps2_g1.dxf",
+  "edges": 420,
+  "edge_types": {
+   "Circle": 308,
+   "Line": 112
+  },
+  "wires": 75,
+  "closed_wires": 75,
+  "valid_faces": 75,
+  "rings_in_dxf": 75,
+  "max_sample_distance": 5.968558980384842e-13
+ },
+ {
+  "dxf": "valve_stem_head_eps2_line_arc.dxf",
+  "edges": 420,
+  "edge_types": {
+   "Circle": 268,
+   "Line": 152
+  },
+  "wires": 75,
+  "closed_wires": 75,
+  "valid_faces": 75,
+  "rings_in_dxf": 75,
+  "max_sample_distance": 2.6203521364587025e-13
+ },
+ {
+  "dxf": "valve_stem_link_eps1_g1.dxf",
+  "edges": 321,
+  "edge_types": {
+   "Circle": 295,
+   "Line": 26
+  },
+  "wires": 56,
+  "closed_wires": 56,
+  "valid_faces": 56,
+  "rings_in_dxf": 56,
+  "max_sample_distance": 5.4285465012071654e-12
+ },
+ {
+  "dxf": "valve_stem_link_eps1_line_arc.dxf",
+  "edges": 321,
+  "edge_types": {
+   "Line": 73,
+   "Circle": 248
+  },
+  "wires": 56,
+  "closed_wires": 56,
+  "valid_faces": 56,
+  "rings_in_dxf": 56,
+  "max_sample_distance": 3.0127011996228248e-12
+ },
+ {
+  "dxf": "valve_stem_link_eps2_g1.dxf",
+  "edges": 270,
+  "edge_types": {
+   "Line": 52,
+   "Circle": 218
+  },
+  "wires": 56,
+  "closed_wires": 56,
+  "valid_faces": 56,
+  "rings_in_dxf": 56,
+  "max_sample_distance": 1.903671161128652e-12
+ },
+ {
+  "dxf": "valve_stem_link_eps2_line_arc.dxf",
+  "edges": 270,
+  "edge_types": {
+   "Line": 108,
+   "Circle": 162
+  },
+  "wires": 56,
+  "closed_wires": 56,
+  "valid_faces": 56,
+  "rings_in_dxf": 56,
+  "max_sample_distance": 7.958078640513122e-13
+ }
+]

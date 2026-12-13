@@ -1,4 +1,4 @@
-"""Gerçek vektör, raster ve sayfalanmış akademik rapor; doğrulamalı dışa aktarım."""
+"""True vector, raster and paginated academic report; validated export."""
 
 import base64
 import io
@@ -37,7 +37,7 @@ from .project import save_project, source_image
 
 @dataclass(frozen=True)
 class ExportOptions:
-    """Çıktı seçenekleri; boyut piksel, DPI çözünürlük metaverisi, kalite 1..100."""
+    """Output options; size in pixels, DPI as resolution metadata, quality 1..100."""
 
     pixel_size: int = 1600
     dpi: int = 160
@@ -53,90 +53,90 @@ class ExportOptions:
     cad: CadOptions = field(default_factory=CadOptions)
 
     def __post_init__(self) -> None:
-        """Kaynak tüketimini ve gerçek biçim seçeneklerini doğrular."""
+        """Validates resource usage and actual format options."""
         if not isinstance(self.pixel_size, int) or not 128 <= self.pixel_size <= 10000:
-            raise ValueError("Çıktı boyutu 128..10000 piksel olmalıdır.")
+            raise ValueError("Output size must be 128..10000 pixels.")
         if not isinstance(self.dpi, int) or not 36 <= self.dpi <= 1200:
-            raise ValueError("DPI 36..1200 arasında olmalıdır.")
+            raise ValueError("DPI must be between 36 and 1200.")
         if not 1 <= self.quality <= 100 or self.orientation not in {"portrait", "landscape"}:
-            raise ValueError("JPEG kalitesi veya PDF yönü geçersiz.")
+            raise ValueError("Invalid JPEG quality or PDF orientation.")
         if self.background not in {"white", "#ffffff", "#f4f6fa"}:
-            raise ValueError("Desteklenmeyen çıktı arka planı.")
+            raise ValueError("Unsupported output background.")
         if not math.isfinite(self.svg_tolerance) or not 0.0001 <= self.svg_tolerance <= 1:
-            raise ValueError("SVG toleransı 0.0001..1 birim olmalıdır.")
+            raise ValueError("SVG tolerance must be 0.0001..1 units.")
 
 
 def rendering_tolerance(result: AnalysisResult, options: ExportOptions) -> float:
-    """Yaklaşık çizimi değerlendirmede kullanılan eğri toleransından sıkı tutar."""
+    """Keeps approximate rendering tighter than the curve tolerance used in evaluation."""
     delta = result.selected.metrics.get("flatten_tolerance", 0) if result.selected else 0
     return min(options.svg_tolerance, delta) if delta > 0 else options.svg_tolerance
 
 
 def _plane(result: AnalysisResult) -> int:
-    """Çalışma düzleminin kenarı; eski kayıtlarda 1000."""
+    """Side length of the working plane; 1000 for legacy records."""
     return int((result.normalization or {}).get("canvas_size", [1000])[0])
 
 
 def equation_report(result: AnalysisResult) -> str:
-    """Bütün parçaları, aralıkları, ölçümleri ve kesinlik kapsamını UTF-8 sunar."""
+    """Presents all pieces, intervals, metrics and the scope of exactness as UTF-8 text."""
     selected = result.selected
     lines = [
-        "ŞEKİLDEN DENKLEME 2.5",
-        f"Düzlem: [0,{_plane(result)}]²; x sağa, y yukarı; piksel kare kenarları.",
-        "Alan sınırı modu: kalın çizginin iki yanı korunur; merkez hattı değildir.",
-        f"Seçilen aday: {result.selected_id}; kullanıcı toleransı: {result.config.tolerance:g} birim.",
-        "Kesin piksel sınırı ile ideal sürekli çizim farklı referanslardır.",
-        "Sonlu doğru: r(t)=A+t(B-A), 0≤t≤1.",
-        "Örtük doğru parçası: dy(x-ax)-dx(y-ay)=0; 0≤D·(X-A)≤D·D.",
+        "CERTIFIED VECTORIZATION 2.5",
+        f"Plane: [0,{_plane(result)}]²; x to the right, y upward; pixel square edges.",
+        "Region boundary mode: both sides of a thick stroke are kept; this is not a centerline.",
+        f"Selected candidate: {result.selected_id}; user tolerance: {result.config.tolerance:g} units.",
+        "The exact pixel boundary and the ideal continuous drawing are different references.",
+        "Line segment: r(t)=A+t(B-A), 0≤t≤1.",
+        "Implicit line segment: dy(x-ax)-dx(y-ay)=0; 0≤D·(X-A)≤D·D.",
         "G(x,y)=min_i ||X-A_i-clip(D_i·(X-A_i)/(D_i·D_i),0,1)D_i||²=0",
-        "G yalnızca doğru parçalarının birleşimi içindir; tek polinom değildir.",
-        "R(θ)=[[cos θ,-sin θ],[sin θ,cos θ]]. Açılar radyandır.",
-        "Kübik Bézier'de a,b kaydedilmiş interval uçlarıdır; B-spline Cox-de Boor tabanıdır.",
-        "Sınırlı aday araması; incelenen adaylar arasındaki seçim. Küresel optimum kanıtı yok.",
-        "Analitik kanıt yalnızca sertifika status=proven koşullarında geçerlidir; diğer sonuçlar kontrollü poligon denetimidir.",
+        "G applies only to the union of line segments; it is not a single polynomial.",
+        "R(θ)=[[cos θ,-sin θ],[sin θ,cos θ]]. Angles are in radians.",
+        "For cubic Bézier, a,b are the stored interval endpoints; B-splines use the Cox-de Boor basis.",
+        "Bounded candidate search; selection among the examined candidates. No proof of global optimality.",
+        "Analytic proof holds only when the certificate has status=proven; other results are controlled polygon checks.",
         "",
     ]
     if selected:
         for i, piece in enumerate(selected.pieces, 1):
             lines += [
-                f"Parça {i} | {piece.kind} | sınır {piece.boundary_id} | bileşen {piece.component_id}",
+                f"Piece {i} | {piece.kind} | boundary {piece.boundary_id} | component {piece.component_id}",
                 equation(piece),
-                f"Başlangıç={piece.start}; bitiş={piece.end}",
-                "Hata (kapsamıyla): " + json.dumps(piece.errors, ensure_ascii=False),
-                "Sayısal toleranslar: " + json.dumps(piece.tolerances, ensure_ascii=False),
+                f"Start={piece.start}; end={piece.end}",
+                "Error (with scope): " + json.dumps(piece.errors, ensure_ascii=False),
+                "Numerical tolerances: " + json.dumps(piece.tolerances, ensure_ascii=False),
                 "",
             ]
         lines += [
-            "SEÇİLEN MODEL ÖLÇÜMLERİ",
+            "SELECTED MODEL METRICS",
             json.dumps(selected.metrics, ensure_ascii=False, indent=2),
-            "KARMAŞIKLIK",
+            "COMPLEXITY",
             json.dumps(selected.complexity, ensure_ascii=False, indent=2),
         ]
     if result.polynomial:
         fit = result.polynomial
         lines += [
             "",
-            "YAKLAŞIK ÖRTÜK POLİNOM",
+            "APPROXIMATE IMPLICIT POLYNOMIAL",
             "u=(x-500)/500; v=(y-500)/500",
             "F(u,v)=" + " ".join(f"{c:+.17g}*u^{i}*v^{j}" for i, j, c in fit.terms) + "=0",
-            f"||c||₂=1; cebirsel RMS={fit.algebraic_rms}; koşul sayısı={fit.condition_number}",
-            f"Gradyan mesafe tahmini RMS={fit.gradient_distance_rms}; tekil gradyanda null.",
-            "Sıfır dalları yalnızca 2 birim ızgarada araştırılmıştır; model seçimine kabul edilmez.",
+            f"||c||₂=1; algebraic RMS={fit.algebraic_rms}; condition number={fit.condition_number}",
+            f"Gradient distance estimate RMS={fit.gradient_distance_rms}; null at a singular gradient.",
+            "Zero-set branches were explored only on a 2-unit grid; they are not admitted to model selection.",
             json.dumps(
                 {k: v for k, v in fit.diagnostics.items() if k != "zero_paths"}, ensure_ascii=False
             ),
         ]
-    lines += ["", "ADAYLAR"]
+    lines += ["", "CANDIDATES"]
     for c in result.candidates:
         lines += [
-            f"{c.id}: kabul={c.accepted}, Pareto={c.pareto}, bit={c.complexity.get('score_bits')}, "
-            f"üst hata={c.metrics.get('hausdorff_upper_bound')}; neden={'; '.join(c.reasons)}"
+            f"{c.id}: accepted={c.accepted}, Pareto={c.pareto}, bits={c.complexity.get('score_bits')}, "
+            f"upper error={c.metrics.get('hausdorff_upper_bound')}; reasons={'; '.join(c.reasons)}"
         ]
     lines += [
         "",
-        "KOORDİNAT/ÖN İŞLEME",
+        "COORDINATES/PREPROCESSING",
         json.dumps(result.normalization, ensure_ascii=False, indent=2),
-        "YENİDEN ÜRETİM",
+        "REPRODUCTION",
         json.dumps(
             {k: v for k, v in result.provenance.items() if "base64" not in k},
             ensure_ascii=False,
@@ -154,7 +154,7 @@ def make_figure(
     options: ExportOptions | None = None,
     selected_piece: int | None = None,
 ) -> Figure:
-    """Kaydedilmiş katsayılardan model, karşılaştırma veya hata görünümü üretir."""
+    """Renders the model, comparison or error view from stored coefficients."""
     options = options or ExportOptions()
     curve_delta = rendering_tolerance(result, options)
     size = (210 / 25.4, 297 / 25.4) if a4 else (7, 7)
@@ -178,15 +178,15 @@ def make_figure(
                 vmax=255,
             )
             ax.set_title(
-                "Kaynak görsel (EXIF düzeltilmiş)"
+                "Source image (EXIF-corrected)"
                 if view == "source"
-                else "Normalize eşikleme · en yakın komşu"
+                else "Normalized thresholding · nearest neighbour"
             )
         else:
             ax.text(
                 0.5,
                 0.5,
-                "Kaynak görsel bulunamadı\nKayıtlı model kullanılabilir",
+                "Source image not found\nThe stored model is still usable",
                 ha="center",
                 transform=ax.transAxes,
             )
@@ -200,7 +200,7 @@ def make_figure(
                     q[:, 1],
                     color="#9aa8b5",
                     lw=1.5,
-                    label="Referans piksel sınırı" if i == 0 else None,
+                    label="Reference pixel boundary" if i == 0 else None,
                 )
         if view != "reference" and result.selected:
             for i, piece in enumerate(result.selected.pieces):
@@ -211,7 +211,7 @@ def make_figure(
                     q[:, 1],
                     color="#e87123" if highlight else "#136c8b",
                     lw=3 if highlight else 1.2,
-                    label="Matematiksel model" if i == 0 else None,
+                    label="Mathematical model" if i == 0 else None,
                 )
         if view == "error" and result.selected:
             rings = model_rings(result.selected.pieces, curve_delta)
@@ -228,7 +228,7 @@ def make_figure(
                     vmin=0,
                     vmax=max(1e-8, result.config.tolerance),
                 )
-            figure.colorbar(plot, ax=ax, label="Referans → model uzaklığı (birim)", shrink=0.7)
+            figure.colorbar(plot, ax=ax, label="Reference → model distance (units)", shrink=0.7)
         if result.polynomial and view == "overlay":
             for i, path in enumerate(result.polynomial.diagnostics.get("zero_paths", [])):
                 q = np.asarray(path)
@@ -238,7 +238,7 @@ def make_figure(
                     color="#c94c6c",
                     alpha=0.7,
                     lw=0.8,
-                    label="Keşif: örtük polinom" if i == 0 else None,
+                    label="Exploratory: implicit polynomial" if i == 0 else None,
                 )
         ax.set(xlim=(0, _plane(result)), ylim=(0, _plane(result)))
         if options.axes and options.annotated:
@@ -252,10 +252,10 @@ def make_figure(
         if options.annotated:
             ax.set_title(
                 {
-                    "model": "Matematiksel model",
-                    "reference": "Referans piksel sınırı",
-                    "overlay": "Referans ve model karşılaştırması",
-                    "error": "Hata dağılımı",
+                    "model": "Mathematical model",
+                    "reference": "Reference pixel boundary",
+                    "overlay": "Reference vs. model comparison",
+                    "error": "Error distribution",
                 }.get(view, view)
             )
             if options.legend and view != "error":
@@ -267,7 +267,7 @@ def make_figure(
 
 def _svg(result: AnalysisResult, options: ExportOptions, path: Path) -> None:
     side = _plane(result)
-    """Doğru/Bézier/çember/elipsi yerel SVG elemanlarıyla, spline'ı kontrollü çizer."""
+    """Draws lines/Bézier/circles/ellipses as native SVG elements and splines in a controlled way."""
     curve_delta = rendering_tolerance(result, options)
     ns = "http://www.w3.org/2000/svg"
     ET.register_namespace("", ns)
@@ -391,7 +391,7 @@ def _svg(result: AnalysisResult, options: ExportOptions, path: Path) -> None:
 
 
 def _pdf(result: AnalysisResult, options: ExportOptions, path: Path) -> None:
-    """A4 karşılaştırma ve bütün denklemleri taşmasız, tekrarlı başlıkla sayfalar."""
+    """Paginates the A4 comparison and all equations without overflow, with repeated headers."""
     font_dir = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
     if "SD" not in pdfmetrics.getRegisteredFontNames():
         pdfmetrics.registerFont(TTFont("SD", str(font_dir / "DejaVuSans.ttf")))
@@ -417,21 +417,21 @@ def _pdf(result: AnalysisResult, options: ExportOptions, path: Path) -> None:
     _ = styles
     if not options.annotated:
         figure = make_figure(result, options=options)
-        # Temiz çıktı da gerçek A4 boyutundadır.
+        # The clean output is also true A4 size.
         figure.set_size_inches(page_size[0] / 72, page_size[1] / 72)
         figure.savefig(path, format="pdf", transparent=options.transparent)
         figure.clear()
         return
     story = [
         Paragraph("Certified Vectorization", title),
-        Paragraph("Geometrik model ve yeniden üretim raporu · Sürüm 2.5", body),
+        Paragraph("Geometric model and reproduction report · Version 2.5", body),
         Paragraph(
-            f"Seçim: {escape(result.selected_id)} | Tolerans: {result.config.tolerance:g} birim | Düzlem: {_plane(result)} × {_plane(result)}",
+            f"Selection: {escape(result.selected_id)} | Tolerance: {result.config.tolerance:g} units | Plane: {_plane(result)} × {_plane(result)}",
             body,
         ),
         Paragraph(
-            "Kesinlik normalize piksel sınırına aittir. İdeal sürekli nesnenin keşfedildiği iddia edilmez. "
-            "Analitik topoloji ve aralık hata kanıtı, yalnızca sertifika bölümündeki desteklenen aile ve yeter koşullar sağlanırsa geçerlidir.",
+            "Exactness refers to the normalized pixel boundary. No claim is made that the ideal continuous object has been recovered. "
+            "The analytic topology and interval error proof holds only when the supported family and the sufficient conditions in the certificate section are met.",
             body,
         ),
     ]
@@ -446,27 +446,27 @@ def _pdf(result: AnalysisResult, options: ExportOptions, path: Path) -> None:
         images.append(ReportImage(stream, width=width / 3, height=width / 3))
     proof = result.selected.metrics.get("certification", {}) if result.selected else {}
     story += [
-        Paragraph("Hata ve topoloji sertifikası", heading),
+        Paragraph("Error and topology certificate", heading),
         Paragraph(
             escape(
-                f"Durum: {proof.get('status', 'kapalı')}; doğrulanmış sayısal kapsama: {proof.get('verified_numerical_certificate', False)}; analitik izotopi: {proof.get('analytic_isotopy_proven', False)}; sertifikalı H üst: {proof.get('hausdorff_upper_bound', 'yok')}"
+                f"Status: {proof.get('status', 'off')}; verified numerical coverage: {proof.get('verified_numerical_certificate', False)}; analytic isotopy: {proof.get('analytic_isotopy_proven', False)}; certified H upper: {proof.get('hausdorff_upper_bound', 'none')}"
             ),
             body,
         ),
         Paragraph(
-            "Sertifika kayıtlı katsayılar ve raporlanan yeter koşullar içindir. Doğru/Bézier/B-spline, kanonik tam çember/elips veya doğrulanmış boş üçgen tanığı desteklenir. Tablo ayrı float64 ölçümüdür. Genel örtük/Fourier ve karma konik yayları belirsizdir.",
+            "The certificate applies to the stored coefficients and the reported sufficient conditions. Lines/Bézier/B-splines, canonical full circles/ellipses or a verified empty-triangle witness are supported. The table is a separate float64 measurement. General implicit/Fourier curves and mixed conic arcs are undetermined.",
             body,
         ),
     ]
     story += [
         Spacer(1, 10),
         Table([images], colWidths=[width / 3] * 3),
-        Paragraph("Hata ve karmaşıklık karşılaştırması", heading),
+        Paragraph("Error and complexity comparison", heading),
     ]
     rows = [
         [
             Paragraph(t, small)
-            for t in ["Aday", "Parça", "Serbest p. üst", "Bit", "H üst", "RMS", "Kabul / Pareto"]
+            for t in ["Candidate", "Pieces", "Free p. upper", "Bits", "H upper", "RMS", "Accepted / Pareto"]
         ]
     ]
     for c in result.candidates:
@@ -479,7 +479,7 @@ def _pdf(result: AnalysisResult, options: ExportOptions, path: Path) -> None:
             str(c.complexity.get("score_bits", "-")),
             f"{h:.4g}" if h is not None else "-",
             f"{rms:.4g}" if rms is not None else "-",
-            f"{'Evet' if c.accepted else 'Ret'} / {'Evet' if c.pareto else '-'}",
+            f"{'Yes' if c.accepted else 'Rejected'} / {'Yes' if c.pareto else '-'}",
         ]
         rows.append([Paragraph(escape(t), small) for t in row])
     table = Table(
@@ -499,29 +499,29 @@ def _pdf(result: AnalysisResult, options: ExportOptions, path: Path) -> None:
     )
     story += [
         table,
-        Paragraph("Ölçüm ve kodlama sözleşmesi", heading),
+        Paragraph("Measurement and encoding contract", heading),
         Paragraph(
-            "H üst = iki yöndeki en büyük örnek uzaklığı + en büyük yay örnek aralığı/2 + eğri düzleştirme sınırı + 1e-8. "
-            "Bu üst sınır Lipschitz bağıntısı ve float64 hesapla elde edilir; doğrulanmış aralık aritmetiği değildir. "
-            "RMS yay uzunluğu ağırlıklı örnek ölçümüdür. Alan farkı poligonlaştırılmış modele aittir. "
-            "Sadelik: 64 × saklanan gerçek sayı + 32 × tamsayı + 8 × parça bit; türetilmiş uçlar ve ortak dönüşüm tekrar sayılmaz.",
+            "H upper = largest sampled distance in both directions + largest arc sample spacing/2 + curve flattening bound + 1e-8. "
+            "This upper bound follows from a Lipschitz relation and float64 arithmetic; it is not verified interval arithmetic. "
+            "RMS is an arc-length-weighted sample measurement. The area difference refers to the polygonized model. "
+            "Simplicity: 64 × stored reals + 32 × integers + 8 × pieces bits; derived endpoints and the shared transform are not counted again.",
             body,
         ),
-        Paragraph("Denklemler, aralıklar ve tanılar", heading),
+        Paragraph("Equations, intervals and diagnostics", heading),
     ]
     for line in equation_report(result).splitlines():
-        # Her akış parçası kısa tutulur; uzun B-spline/polinom ifadeleri kaybolmaz.
+        # Each flowable chunk is kept short; long B-spline/polynomial expressions are not lost.
         for chunk in textwrap.wrap(
             line, width=115, replace_whitespace=False, drop_whitespace=False
         ) or [" "]:
             story.append(Paragraph(escape(chunk), body))
 
     def footer(canvas, document):
-        """Her A4 sayfasına sürüm ve sayfa numarası koyar."""
+        """Puts the version and page number on every A4 page."""
         canvas.setFont("SD", 7)
         canvas.setFillColor(colors.HexColor("#526476"))
-        canvas.drawString(40, 22, "Certified Vectorization 2.5 · yerel analiz · sınırlı aday araması")
-        canvas.drawRightString(page_size[0] - 40, 22, f"Sayfa {document.page}")
+        canvas.drawString(40, 22, "Certified Vectorization 2.5 · local analysis · bounded candidate search")
+        canvas.drawRightString(page_size[0] - 40, 22, f"Page {document.page}")
 
     SimpleDocTemplate(
         str(path),
@@ -530,39 +530,39 @@ def _pdf(result: AnalysisResult, options: ExportOptions, path: Path) -> None:
         rightMargin=40,
         topMargin=38,
         bottomMargin=38,
-        title="Certified Vectorization - Model Raporu",
+        title="Certified Vectorization - Model Report",
         author="Certified Vectorization",
     ).build(story, onFirstPage=footer, onLaterPages=footer)
 
 
 def _validate_output(path: Path, kind: str) -> None:
-    """Dosyanın gerçek biçimini tekrar açar; yanlış başarı bildirimi üretmez."""
+    """Reopens the file in its actual format; never reports false success."""
     if not path.exists() or path.stat().st_size == 0:
-        raise OSError("Çıktı dosyası boş.")
+        raise OSError("Output file is empty.")
     if kind in {"png", "jpeg"}:
         with Image.open(path) as image:
             if image.format != ("PNG" if kind == "png" else "JPEG"):
-                raise ValueError("Raster çıktı biçimi uyuşmuyor.")
+                raise ValueError("Raster output format mismatch.")
             image.verify()
     elif kind == "svg":
         root = ET.parse(path).getroot()
         if root.tag != "{http://www.w3.org/2000/svg}svg" or any(
             e.tag.endswith("image") for e in root.iter()
         ):
-            raise ValueError("SVG gerçek vektör sözleşmesini sağlamıyor.")
+            raise ValueError("SVG does not satisfy the true-vector contract.")
     elif kind == "pdf":
         reader = PdfReader(path)
         if not reader.pages or any(
             abs(float(p.mediabox.width) * float(p.mediabox.height) - A4[0] * A4[1]) > 1
             for p in reader.pages
         ):
-            raise ValueError("PDF A4 sayfa doğrulaması başarısız.")
+            raise ValueError("PDF A4 page validation failed.")
 
 
 def export_file(
     result: AnalysisResult, path: str | Path, kind: str, options: ExportOptions | None = None
 ) -> Path:
-    """Tek biçimi geçici dosyada üretip açar; başarıda hedefi atomik değiştirir."""
+    """Produces one format in a temporary file and reopens it; on success atomically replaces the target."""
     options = options or ExportOptions()
     path = Path(path)
     if kind == "json":
@@ -572,7 +572,7 @@ def export_file(
 
         return export_cad(result, path, kind, options.cad)
     if kind not in {"txt", "png", "jpeg", "svg", "pdf"}:
-        raise ValueError("Bilinmeyen dışa aktarım biçimi.")
+        raise ValueError("Unknown export format.")
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(prefix=".export-", suffix="." + kind, dir=path.parent)
     os.close(fd)
@@ -624,7 +624,7 @@ def export_result(
     formats: list[str] | None = None,
     options: ExportOptions | None = None,
 ) -> list[Path]:
-    """Seçili biçimleri kaydeder; her dosya doğrulanır, kısmi başarısızlık yükseltilir."""
+    """Saves the selected formats; each file is validated and a partial failure is raised."""
     directory = Path(directory)
     names = {
         "json": "model.json",
@@ -639,7 +639,7 @@ def export_result(
     }
     selected = formats if formats is not None else ["json", "txt", "svg", "png", "jpeg", "pdf"]
     if any(kind not in names for kind in selected):
-        raise ValueError("Bilinmeyen dışa aktarım biçimi.")
+        raise ValueError("Unknown export format.")
     paths = []
     for kind in selected:
         target = export_file(result, directory / names[kind], kind, options)

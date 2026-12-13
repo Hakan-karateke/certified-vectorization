@@ -1,0 +1,1617 @@
+{
+ "rows": [
+  {
+   "id": "piston_face",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 74,
+   "rings": 824,
+   "contacts": 739,
+   "pinches": 40
+  },
+  {
+   "id": "piston_face",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 94,
+   "rings": 280,
+   "contacts": 40,
+   "pinches": 84
+  },
+  {
+   "id": "piston_face",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 114,
+   "rings": 308,
+   "contacts": 33,
+   "pinches": 76
+  },
+  {
+   "id": "piston_face",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 267,
+   "contacts": 46,
+   "pinches": 18
+  },
+  {
+   "id": "piston_face",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 259,
+   "contacts": 2,
+   "pinches": 30
+  },
+  {
+   "id": "piston_face",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 291,
+   "contacts": 13,
+   "pinches": 73
+  },
+  {
+   "id": "piston_face",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 273,
+   "contacts": 19,
+   "pinches": 9
+  },
+  {
+   "id": "piston_face",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 272,
+   "contacts": 4,
+   "pinches": 9
+  },
+  {
+   "id": "piston_face",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 302,
+   "contacts": 9,
+   "pinches": 34
+  },
+  {
+   "id": "packing_ring",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 74,
+   "rings": 115,
+   "contacts": 47,
+   "pinches": 2
+  },
+  {
+   "id": "packing_ring",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 94,
+   "rings": 71,
+   "contacts": 3,
+   "pinches": 5
+  },
+  {
+   "id": "packing_ring",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 114,
+   "rings": 75,
+   "contacts": 4,
+   "pinches": 10
+  },
+  {
+   "id": "packing_ring",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 93,
+   "contacts": 9,
+   "pinches": 0
+  },
+  {
+   "id": "packing_ring",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 78,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "packing_ring",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 80,
+   "contacts": 0,
+   "pinches": 2
+  },
+  {
+   "id": "packing_ring",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 92,
+   "contacts": 2,
+   "pinches": 0
+  },
+  {
+   "id": "packing_ring",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 81,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "packing_ring",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 87,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "piston_section",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 72,
+   "rings": 960,
+   "contacts": 836,
+   "pinches": 30
+  },
+  {
+   "id": "piston_section",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 92,
+   "rings": 346,
+   "contacts": 13,
+   "pinches": 16
+  },
+  {
+   "id": "piston_section",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 112,
+   "rings": 351,
+   "contacts": 9,
+   "pinches": 23
+  },
+  {
+   "id": "piston_section",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 71,
+   "rings": 380,
+   "contacts": 14,
+   "pinches": 10
+  },
+  {
+   "id": "piston_section",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 91,
+   "rings": 369,
+   "contacts": 3,
+   "pinches": 4
+  },
+  {
+   "id": "piston_section",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 111,
+   "rings": 370,
+   "contacts": 7,
+   "pinches": 8
+  },
+  {
+   "id": "piston_section",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 71,
+   "rings": 388,
+   "contacts": 4,
+   "pinches": 2
+  },
+  {
+   "id": "piston_section",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 91,
+   "rings": 369,
+   "contacts": 3,
+   "pinches": 3
+  },
+  {
+   "id": "piston_section",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 111,
+   "rings": 371,
+   "contacts": 2,
+   "pinches": 10
+  },
+  {
+   "id": "spool",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 74,
+   "rings": 151,
+   "contacts": 71,
+   "pinches": 11
+  },
+  {
+   "id": "spool",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 94,
+   "rings": 112,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "spool",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 114,
+   "rings": 117,
+   "contacts": 4,
+   "pinches": 2
+  },
+  {
+   "id": "spool",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 125,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "spool",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 125,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "spool",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 123,
+   "contacts": 2,
+   "pinches": 0
+  },
+  {
+   "id": "spool",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 74,
+   "rings": 130,
+   "contacts": 2,
+   "pinches": 0
+  },
+  {
+   "id": "spool",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 94,
+   "rings": 124,
+   "contacts": 1,
+   "pinches": 1
+  },
+  {
+   "id": "spool",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 114,
+   "rings": 124,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_stem_head",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 75,
+   "rings": 112,
+   "contacts": 43,
+   "pinches": 1
+  },
+  {
+   "id": "valve_stem_head",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 95,
+   "rings": 73,
+   "contacts": 0,
+   "pinches": 3
+  },
+  {
+   "id": "valve_stem_head",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 115,
+   "rings": 68,
+   "contacts": 3,
+   "pinches": 5
+  },
+  {
+   "id": "valve_stem_head",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 87,
+   "contacts": 1,
+   "pinches": 1
+  },
+  {
+   "id": "valve_stem_head",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 74,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "valve_stem_head",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 75,
+   "contacts": 1,
+   "pinches": 1
+  },
+  {
+   "id": "valve_stem_head",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 74,
+   "rings": 84,
+   "contacts": 1,
+   "pinches": 1
+  },
+  {
+   "id": "valve_stem_head",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 94,
+   "rings": 76,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "valve_stem_head",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 114,
+   "rings": 74,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "short_rocker_arm",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 80,
+   "contacts": 7,
+   "pinches": 2
+  },
+  {
+   "id": "short_rocker_arm",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 85,
+   "contacts": 4,
+   "pinches": 1
+  },
+  {
+   "id": "short_rocker_arm",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 90,
+   "contacts": 5,
+   "pinches": 5
+  },
+  {
+   "id": "short_rocker_arm",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 71,
+   "rings": 92,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "short_rocker_arm",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 91,
+   "rings": 99,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "short_rocker_arm",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 111,
+   "rings": 108,
+   "contacts": 4,
+   "pinches": 2
+  },
+  {
+   "id": "short_rocker_arm",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 70,
+   "rings": 104,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "short_rocker_arm",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 90,
+   "rings": 103,
+   "contacts": 2,
+   "pinches": 0
+  },
+  {
+   "id": "short_rocker_arm",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 110,
+   "rings": 113,
+   "contacts": 2,
+   "pinches": 1
+  },
+  {
+   "id": "long_rocker_arm",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 72,
+   "rings": 42,
+   "contacts": 3,
+   "pinches": 0
+  },
+  {
+   "id": "long_rocker_arm",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 92,
+   "rings": 39,
+   "contacts": 3,
+   "pinches": 1
+  },
+  {
+   "id": "long_rocker_arm",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 112,
+   "rings": 46,
+   "contacts": 2,
+   "pinches": 6
+  },
+  {
+   "id": "long_rocker_arm",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 70,
+   "rings": 49,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "long_rocker_arm",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 90,
+   "rings": 52,
+   "contacts": 2,
+   "pinches": 0
+  },
+  {
+   "id": "long_rocker_arm",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 110,
+   "rings": 53,
+   "contacts": 1,
+   "pinches": 1
+  },
+  {
+   "id": "long_rocker_arm",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 70,
+   "rings": 54,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "long_rocker_arm",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 90,
+   "rings": 59,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "long_rocker_arm",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 110,
+   "rings": 67,
+   "contacts": 2,
+   "pinches": 1
+  },
+  {
+   "id": "valve_stem_link",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 74,
+   "rings": 46,
+   "contacts": 1,
+   "pinches": 2
+  },
+  {
+   "id": "valve_stem_link",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 94,
+   "rings": 55,
+   "contacts": 1,
+   "pinches": 2
+  },
+  {
+   "id": "valve_stem_link",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 114,
+   "rings": 62,
+   "contacts": 4,
+   "pinches": 4
+  },
+  {
+   "id": "valve_stem_link",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 70,
+   "rings": 60,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "valve_stem_link",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 90,
+   "rings": 65,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_stem_link",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 110,
+   "rings": 69,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_stem_link",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 71,
+   "rings": 65,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_stem_link",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 91,
+   "rings": 71,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "valve_stem_link",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 111,
+   "rings": 78,
+   "contacts": 1,
+   "pinches": 1
+  },
+  {
+   "id": "plunger_end_view",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 67,
+   "rings": 37,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "plunger_end_view",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 87,
+   "rings": 36,
+   "contacts": 2,
+   "pinches": 0
+  },
+  {
+   "id": "plunger_end_view",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 107,
+   "rings": 35,
+   "contacts": 1,
+   "pinches": 1
+  },
+  {
+   "id": "plunger_end_view",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 66,
+   "rings": 38,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "plunger_end_view",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 86,
+   "rings": 38,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "plunger_end_view",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 106,
+   "rings": 40,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "plunger_end_view",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 66,
+   "rings": 38,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "plunger_end_view",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 86,
+   "rings": 39,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "plunger_end_view",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 106,
+   "rings": 44,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "plunger_section",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 68,
+   "rings": 418,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "plunger_section",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 88,
+   "rings": 430,
+   "contacts": 2,
+   "pinches": 1
+  },
+  {
+   "id": "plunger_section",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 108,
+   "rings": 429,
+   "contacts": 4,
+   "pinches": 16
+  },
+  {
+   "id": "plunger_section",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 67,
+   "rings": 433,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "plunger_section",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 87,
+   "rings": 434,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "plunger_section",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 107,
+   "rings": 438,
+   "contacts": 1,
+   "pinches": 2
+  },
+  {
+   "id": "plunger_section",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 67,
+   "rings": 435,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "plunger_section",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 87,
+   "rings": 440,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "plunger_section",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 107,
+   "rings": 449,
+   "contacts": 2,
+   "pinches": 2
+  },
+  {
+   "id": "cylinder_head",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 74,
+   "rings": 180,
+   "contacts": 150,
+   "pinches": 0
+  },
+  {
+   "id": "cylinder_head",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 94,
+   "rings": 82,
+   "contacts": 39,
+   "pinches": 7
+  },
+  {
+   "id": "cylinder_head",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 114,
+   "rings": 63,
+   "contacts": 1,
+   "pinches": 5
+  },
+  {
+   "id": "cylinder_head",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 87,
+   "contacts": 41,
+   "pinches": 5
+  },
+  {
+   "id": "cylinder_head",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 69,
+   "contacts": 6,
+   "pinches": 1
+  },
+  {
+   "id": "cylinder_head",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 74,
+   "contacts": 2,
+   "pinches": 1
+  },
+  {
+   "id": "cylinder_head",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 70,
+   "contacts": 17,
+   "pinches": 7
+  },
+  {
+   "id": "cylinder_head",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 66,
+   "contacts": 3,
+   "pinches": 3
+  },
+  {
+   "id": "cylinder_head",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 76,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "cylinder_head_section",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 76,
+   "rings": 461,
+   "contacts": 485,
+   "pinches": 10
+  },
+  {
+   "id": "cylinder_head_section",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 96,
+   "rings": 194,
+   "contacts": 138,
+   "pinches": 20
+  },
+  {
+   "id": "cylinder_head_section",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 116,
+   "rings": 102,
+   "contacts": 1,
+   "pinches": 67
+  },
+  {
+   "id": "cylinder_head_section",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 74,
+   "rings": 164,
+   "contacts": 122,
+   "pinches": 12
+  },
+  {
+   "id": "cylinder_head_section",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 94,
+   "rings": 102,
+   "contacts": 0,
+   "pinches": 4
+  },
+  {
+   "id": "cylinder_head_section",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 114,
+   "rings": 105,
+   "contacts": 0,
+   "pinches": 10
+  },
+  {
+   "id": "cylinder_head_section",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 74,
+   "rings": 110,
+   "contacts": 34,
+   "pinches": 9
+  },
+  {
+   "id": "cylinder_head_section",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 94,
+   "rings": 102,
+   "contacts": 0,
+   "pinches": 2
+  },
+  {
+   "id": "cylinder_head_section",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 114,
+   "rings": 108,
+   "contacts": 0,
+   "pinches": 3
+  },
+  {
+   "id": "valve_port_face",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 72,
+   "rings": 59,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "valve_port_face",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 92,
+   "rings": 69,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "valve_port_face",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 112,
+   "rings": 76,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_port_face",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 70,
+   "rings": 71,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_port_face",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 90,
+   "rings": 76,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_port_face",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 110,
+   "rings": 86,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_port_face",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 70,
+   "rings": 75,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_port_face",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 90,
+   "rings": 80,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "valve_port_face",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 110,
+   "rings": 93,
+   "contacts": 1,
+   "pinches": 0
+  },
+  {
+   "id": "bolted_flange",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 72,
+   "rings": 83,
+   "contacts": 67,
+   "pinches": 2
+  },
+  {
+   "id": "bolted_flange",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 92,
+   "rings": 53,
+   "contacts": 5,
+   "pinches": 4
+  },
+  {
+   "id": "bolted_flange",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 112,
+   "rings": 60,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "bolted_flange",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 71,
+   "rings": 57,
+   "contacts": 7,
+   "pinches": 2
+  },
+  {
+   "id": "bolted_flange",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 91,
+   "rings": 60,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "bolted_flange",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 111,
+   "rings": 62,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "bolted_flange",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 71,
+   "rings": 59,
+   "contacts": 6,
+   "pinches": 1
+  },
+  {
+   "id": "bolted_flange",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 91,
+   "rings": 60,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "bolted_flange",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 111,
+   "rings": 65,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "small_flange",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 73,
+   "rings": 14,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "small_flange",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 93,
+   "rings": 13,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "small_flange",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 113,
+   "rings": 20,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "small_flange",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 72,
+   "rings": 13,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "small_flange",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 92,
+   "rings": 17,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "small_flange",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 112,
+   "rings": 22,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "small_flange",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 70,
+   "rings": 14,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "small_flange",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 90,
+   "rings": 16,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "small_flange",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 110,
+   "rings": 21,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "gland",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 63,
+   "rings": 11,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "gland",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 83,
+   "rings": 13,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "gland",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 103,
+   "rings": 14,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "gland",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 62,
+   "rings": 13,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "gland",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 82,
+   "rings": 13,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "gland",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 102,
+   "rings": 19,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "gland",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 62,
+   "rings": 14,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "gland",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 82,
+   "rings": 15,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "gland",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 102,
+   "rings": 22,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "steam_cylinder_end",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 72,
+   "rings": 1021,
+   "contacts": 981,
+   "pinches": 34
+  },
+  {
+   "id": "steam_cylinder_end",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 92,
+   "rings": 492,
+   "contacts": 384,
+   "pinches": 165
+  },
+  {
+   "id": "steam_cylinder_end",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 112,
+   "rings": 258,
+   "contacts": 13,
+   "pinches": 622
+  },
+  {
+   "id": "steam_cylinder_end",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 71,
+   "rings": 470,
+   "contacts": 290,
+   "pinches": 14
+  },
+  {
+   "id": "steam_cylinder_end",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 91,
+   "rings": 273,
+   "contacts": 12,
+   "pinches": 38
+  },
+  {
+   "id": "steam_cylinder_end",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 111,
+   "rings": 275,
+   "contacts": 2,
+   "pinches": 147
+  },
+  {
+   "id": "steam_cylinder_end",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 71,
+   "rings": 311,
+   "contacts": 77,
+   "pinches": 12
+  },
+  {
+   "id": "steam_cylinder_end",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 91,
+   "rings": 278,
+   "contacts": 4,
+   "pinches": 10
+  },
+  {
+   "id": "steam_cylinder_end",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 111,
+   "rings": 286,
+   "contacts": 0,
+   "pinches": 38
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 69,
+   "rings": 71,
+   "contacts": 5,
+   "pinches": 1
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 89,
+   "rings": 68,
+   "contacts": 1,
+   "pinches": 5
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 109,
+   "rings": 71,
+   "contacts": 3,
+   "pinches": 4
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 68,
+   "rings": 70,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 88,
+   "rings": 68,
+   "contacts": 0,
+   "pinches": 2
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 108,
+   "rings": 72,
+   "contacts": 0,
+   "pinches": 2
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 67,
+   "rings": 70,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 87,
+   "rings": 70,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "crank_and_eccentric_1",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 107,
+   "rings": 74,
+   "contacts": 0,
+   "pinches": 1
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "scale": 0.5,
+   "offset": -20,
+   "threshold": 70,
+   "rings": 31,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "scale": 0.5,
+   "offset": 0,
+   "threshold": 90,
+   "rings": 31,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "scale": 0.5,
+   "offset": 20,
+   "threshold": 110,
+   "rings": 31,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "scale": 0.75,
+   "offset": -20,
+   "threshold": 68,
+   "rings": 31,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "scale": 0.75,
+   "offset": 0,
+   "threshold": 88,
+   "rings": 32,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "scale": 0.75,
+   "offset": 20,
+   "threshold": 108,
+   "rings": 32,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "scale": 1.0,
+   "offset": -20,
+   "threshold": 68,
+   "rings": 31,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "scale": 1.0,
+   "offset": 0,
+   "threshold": 88,
+   "rings": 32,
+   "contacts": 0,
+   "pinches": 0
+  },
+  {
+   "id": "crank_and_eccentric_2",
+   "scale": 1.0,
+   "offset": 20,
+   "threshold": 108,
+   "rings": 35,
+   "contacts": 0,
+   "pinches": 0
+  }
+ ],
+ "summary": [
+  {
+   "scale": 0.5,
+   "offset": -20,
+   "clean_inputs": 4,
+   "contacts": 3435,
+   "pinches": 137,
+   "rings": 4716
+  },
+  {
+   "scale": 0.5,
+   "offset": 0,
+   "clean_inputs": 4,
+   "contacts": 635,
+   "pinches": 315,
+   "rings": 2542
+  },
+  {
+   "scale": 0.5,
+   "offset": 20,
+   "clean_inputs": 4,
+   "contacts": 87,
+   "pinches": 847,
+   "rings": 2276
+  },
+  {
+   "scale": 0.75,
+   "offset": -20,
+   "clean_inputs": 7,
+   "contacts": 532,
+   "pinches": 64,
+   "rings": 2600
+  },
+  {
+   "scale": 0.75,
+   "offset": 0,
+   "clean_inputs": 7,
+   "contacts": 28,
+   "pinches": 81,
+   "rings": 2303
+  },
+  {
+   "scale": 0.75,
+   "offset": 20,
+   "clean_inputs": 5,
+   "contacts": 34,
+   "pinches": 250,
+   "rings": 2394
+  },
+  {
+   "scale": 1.0,
+   "offset": -20,
+   "clean_inputs": 9,
+   "contacts": 162,
+   "pinches": 42,
+   "rings": 2417
+  },
+  {
+   "scale": 1.0,
+   "offset": 0,
+   "clean_inputs": 6,
+   "contacts": 21,
+   "pinches": 30,
+   "rings": 2353
+  },
+  {
+   "scale": 1.0,
+   "offset": 20,
+   "clean_inputs": 8,
+   "contacts": 19,
+   "pinches": 92,
+   "rings": 2489
+  }
+ ]
+}

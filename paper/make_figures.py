@@ -327,14 +327,14 @@ def drawing(
     focus = low + np.asarray([fx, fy]) * (high - low)
     half = 0.11 * (high - low).max()
     titles = [
-        f"pixel boundary, {sum(len(b.vertices) for b in boundaries)} edges",
-        f"minimal polygon, {len(polygon)} edges",
-        f"line–arc, {len(arcs)} pieces",
-        f"$G^1$ line–arc, {len(g1)} pieces",
-        f"Potrace, {sum(len(r) for r in potrace)} pieces",
+        f"pixel boundary\n{sum(len(b.vertices) for b in boundaries)} edges",
+        f"minimal polygon\n{len(polygon)} edges",
+        f"line–arc\n{len(arcs)} pieces",
+        f"smoothed line–arc\n{len(g1)} pieces",
+        f"Potrace (default)\n{sum(len(r) for r in potrace)} pieces",
     ]
     _style()
-    figure, axes = plt.subplots(2, 5, figsize=(7.2, 3.3))
+    figure, axes = plt.subplots(2, 5, figsize=(7.2, 3.75))
     for column, title in enumerate(titles):
         for row in range(2):
             axis = axes[row, column]
@@ -351,7 +351,7 @@ def drawing(
             axis.set_xticks([])
             axis.set_yticks([])
             if row == 0:
-                axis.set_title(title, fontsize=7)
+                axis.set_title(title, fontsize=8.5)
                 axis.set_xlim(low[0] - 5, high[0] + 5)
                 axis.set_ylim(low[1] - 5, high[1] + 5)
                 axis.add_patch(
@@ -360,10 +360,10 @@ def drawing(
             else:
                 axis.set_xlim(focus[0] - half, focus[0] + half)
                 axis.set_ylim(focus[1] - half, focus[1] + half)
-    figure.tight_layout(pad=0.3)
+    figure.subplots_adjust(left=0.005, right=0.995, bottom=0.005, top=0.88, hspace=0.04, wspace=0.03)
     OUT.mkdir(parents=True, exist_ok=True)
-    figure.savefig(OUT / f"fig_drawing_{name}.pdf")
-    figure.savefig(OUT / f"fig_drawing_{name}.png", dpi=600)
+    figure.savefig(OUT / f"fig_drawing_{name}.pdf", bbox_inches="tight", pad_inches=0.02)
+    figure.savefig(OUT / f"fig_drawing_{name}.png", dpi=600, bbox_inches="tight", pad_inches=0.02)
     (OUT / f"fig_drawing_{name}.json").write_text(
         json.dumps(
             {
@@ -391,19 +391,21 @@ def dataset() -> None:
         (ROOT / "examples/cad_drawings/manifest.json").read_text(encoding="utf-8")
     )
     _style()
-    figure, axes = plt.subplots(3, 7, figsize=(7.2, 3.6))
+    import textwrap
+
+    figure, axes = plt.subplots(3, 7, figsize=(7.2, 4.0))
     for axis in axes.ravel():
         axis.axis("off")
     for axis, asset in zip(axes.ravel(), manifest["assets"], strict=False):
         image = np.asarray(Image.open(ROOT / "examples/cad_drawings" / asset["png_path"]))
         axis.imshow(image, cmap="gray", interpolation="nearest")
-        axis.set_title(asset["id"].replace("_", " "), fontsize=5.5)
+        axis.set_title(textwrap.fill(asset["id"].replace("_", " "), 13), fontsize=7)
     figure.tight_layout(pad=0.2)
     figure.savefig(OUT / "fig_dataset.pdf")
     figure.savefig(OUT / "fig_dataset.png", dpi=600)
 
 
-def graphical_abstract(name: str = "crank_and_eccentric_2", epsilon: float = 2.0) -> None:
+def graphical_abstract(name: str = "small_flange", epsilon: float = 2.0) -> None:
     """Graphical abstract (Elsevier: at least 1328 x 531 px): raster -> certified DXF profile."""
     from certified_vectorization.certification import certify
     from certified_vectorization.curves import flatten as flatten_piece
@@ -457,15 +459,155 @@ def graphical_abstract(name: str = "crank_and_eccentric_2", epsilon: float = 2.0
         f"• piece count within {info['gap']} of a proven lower bound",
         "• lossless DXF: arcs = LWPOLYLINE bulges",
     ]
-    figure.text(0.65, 0.78, lines[0], fontsize=13, weight="bold")
+    lines[2] = lines[2].replace(" (simple, disjoint, nested)", ",\n   simple, disjoint, nested")
+    figure.text(0.65, 0.80, "Certificate\n(exact rationals + intervals)", fontsize=13,
+                weight="bold", va="top")
     for k, text in enumerate(lines[1:]):
-        figure.text(0.65, 0.66 - 0.11 * k, text, fontsize=12)
+        figure.text(0.65, 0.62 - 0.13 * k, text, fontsize=12, va="top")
     figure.savefig(OUT / "graphical_abstract.png", dpi=150)
     figure.savefig(OUT / "graphical_abstract.pdf")
 
 
+def _concept_bitmap() -> np.ndarray:
+    """Small bitmap: two discs that touch at exactly one pixel corner (point contact)."""
+    y, x = np.mgrid[0:40, 0:40]
+    radius = 8.5
+    return ((x - 10) ** 2 + (y - 10) ** 2 <= radius**2) | (
+        (x - 23) ** 2 + (y - 23) ** 2 <= radius**2
+    )
+
+
+def concept(epsilon: float = 1.5) -> None:
+    """Concept figure: pixel boundary, contact, ring-wise vs contact-preserving, bulge interval."""
+    from certified_vectorization.geometry import trace_boundaries
+    from certified_vectorization.optimal_arcs import _bulge_intervals
+    from certified_vectorization.optimal_polygon import (
+        constrained_min_link,
+        min_link_ring,
+        node_sequence,
+    )
+
+    mask = _concept_bitmap()
+    boundaries = trace_boundaries(mask)
+    spacing = min(0.5, max(0.05, epsilon / 4))
+    tau = epsilon - spacing / 2 - 1e-6
+    nodes = [node_sequence(b, 2) for b in boundaries]
+    ringwise = [min_link_ring(n, tau)["nodes"] for n in nodes]
+    joint = constrained_min_link(nodes, tau, 0.25, 300)
+    counts = {}
+    for b in boundaries:
+        for v in b.vertices:
+            counts[tuple(v)] = counts.get(tuple(v), 0) + 1
+    contacts = np.asarray([v for v, c in counts.items() if c > 1], dtype=float)
+
+    _style()
+    plt.rcParams.update({"font.size": 10, "axes.titlesize": 10})
+    figure, axes = plt.subplots(1, 4, figsize=(7.2, 2.4))
+
+    def reference(axis) -> None:
+        for boundary in boundaries:
+            ring = np.asarray([*boundary.vertices, boundary.vertices[0]], dtype=float)
+            axis.plot(ring[:, 0], ring[:, 1], color=REF, lw=0.9)
+
+    def polygons(axis, cycles) -> None:
+        for n, cycle in zip(nodes, cycles, strict=True):
+            ring = n[list(cycle) + [cycle[0]]]
+            axis.plot(ring[:, 0], ring[:, 1], color=INK, lw=0.9)
+            axis.plot(ring[:-1, 0], ring[:-1, 1], "o", ms=2.2, color=BLUE, mew=0)
+
+    axis = axes[0]
+    for boundary in boundaries:
+        ring = np.asarray(boundary.vertices, dtype=float)
+        axis.fill(ring[:, 0], ring[:, 1], color="#4a4a4a", lw=0)
+    reference(axis)
+    axis.plot(contacts[:, 0], contacts[:, 1], "o", ms=7, mfc="none", mec=ACCENT, mew=1.2)
+    axis.set_title("(a) pixel boundary $\\Gamma$\nwith a point contact")
+    axis = axes[1]
+    reference(axis)
+    polygons(axis, ringwise)
+    axis.plot(contacts[:, 0], contacts[:, 1], "o", ms=7, mfc="none", mec=ACCENT, mew=1.2)
+    axis.set_title(f"(b) ring-wise minimum\n{sum(map(len, ringwise))} edges, contact lost")
+    axis = axes[2]
+    reference(axis)
+    polygons(axis, joint["cycles"])
+    axis.plot(contacts[:, 0], contacts[:, 1], "o", ms=7, mfc="none", mec=ACCENT, mew=1.2)
+    axis.set_title(f"(c) contact-preserving\n{joint['edge_count']} edges, contact kept")
+    every = np.concatenate([np.asarray(b.vertices, dtype=float) for b in boundaries])
+    for axis in axes[:3]:
+        axis.set_xlim(every[:, 0].min() - 1, every[:, 0].max() + 1)
+        axis.set_ylim(every[:, 1].min() - 1, every[:, 1].max() + 1)
+
+    # (d) Arcs through a and b; the admissible bulges for node p form an interval.
+    axis = axes[3]
+    a, b = np.array([0.0, 0.0]), np.array([10.0, 0.0])
+    p, tol = np.array([5.0, -2.2]), 0.8
+    lo, hi = _bulge_intervals(a[None], b[None], p[None, None], tol)
+    lo, hi = float(lo[0]), float(hi[0])
+
+    def arc(beta: float) -> np.ndarray:
+        # Positive bulge bulges to the right of a->b (here: downwards), sagitta beta*h.
+        h = 5.0
+        apex = np.array([5.0, -beta * h])
+        offset = h * (beta * beta - 1) / (2 * beta)  # centre on the y axis through the midpoint
+        centre = np.array([5.0, -offset])  # local +eta (right of a->b) is world -y
+        radius = np.hypot(5.0, offset)
+        start = np.arctan2(a[1] - centre[1], a[0] - centre[0])
+        middle = np.arctan2(apex[1] - centre[1], apex[0] - centre[0])
+        end = np.arctan2(b[1] - centre[1], b[0] - centre[0])
+        first = (middle - start + np.pi) % (2 * np.pi) - np.pi
+        second = (end - middle + np.pi) % (2 * np.pi) - np.pi
+        angles = np.concatenate(
+            [start + np.linspace(0, 1, 100) * first, middle + np.linspace(0, 1, 100) * second]
+        )
+        return centre + radius * np.stack([np.cos(angles), np.sin(angles)], 1)
+
+    for beta in np.linspace(0.05, 0.85, 17):
+        if abs(beta) < 1e-3:
+            continue
+        curve = arc(beta)
+        inside = lo <= beta <= hi
+        axis.plot(curve[:, 0], curve[:, 1], color=ACCENT if inside else REF,
+                  lw=1.0 if inside else 0.6)
+    for beta in (lo, hi):
+        curve = arc(beta)
+        axis.plot(curve[:, 0], curve[:, 1], color=ACCENT, lw=1.0, ls="--")
+    axis.add_patch(plt.Circle(p, tol, fill=False, ec=BLUE, lw=0.9))
+    axis.plot(*p, "o", ms=3, color=BLUE)
+    axis.plot([a[0], b[0]], [a[1], b[1]], "o", ms=3, color=INK)
+    axis.text(a[0] - 0.6, a[1] + 0.5, "$a$")
+    axis.text(b[0] + 0.2, b[1] + 0.5, "$b$")
+    axis.text(p[0] + 0.9, p[1] - 0.3, "$p$")
+    axis.set_title(f"(d) bulges $\\beta\\in[{lo:.2f},{hi:.2f}]$\nkeep $p$ within $\\tau$")
+    axis.set_xlim(-1.0, 11.0)
+    axis.set_ylim(-5.2, 1.4)
+    for axis in axes:
+        axis.set_aspect("equal")
+        axis.set_xticks([])
+        axis.set_yticks([])
+    figure.tight_layout(pad=0.3)
+    OUT.mkdir(parents=True, exist_ok=True)
+    figure.savefig(OUT / "fig_concept.pdf", bbox_inches="tight", pad_inches=0.02)
+    figure.savefig(OUT / "fig_concept.png", dpi=600, bbox_inches="tight", pad_inches=0.02)
+    (OUT / "fig_concept.json").write_text(
+        json.dumps(
+            {
+                "epsilon": epsilon,
+                "rings": len(boundaries),
+                "contacts": len(contacts),
+                "ringwise_edges": sum(map(len, ringwise)),
+                "joint_edges": joint["edge_count"],
+                "joint_optimal": joint["optimal"],
+                "bulge_interval": [lo, hi],
+            },
+            indent=1,
+        ),
+        encoding="utf-8",
+    )
+
+
 if __name__ == "__main__":
     {
+        "concept": concept,
         "models": models,
         "scale": scale,
         "color": color,

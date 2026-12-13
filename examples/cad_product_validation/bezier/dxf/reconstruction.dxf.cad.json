@@ -244,10 +244,10 @@
       }
     ],
     "equations": [
-      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(474, 762), (633.35247430803793, 772.81091006929955), (767.4627863416332, 678.39439013348442), (779, 525); 0<=t<=1; yön 0 -> 1",
-      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(779, 525), (795.02598075853791, 361.64821422648907), (674.17188273634667, 248.50378009543795), (526, 238); 0<=t<=1; yön 0 -> 1",
-      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(526, 238), (366.64752569196202, 227.18908993070045), (232.53721365836674, 321.60560986651552), (221, 475); 0<=t<=1; yön 0 -> 1",
-      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(221, 475), (204.97401924146209, 638.35178577351098), (325.82811726365344, 751.49621990456205), (474, 762); 0<=t<=1; yön 0 -> 1"
+      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(474, 762), (633.35247430803793, 772.81091006929955), (767.4627863416332, 678.39439013348442), (779, 525); 0<=t<=1; direction 0 -> 1",
+      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(779, 525), (795.02598075853791, 361.64821422648907), (674.17188273634667, 248.50378009543795), (526, 238); 0<=t<=1; direction 0 -> 1",
+      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(526, 238), (366.64752569196202, 227.18908993070045), (232.53721365836674, 321.60560986651552), (221, 475); 0<=t<=1; direction 0 -> 1",
+      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(221, 475), (204.97401924146209, 638.35178577351098), (325.82811726365344, 751.49621990456205), (474, 762); 0<=t<=1; direction 0 -> 1"
     ],
     "complexity": {
       "score_bits": 2720,
@@ -258,10 +258,10 @@
       "control_points": 16,
       "knots": 0,
       "max_degree": 3,
-      "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+      "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
       "interval_constraints": 4,
       "encoding": "fixed64_v1",
-      "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+      "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
     },
     "metrics": {
       "sampled_hausdorff": 1.1679310700981336,
@@ -363,7 +363,7 @@
       0,
       1000
     ],
-    "coordinate_convention": "x sağa, y yukarı; piksel (r,c) = [c,c+1] × [999-r,1000-r]",
+    "coordinate_convention": "x right, y up; pixel (r,c) = [c,c+1] × [999-r,1000-r]",
     "foreground_pixels": 235176,
     "resampling": "threshold_then_nearest",
     "threshold_method": "global_inclusive",
@@ -659,7 +659,7 @@
     "reference_closure_roundoff": 0.0,
     "verified_numerical_certificate": false,
     "analytic_isotopy_proven_for_cad_file": false,
-    "scope": "CAD okuyucusundan tekrar alınan geometri; float64 kontrollü poligonlar. Kaynak model sertifikasından ayrıdır."
+    "scope": "Geometry re-read from the CAD reader; float64 controlled polygons. Separate from the source model certificate."
   },
   "physical_error_summary": {
     "unit": "mm",

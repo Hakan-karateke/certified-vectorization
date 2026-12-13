@@ -1,4 +1,4 @@
-"""Analitik sürekli referans ile raster sınırını ayrı ölçen yerel deney düzeneği."""
+"""Local test harness that measures the analytic continuous reference and the raster boundary separately."""
 
 import csv
 import json
@@ -25,17 +25,17 @@ from .pipeline import analyze
 
 
 def analytic_dataset() -> dict[str, list[list[CurvePiece]]]:
-    """Deterministik, çalışma koordinatlarında tam katsayılı 11 şekil üretir."""
+    """Produces 11 deterministic shapes with exact coefficients in working coordinates."""
 
     def polygon(points, boundary=0, component=0):
-        """Verilen sürekli çokgenin sonlu kenarlarını oluşturur."""
+        """Builds the finite edges of the given continuous polygon."""
         return [
             new_piece("line", {"a": list(a), "b": list(b)}, [0.0, 1.0], boundary, component)
             for a, b in zip(points, points[1:] + points[:1], strict=True)
         ]
 
     def circle(radius, boundary=0, center=(500, 500), hole=False, component=0):
-        """Yönlü analitik çember halkası üretir."""
+        """Produces an oriented analytic circle ring."""
         return [
             new_piece(
                 "circle",
@@ -47,7 +47,7 @@ def analytic_dataset() -> dict[str, list[list[CurvePiece]]]:
         ]
 
     def bezier(controls, boundary=0):
-        """Analitik kübik parçaları ortak uçlarla birleştirir."""
+        """Joins analytic cubic pieces with shared endpoints."""
         return [new_piece("bezier", {"controls": c}, [0.0, 1.0], boundary, 0) for c in controls]
 
     square = polygon([(200, 200), (200, 800), (800, 800), (800, 200)])
@@ -100,7 +100,7 @@ def analytic_dataset() -> dict[str, list[list[CurvePiece]]]:
 
 
 def _rasterize(rings: list[list[CurvePiece]], noisy: bool = False) -> np.ndarray:
-    """Piksel merkezinde içerilme ile rasterleştirir; sürekli referansı değiştirmez."""
+    """Rasterizes by containment at pixel centres; does not change the continuous reference."""
     coords = np.arange(1000) + 0.5
     x, y = np.meshgrid(coords, coords[::-1])
     mask = np.zeros((1000, 1000), dtype=bool)
@@ -110,7 +110,7 @@ def _rasterize(rings: list[list[CurvePiece]], noisy: bool = False) -> np.ndarray
         mask ^= inside
     if noisy:
         rng = np.random.default_rng(20261014)
-        # Bilinen ideal çemberin yakınında ölçülebilir deterministik kirlenme.
+        # Measurable deterministic perturbation near the known ideal circle.
         for _ in range(16):
             angle = rng.uniform(0, 2 * np.pi)
             radius = rng.uniform(304, 312)
@@ -126,10 +126,10 @@ def run_benchmark(
     cancel: Event | None = None,
     progress: Callable[[str], None] | None = None,
 ) -> Path:
-    """12 girdide gerçek aday sonuçlarını CSV/JSON ve karşılaştırma PNG'sine yazar.
+    """Writes real candidate results on 12 inputs to CSV/JSON and a comparison PNG.
 
-    Sürekli referansa hata, her iki eğrinin 0.02 birim poligon yaklaşımı ve
-    en çok 1 birim yay örneklemesiyle ölçülür; kesin Hausdorff olarak sunulmaz.
+    Error to the continuous reference is measured with a 0.02-unit polygon approximation
+    of both curves and arc sampling of at most 1 unit; it is not presented as exact Hausdorff.
     """
     directory = Path(directory)
     data_dir = directory / "dataset"
@@ -141,7 +141,7 @@ def run_benchmark(
     for name, rings in analytic_dataset().items():
         checkpoint(cancel)
         if progress:
-            progress(f"Doğrulama: {name}")
+            progress(f"Validation: {name}")
         path = data_dir / f"{name}.png"
         Image.fromarray(
             np.where(_rasterize(rings, name == "noisy_circle"), 0, 255).astype("uint8")
@@ -238,7 +238,7 @@ def run_benchmark(
                 "topology_pass": False,
                 "topology_scope": "unproven_grid_diagnostic",
                 "seconds": poly.diagnostics["elapsed_seconds"],
-                "rejection": "Izgara sıfır dallarının tamlığını kanıtlamaz; seçilebilir aday değil.",
+                "rejection": "Grid does not prove completeness of zero branches; not a selectable candidate.",
             }
         )
         if name in {"square", "circle", "ellipse", "corner_curve"}:
@@ -259,7 +259,7 @@ def run_benchmark(
         "versions": result.provenance["versions"],
         "elapsed_seconds": time.perf_counter() - started,
         "analytic_metric": "sampled bidirectional point-to-polyline; spacing<=1, both flatten bounds<=0.02",
-        "notes": "12 tek çözünürlüklü sentetik girdi; genelleme veya tüm platformlarda kararlılık kanıtı değil.",
+        "notes": "12 single-resolution synthetic inputs; not a proof of generalisation or stability on all platforms.",
         "records": records,
     }
     (directory / "results.json").write_text(
@@ -275,7 +275,7 @@ def run_benchmark(
             q = flatten(p, 0.03)
             ax.plot(q[:, 0], q[:, 1], color="#087f8c", lw=1)
         ax.set_title(
-            f"{name} · {res.selected_id}\nH üst={res.selected.metrics['hausdorff_upper_bound']:.3g}; parça={len(res.selected.pieces)}"
+            f"{name} · {res.selected_id}\nH upper={res.selected.metrics['hausdorff_upper_bound']:.3g}; pieces={len(res.selected.pieces)}"
         )
         ax.set(xlim=(0, 1000), ylim=(0, 1000))
         ax.set_aspect("equal")
@@ -288,7 +288,7 @@ def run_benchmark(
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="Analitik/raster ayrımlı yerel deney düzeneği")
+    parser = argparse.ArgumentParser(description="Local test harness with analytic/raster separation")
     parser.add_argument("directory", type=Path)
     args = parser.parse_args()
     print(run_benchmark(args.directory, progress=print))

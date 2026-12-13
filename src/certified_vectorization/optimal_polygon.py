@@ -1,19 +1,20 @@
-"""Kapalı piksel sınırı için düğüm kısıtlı kesin en-az-kenar (min-#) çokgeni.
+"""Node-constrained exact minimum-edge (min-#) polygon for a closed pixel boundary.
 
-Problem (Imai–Iri min-# biçimi): sıralı kapalı nokta dizisi P ve τ>0 verilsin.
-Köşeleri P'nin alt dizisi olan, her kirişi temsil ettiği alt zincirin bütün
-noktalarına en çok τ uzakta kalan (kiriş kapsülü ölçütü) ve en az kenarlı
-kapalı çokgen aranır. Kapsül ölçütü, alt zincir ile kiriş arasında simetrik
-Hausdorff uzaklığının ≤ τ olmasına denktir (sürekli izdüşüm argümanı).
+Problem (Imai–Iri min-# form): given an ordered closed point sequence P and τ>0,
+find the closed polygon with the fewest edges whose vertices are a subsequence of P
+and each of whose chords stays within τ of all points of the sub-chain it
+represents (chord-capsule criterion). The capsule criterion is equivalent to the
+symmetric Hausdorff distance between sub-chain and chord being ≤ τ (continuous
+projection argument).
 
-Geçerli kirişler Chan–Chin ışın kaması yöntemiyle O(n·D) işlemde bulunur:
-p noktasının ab parçasına uzaklığı, a→b ve b→a ışınlarına uzaklıklarının
-büyüğüdür. Kama testleri float64 ile τ'nun **üst kümesinde** yapılır; bulunan
-en kısa çevrim tam rasyonel aritmetikle yeniden denetlenir. Denetim geçerse
-alt sınır = üst sınır olur ve sonuç bu problem sınıfında kanıtlı optimumdur.
+Valid chords are found with the Chan–Chin ray-wedge method in O(n·D) operations:
+the distance from p to segment ab is the larger of its distances to the rays
+a→b and b→a. Wedge tests are done in float64 for a **superset** of τ; the
+shortest cycle found is re-checked with exact rational arithmetic. If the check passes
+lower bound = upper bound and the result is a proven optimum in this problem class.
 
-Bu, küresel topolojiyi veya eğri ailelerini kapsayan bir optimum değildir;
-bütün şeklin topolojisi ve Hausdorff sertifikası ayrıca denetlenmelidir.
+This is not an optimum covering global topology or curve families;
+the topology and Hausdorff certificate of the whole shape must be checked separately.
 """
 
 from fractions import Fraction as Q
@@ -27,13 +28,13 @@ _ANGLE_MARGIN = 1e-9
 
 
 def node_sequence(boundary: Boundary, splits: int = 1) -> np.ndarray:
-    """Halka köşelerini ve her kenarın splits-1 eşit aralıklı iç noktasını döndürür.
+    """Returns the ring vertices and splits-1 evenly spaced interior points of each edge.
 
-    splits=2 kenar orta noktalarını ekler. Tamsayı köşelerde bu noktalar dyadik
-    değildir ancak splits ikinin kuvvetiyse binary64'te tamdır.
+    splits=2 adds the edge midpoints. For integer vertices these points are not
+    dyadic in general, but if splits is a power of two they are exact in binary64.
     """
     if splits < 1:
-        raise ValueError("Bölme sayısı en az 1 olmalıdır.")
+        raise ValueError("Split count must be at least 1.")
     v = np.asarray(boundary.vertices, dtype=float)
     if splits == 1:
         return v
@@ -43,11 +44,11 @@ def node_sequence(boundary: Boundary, splits: int = 1) -> np.ndarray:
 
 
 def _ray_valid(points: np.ndarray, tolerance: float) -> np.ndarray:
-    """V[d-1, i]: p_i'den p_{i+d}'ye ışın, aradaki bütün noktalara ≤ τ⁺ uzaktadır.
+    """V[d-1, i]: the ray from p_i to p_{i+d} is within τ⁺ of all points in between.
 
-    τ⁺ = τ + pay olduğundan sonuç gerçek geçerli kümenin üst kümesidir. Bütün
-    kamalar boşaldığında döngü durur; dönen matrisin satır sayısı incelenen
-    en büyük adımdır.
+    Since τ⁺ = τ + margin, the result is a superset of the true valid set. The loop
+    stops when all wedges are empty; the row count of the returned matrix is the
+    largest step examined.
     """
     m = len(points)
     tol = tolerance + _MARGIN
@@ -78,7 +79,7 @@ def _ray_valid(points: np.ndarray, tolerance: float) -> np.ndarray:
 
 
 def _edge_exact(points: np.ndarray, i: int, d: int, tolerance: float) -> bool:
-    """Kirişin alt zincir noktalarına uzaklığını tam rasyonel aritmetikle sınar."""
+    """Tests the distance of a chord to the sub-chain points with exact rational arithmetic."""
     m = len(points)
     a = tuple(Q(float(x)) for x in points[i])
     b = tuple(Q(float(x)) for x in points[(i + d) % m])
@@ -104,7 +105,7 @@ def _edge_exact(points: np.ndarray, i: int, d: int, tolerance: float) -> bool:
 
 
 def _shortest_cycle(steps: list[np.ndarray], m: int, start: int) -> list[int] | None:
-    """start'tan bir tam tur atan en az kenarlı yolu (≥3 kenar) döndürür."""
+    """Returns the minimum-edge path (≥3 edges) making one full tour from start."""
     infinity = np.iinfo(np.int32).max
     distance = np.full(m + 1, infinity, dtype=np.int32)
     previous = np.full(m + 1, -1, dtype=np.int64)
@@ -120,7 +121,7 @@ def _shortest_cycle(steps: list[np.ndarray], m: int, start: int) -> list[int] | 
     if distance[m] == infinity:
         return None
     if distance[m] < 3:
-        # Çok küçük halka: tam k kenarlı katmanlarla en az üç kenarlı tur aranır.
+        # Very small ring: search for a tour with at least three edges using exact k-edge layers.
         layers = [{0: None}]
         for _ in range(8):
             following = {}
@@ -146,22 +147,22 @@ def _shortest_cycle(steps: list[np.ndarray], m: int, start: int) -> list[int] | 
 
 
 def min_link_ring(points: np.ndarray, tolerance: float, max_nodes: int = 40000) -> dict:
-    """Sıralı kapalı nokta dizisinde düğüm kısıtlı en az kenarlı çokgeni bulur.
+    """Finds the node-constrained minimum-edge polygon on an ordered closed point sequence.
 
     Returns:
-        nodes: seçilen düğüm indeksleri (artan çevrim sırası);
-        lower_bound: τ için kanıtlı alt sınır (üst küme grafiğinin en kısa turu);
-        optimal: seçilen turun bütün kirişleri tam aritmetikte geçerliyse True.
-        optimal False ise nodes, τ-pay ile kurulan güvenli grafiğin turudur.
+        nodes: chosen node indices (increasing cyclic order);
+        lower_bound: proven lower bound for τ (shortest tour of the superset graph);
+        optimal: True if all chords of the chosen tour are valid in exact arithmetic.
+        If optimal is False, nodes is the tour of the safe graph built with τ-margin.
     """
     points = np.asarray(points, dtype=float)
     m = len(points)
     if m < 3 or points.shape != (m, 2) or not np.isfinite(points).all():
-        raise ValueError("Min-# araması en az üç sonlu düzlem noktası gerektirir.")
+        raise ValueError("Min-# search requires at least three finite plane points.")
     if m > max_nodes:
-        raise ValueError(f"Min-# araması {max_nodes} düğüm sınırını aştı.")
+        raise ValueError(f"Min-# search exceeded the {max_nodes}-node limit.")
     if not np.isfinite(tolerance) or tolerance <= 0:
-        raise ValueError("Min-# toleransı pozitif ve sonlu olmalıdır.")
+        raise ValueError("Min-# tolerance must be positive and finite.")
 
     def solve(tol: float) -> list[int] | None:
         forward = _ray_valid(points, tol)
@@ -175,7 +176,7 @@ def min_link_ring(points: np.ndarray, tolerance: float, max_nodes: int = 40000) 
         longest = np.array([s[-1] if len(s) else 0 for s in steps])
         if not longest.all():
             return None
-        # Her tur, hiçbir geçerli kirişin üzerinden atlayamadığı pencereye uğrar.
+        # Every tour visits the window that no valid chord can jump over.
         window = np.ones(m, dtype=np.int64)
         for k in range(1, int(longest.max()) + 1):
             window = np.maximum(window, 1 + np.roll(longest, k) - k)
@@ -189,7 +190,7 @@ def min_link_ring(points: np.ndarray, tolerance: float, max_nodes: int = 40000) 
 
     cycle = solve(tolerance)
     if cycle is None:
-        raise ValueError("Min-# grafiğinde kapalı tur bulunamadı.")
+        raise ValueError("No closed tour found in the min-# graph.")
     lower = len(cycle)
 
     def exact(nodes: list[int]) -> bool:
@@ -202,7 +203,7 @@ def min_link_ring(points: np.ndarray, tolerance: float, max_nodes: int = 40000) 
     if not optimal:
         safe = solve(max(tolerance - 2 * _MARGIN, tolerance / 2))
         if safe is None or not exact(safe):
-            raise ValueError("Min-# sonucu tam aritmetikte doğrulanamadı.")
+            raise ValueError("Min-# result could not be verified in exact arithmetic.")
         cycle = safe
     return {
         "nodes": sorted(cycle),
@@ -215,7 +216,7 @@ def min_link_ring(points: np.ndarray, tolerance: float, max_nodes: int = 40000) 
 
 
 def _shortcut_steps(points: np.ndarray, tolerance: float) -> list[np.ndarray]:
-    """Her düğümden çıkan τ⁺-geçerli kiriş adımlarını (üst küme) döndürür."""
+    """Returns the τ⁺-valid chord steps (superset) leaving each node."""
     m = len(points)
     forward = _ray_valid(points, tolerance)
     backward = _ray_valid(points[::-1], tolerance)
@@ -228,7 +229,7 @@ def _shortcut_steps(points: np.ndarray, tolerance: float) -> list[np.ndarray]:
 
 
 def _best_cycle(steps: list[np.ndarray], m: int) -> list[int] | None:
-    """Verilen kiriş grafiğinde en az kenarlı kapalı turu (artan düğüm sırası) bulur."""
+    """Finds the minimum-edge closed tour (increasing node order) in the given chord graph."""
     longest = np.array([s[-1] if len(s) else 0 for s in steps])
     if not longest.all():
         return None
@@ -262,7 +263,7 @@ def _point_segment_squared(p: tuple, a: tuple, b: tuple) -> Q:
 
 
 def _segments_squared(a: tuple, b: tuple, c: tuple, d: tuple) -> Q:
-    """İki kapalı doğru parçası arasındaki uzaklığın karesi (tam rasyonel)."""
+    """Squared distance between two closed segments (exact rational)."""
 
     def side(p: tuple, q: tuple, r: tuple) -> int:
         value = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
@@ -281,10 +282,10 @@ def _segments_squared(a: tuple, b: tuple, c: tuple, d: tuple) -> Q:
 def _segments_near(
     a: np.ndarray, b: np.ndarray, p: np.ndarray, q: np.ndarray, limit: float
 ) -> np.ndarray:
-    """a[k]b[k] parçalarından pq parçasına uzaklığı kesinlikle ≤ limit olanlar.
+    """Segments a[k]b[k] whose distance to segment pq is strictly ≤ limit.
 
-    binary64 ön elemedir: limit, çağıran tarafından güvenlik payı kadar
-    küçültülür; sınırdaki parçalar dışarıda kalır (alt küme döner).
+    This is a binary64 pre-filter: limit is reduced by the caller by a safety
+    margin; segments at the boundary are left out (a subset is returned).
     """
 
     def clamp(w: np.ndarray, d: np.ndarray) -> np.ndarray:
@@ -327,16 +328,16 @@ def _find_conflict(
     closed: bool = True,
     wedges: bool = True,
 ) -> tuple[tuple[int, int, int], ...] | None:
-    """Kısıtları bozan ilk kenar kümesini (halka, düğüm, adım) olarak verir.
+    """Returns the first edge set violating the constraints, as (ring, node, step).
 
-    closed=False ise her düğüm listesi açık bir yoldur (son→ilk kenarı yoktur);
-    wedges=False temas noktalarındaki dönme denetimini atlar. Bu ikisi, tek bir
-    yayın kendi içindeki çakışmalarını aramak için kullanılır.
+    If closed=False each node list is an open path (there is no last→first edge);
+    wedges=False skips the rotation check at contact points. These two are used to
+    search for self-conflicts within a single arc.
 
-    Komşu olmayan iki kenar arasındaki tam uzaklık ≤ açıklık ise çakışmadır.
-    Aynı halkada ardışık iki kenar yalnızca geri katlanırsa (sıfır açı) çakışır.
-    Ortak bir temas noktasında buluşan kenarlar açıklıktan muaftır; orada iki
-    geçişin ışınları çakışmamalı ve çevrimsel sırada iç içe geçmemelidir.
+    Two non-adjacent edges conflict if their exact distance is ≤ clearance.
+    Two consecutive edges of the same ring conflict only if they fold back (zero angle).
+    Edges meeting at a shared contact point are exempt from clearance; there the rays
+    of the two passages must not coincide or interleave in cyclic order.
     """
     from functools import cmp_to_key
 
@@ -384,7 +385,7 @@ def _find_conflict(
             s, _, _, n, _ = edges[j]
             p, q, u, v = _rational(a[i]), _rational(b[i]), _rational(a[j]), _rational(b[j])
             if r == s and (n - k == 1 or (closed and (k - n) % count == 1)):
-                # x→y→z ardışık köşeler; z, y'den x'e doğru geri katlanıyor mu?
+                # x→y→z consecutive vertices; does z fold back from y towards x?
                 x, y, z = (p, q, v) if n - k == 1 else (u, v, q)
                 ex, ey = y[0] - x[0], y[1] - x[1]
                 fx, fy = z[0] - y[0], z[1] - y[1]
@@ -397,7 +398,7 @@ def _find_conflict(
                 return edges[i][:3], edges[j][:3]
     if not contacts or not wedges:
         return None
-    # Temas noktalarında dönme denetimi: her geçişin (gelen, giden) kenarı.
+    # Rotation check at contact points: the (incoming, outgoing) edge of each passage.
     passes: dict[tuple, list] = {}
     offset = 0
     for points, cycle in zip(rings, cycles, strict=True):
@@ -435,36 +436,36 @@ def constrained_min_link(
     preserve_contacts: bool = True,
     dive: bool = True,
 ) -> dict:
-    """Bütün halkalar için birlikte, açıklık kısıtlı en az kenarlı çokgenleri arar.
+    """Jointly searches for clearance-constrained minimum-edge polygons for all rings.
 
-    Sınıf: her halkada düğüm kısıtlı, her kirişi τ-geçerli kapalı çokgen; komşu
-    olmayan her kenar çifti arasında uzaklık > açıklık (dolayısıyla çokgenler
-    basit ve ikişer ayrıktır). Yöntem dal-sınırdır: gevşetme, halkaların
-    bağımsız en kısa turlarıdır; bir çakışan kenar çifti (e, f) bulunduğunda
-    "e yasak" ve "f yasak" dalları açılır. Hiçbir uygun çözüm ikisini birlikte
-    içermediğinden dallanma tamdır. Tam aritmetikte geçersiz çıkan kirişler
-    dallanmadan kalıcı olarak silinir.
+    Class: on each ring a node-constrained closed polygon whose every chord is τ-valid;
+    the distance between every pair of non-adjacent edges is > clearance (so the polygons
+    are simple and pairwise disjoint). The method is branch-and-bound: the relaxation is
+    the independent shortest tours of the rings; when a conflicting edge pair (e, f) is found
+    the branches "e forbidden" and "f forbidden" are opened. Since no feasible solution
+    contains both, the branching is complete. Chords that are invalid in exact arithmetic
+    are deleted permanently without branching.
 
     Returns:
-        cycles: halka başına düğüm indeksleri; edge_count; lower_bound (kanıtlı);
-        optimal: arama tamamlandıysa True; feasible: açıklık koşulu sağlandı mı;
+        cycles: node indices per ring; edge_count; lower_bound (proven);
+        optimal: True if the search completed; feasible: whether the clearance condition holds;
         unconstrained_edge_count, search_nodes, branchings.
     """
     import heapq
 
     rings = [np.asarray(points, dtype=float) for points in rings]
     if not np.isfinite(tolerance) or tolerance <= 0 or clearance < 0:
-        raise ValueError("Min-# toleransı pozitif, açıklık negatif olmayan sonlu sayı olmalıdır.")
+        raise ValueError("Min-# tolerance must be positive and clearance a non-negative finite number.")
     for points in rings:
         m = len(points)
         if m < 3 or points.shape != (m, 2) or not np.isfinite(points).all():
-            raise ValueError("Min-# araması en az üç sonlu düzlem noktası gerektirir.")
+            raise ValueError("Min-# search requires at least three finite plane points.")
         if m > max_nodes:
-            raise ValueError(f"Min-# araması {max_nodes} düğüm sınırını aştı.")
+            raise ValueError(f"Min-# search exceeded the {max_nodes}-node limit.")
     base = [_shortcut_steps(points, tolerance) for points in rings]
     free = list(base)
-    # Temas noktaları: birden çok kez geçen düğüm koordinatları. Bu düğümler
-    # zorunlu köşedir; üzerlerinden atlayan kirişler grafikten çıkarılır.
+    # Contact points: node coordinates passed more than once. These nodes
+    # are mandatory vertices; chords jumping over them are removed from the graph.
     contacts: frozenset = frozenset()
     if preserve_contacts:
         seen, repeated = set(), set()
@@ -473,10 +474,10 @@ def constrained_min_link(
                 key = _rational(point)
                 (repeated if key in seen else seen).add(key)
         contacts = frozenset(repeated)
-    # Birimler: ardışık iki sabit düğüm arasındaki yay (halka, başlangıç, uzunluk,
-    # ilmek mi); sabit düğümü olmayan halka tek birimdir (başlangıç None).
-    # İlmek: iki ucu aynı noktada olan yay. Tek veya iki kenarlı her ilmek
-    # yozdur (sıfır uzunluk ya da geri katlanma), bu yüzden en az üç kenar ister.
+    # Units: the arc between two consecutive fixed nodes (ring, start, length,
+    # is loop); a ring without fixed nodes is a single unit (start None).
+    # Loop: an arc whose two ends are at the same point. Every loop with one or two edges
+    # is degenerate (zero length or fold-back), so it needs at least three edges.
     units: list[tuple[int, int | None, int, bool]] = []
     unit_of: list[np.ndarray] = []
     members: list[list[int]] = []
@@ -509,7 +510,7 @@ def constrained_min_link(
     counts = {"local": 0, "branchings": 0}
 
     def shortest(u: int, removed: dict, graph: list[np.ndarray]) -> list[int] | None:
-        """Birimin grafiğinde en az kenarlı tur (kapalı) ya da yol (yay)."""
+        """Minimum-edge tour (closed) or path (arc) in the unit's graph."""
         r, start, span, loop = units[u]
         m = len(rings[r])
 
@@ -558,7 +559,7 @@ def constrained_min_link(
         return [(i, (j - i) % m or m) for i, j in pairs]
 
     def relaxed(u: int, forbidden: frozenset, graph: list[np.ndarray] | None = None):
-        """Yasaklı ve tam aritmetikte geçersiz kirişler olmadan birimin en kısası."""
+        """Shortest solution of the unit without forbidden chords and chords invalid in exact arithmetic."""
         key = (u, forbidden)
         if graph is None and key in relaxed_cache:
             return relaxed_cache[key]
@@ -584,12 +585,12 @@ def constrained_min_link(
         return nodes
 
     def local(u: int, forbidden: frozenset) -> list[int] | None:
-        """Birimin kendi içinde çakışmasız en kısa çözümü (iç dal-sınır).
+        """Shortest self-conflict-free solution of the unit (inner branch-and-bound).
 
-        Yalnız bu birimin kenarları arasındaki açıklık ve geri katlanma
-        çakışmaları çözülür; uygun her aile bunları sağlamak zorundadır, bu
-        yüzden sonuç geçerli bir alt sınırdır. İç bütçe biterse çakışmalı
-        gevşetme döner ve dış arama aynı çakışmada dallanır.
+        Only clearance and fold-back conflicts among this unit's own edges
+        are resolved; every feasible family must satisfy them, so the result
+        is a valid lower bound. If the inner budget runs out, the conflicting
+        relaxation is returned and the outer search branches on the same conflict.
         """
         key = (u, forbidden)
         if key in local_cache:
@@ -628,7 +629,7 @@ def constrained_min_link(
     shortcut_cache: dict[int, tuple] = {}
 
     def blockers(kept: tuple[int, int, int], r: int) -> list[tuple[int, int, int]]:
-        """r halkasında, kept kenarıyla aynı uygun ailede bulunamayan kirişler."""
+        """Chords on ring r that cannot be in the same feasible family as the kept edge."""
         ring, i, d = kept
         size = len(rings[ring])
         p, q = rings[ring][i], rings[ring][(i + d) % size]
@@ -640,7 +641,7 @@ def constrained_min_link(
         starts, steps, a, b = shortcut_cache[r]
         near = _segments_near(a, b, p, q, clearance - 1e-7)
         if r == ring:
-            # Kenarın kendisi ve onunla ardışık olabilecek kirişler muaftır.
+            # The edge itself and chords that may be consecutive with it are exempt.
             near &= ~((starts == i) & (steps == d))
             near &= ((starts + steps) % size != i) & (starts != (i + d) % size)
         for point in (p, q):
@@ -649,12 +650,12 @@ def constrained_min_link(
         return [(r, int(x), int(y)) for x, y in zip(starts[near], steps[near], strict=True)]
 
     def branches(conflict: tuple) -> list[list[tuple[int, int, int]]]:
-        """Çakışmayı kapsayan dallar: her dal yasaklanacak kirişlerin listesidir.
+        """Branches covering a conflict: each branch is a list of chords to forbid.
 
-        Açıklık çakışmasında (e, f): uygun bir aile ya f'yi içermez ya da f ile
-        çakışan hiçbir kirişi içermez. Böylece bir dal tek kirişi, öbürü f'nin
-        bütün engellediklerini yasaklar. Geri katlanma ve temas kamalarında
-        dal başına tek kiriş yasaklanır.
+        For a clearance conflict (e, f): a feasible family either does not contain f
+        or contains no chord conflicting with f. Thus one branch forbids a single chord,
+        the other forbids everything f blocks. For fold-back and contact wedges a
+        single chord is forbidden per branch.
         """
         if len(conflict) == 2:
             e, f = conflict
@@ -684,8 +685,8 @@ def constrained_min_link(
     empty = tuple(frozenset() for _ in units)
     root = [local(u, empty[u]) for u in range(len(units))]
     if any(nodes is None for nodes in root):
-        raise ValueError("Min-# grafiğinde kapalı tur bulunamadı.")
-    # Karşılaştırma için: temas ve açıklık kısıtı olmayan halka bazlı optimum.
+        raise ValueError("No closed tour found in the min-# graph.")
+    # For comparison: the ring-wise optimum without contact and clearance constraints.
     ringwise = 0
     for r in range(len(rings)):
         if units[members[r][0]][1] is None:
@@ -771,13 +772,13 @@ def constrained_min_link(
                 continue
             value = bound + sum(cost(u, o) - cost(u, parts[u]) for u, o in options.items())
             if incumbent_cost is None or value < incumbent_cost:
-                # Eşit maliyette en yeni düğüm önce: derinlemesine ilerler.
+                # Newest node first at equal cost: proceeds depth-first.
                 counter -= 1
                 heapq.heappush(heap, (value, counter, child))
     if incumbent is not None and complete:
         lower = incumbent_cost
     elif incumbent is None and complete:
-        # Sınıf boş: gevşetilmiş çözüm döner, uygunluk iddia edilmez.
+        # Class empty: the relaxed solution is returned, feasibility is not claimed.
         lower = unconstrained
     feasible = incumbent is not None
     chosen = incumbent if feasible else assemble(root)
@@ -809,7 +810,7 @@ def min_link_boundaries(
     clearance: float = 0.25,
     max_search_nodes: int = 300,
 ) -> tuple[list[Boundary], dict]:
-    """Bütün halkaların açıklık kısıtlı ortak min-# çokgenlerini döndürür."""
+    """Returns the clearance-constrained joint min-# polygons of all rings."""
     points = [node_sequence(boundary, splits) for boundary in boundaries]
     result = constrained_min_link(points, tolerance, clearance, max_search_nodes)
     result["splits"] = splits
@@ -827,7 +828,7 @@ def min_link_boundaries(
 def min_link_boundary(
     boundary: Boundary, tolerance: float, splits: int = 1
 ) -> tuple[Boundary, dict]:
-    """Halkanın düğüm kısıtlı min-# çokgenini ve optimallik kaydını döndürür."""
+    """Returns the node-constrained min-# polygon of a ring and its optimality record."""
     points = node_sequence(boundary, splits)
     result = min_link_ring(points, tolerance)
     result["splits"] = splits

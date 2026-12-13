@@ -1,4 +1,4 @@
-"""Üç CAD ürünü için taşınabilir görev planı; planlar gözlem veya başarı kaydı değildir."""
+"""Portable task plan for three CAD products; plans are not observations or success records."""
 
 import hashlib
 import html
@@ -23,7 +23,7 @@ from .fitting import AnalysisCancelled
 from .pilot import METHODS, TASKS, html_page, utc_now
 from .project import load_project, save_project, source_image
 
-CASES = {"circle": "Çember", "ring": "Delikli halka", "mixed": "Köşe ve eğri birleşimi"}
+CASES = {"circle": "Circle", "ring": "Ring with hole", "mixed": "Corners and curves combined"}
 TASK_FIELDS = {
     "id",
     "product",
@@ -68,13 +68,13 @@ CASE_FIELDS = {
 
 
 def _check_cancel(cancel: Event | None) -> None:
-    """Tamamlanmış paketi yayımlamadan önce iptal isteğini denetler."""
+    """Checks for a cancellation request before publishing a completed pack."""
     if cancel is not None and cancel.is_set():
-        raise AnalysisCancelled("Görev paketi iptal edildi; önceki paketler korunuyor.")
+        raise AnalysisCancelled("Task pack cancelled; previous packs are kept.")
 
 
 def _digest(path: Path) -> str:
-    """Dosya baytlarını sınırlı bellekle SHA-256 olarak özetler."""
+    """Computes the SHA-256 of file bytes with bounded memory."""
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         while block := stream.read(1024 * 1024):
@@ -83,24 +83,24 @@ def _digest(path: Path) -> str:
 
 
 def asset_path(plan_path: str | Path, relative: str) -> Path:
-    """Paket dışına çıkan mutlak, üst dizinli veya sembolik bağlı yolu reddeder."""
+    """Rejects absolute, parent-directory or symlinked paths that escape the pack."""
     if not isinstance(relative, str) or not relative or "\\" in relative:
-        raise ValueError("Görev dosyası yolu geçersiz.")
+        raise ValueError("Invalid task file path.")
     value = Path(relative)
     root = Path(plan_path).resolve().parent
     if value.is_absolute() or value.drive or ".." in value.parts:
-        raise ValueError("Görev dosyası paket klasörünün dışında olamaz.")
+        raise ValueError("Task file cannot be outside the pack folder.")
     path = (root / value).resolve()
     if not path.is_relative_to(root) or not path.is_file():
-        raise ValueError(f"Görev dosyası bulunamadı veya paket dışında: {relative}")
+        raise ValueError(f"Task file not found or outside the pack: {relative}")
     return path
 
 
 def planned_tasks(cases: dict[str, Any]) -> list[dict[str, Any]]:
-    """18 içe alma + 36 izleyen görevi üretir; katılımcı, süre veya sonuç atamaz.
+    """Produces 18 import + 36 follow-up tasks; assigns no participant, time or result.
 
-    Yöntem sırası çiftler arasında değiştirilir. Bu küçük sabit sıra bir nüfus
-    randomizasyonu değildir; tekrar/katılımcı ataması operatörün sorumluluğundadır.
+    Method order alternates between pairs. This small fixed order is not population
+    randomization; repeat/participant assignment is the operator's responsibility.
     """
     tasks = []
     for task in TASKS:
@@ -128,8 +128,13 @@ def planned_tasks(cases: dict[str, Any]) -> list[dict[str, Any]]:
     return tasks
 
 
+def _without_text(target: dict[str, Any]) -> dict[str, Any]:
+    """Edit target without its human-readable instruction (the language may differ)."""
+    return {key: value for key, value in target.items() if key != "instruction"}
+
+
 def _edit_target(curves: list[dict[str, Any]]) -> dict[str, Any]:
-    """İki yöntemde de uygulanacak tek ve sayısal düzenleme hedefini seçer."""
+    """Selects a single numerical edit target to apply in both methods."""
     circle = next(((i, c) for i, c in enumerate(curves) if c["kind"] == "circle"), None)
     if circle:
         index, curve = circle
@@ -140,7 +145,7 @@ def _edit_target(curves: list[dict[str, Any]]) -> dict[str, Any]:
             "source_piece": curve["source_piece"],
             "old_radius_mm": radius,
             "new_radius_mm": radius * 1.1,
-            "instruction": f"Yerel eğri {index}: merkez sabitken yarıçapı {radius:.9g} mm → {radius * 1.1:.9g} mm yapın; diğer eğrileri koruyun.",
+            "instruction": f"Native curve {index}: with the center fixed, change the radius from {radius:.9g} mm → {radius * 1.1:.9g} mm; keep the other curves.",
         }
     spline = next(
         (
@@ -161,55 +166,55 @@ def _edit_target(curves: list[dict[str, Any]]) -> dict[str, Any]:
             "control_index": 1,
             "old_point_mm": point,
             "new_point_mm": target,
-            "instruction": f"Yerel spline {index}, sıfırdan sayılan kontrol 1: {point} mm → {target} mm; diğer kontrol/düğüm/ağırlıkları koruyun. İçe alıcı yeniden parametrize ederse aynı katsayılarla spline kurma işini düzeltme sayın.",
+            "instruction": f"Native spline {index}, control 1 (zero-based): {point} mm → {target} mm; keep the other controls/knots/weights. If the importer reparameterizes, count rebuilding the spline with the same coefficients as a repair.",
         }
-    raise ValueError("Örnekte tanımlı çember/spline düzenleme hedefi yok.")
+    raise ValueError("The case has no defined circle/spline edit target.")
 
 
 def task_instructions(plan: dict[str, Any], task: dict[str, Any]) -> str:
-    """CAD aktarım hedefini ideal raster nesne doğruluğundan ayıran görev kartı verir."""
+    """Returns a task card that separates the CAD transfer target from ideal raster-object accuracy."""
     case = plan["cases"][task["case"]]
     prefix = (
         f"{case['label']} · {task['product']} · {TASKS[task['task']]} · {METHODS[task['method']]}\n"
     )
     common = (
-        f"Hedef: mm, {case['component_count']} bileşen, {case['hole_count']} delik; kalite toleransı ±0.1 mm, etkin süre sınırı 600 s.\n"
-        "Fiziksel hedef, kayıtlı matematiksel modeldir; kaynak raster yalnızca görsel referanstır. Ölçek 0.1 mm/çalışma birimi kullanıcı atamasıdır.\n"
+        f"Target: mm, {case['component_count']} components, {case['hole_count']} holes; quality tolerance ±0.1 mm, active time limit 600 s.\n"
+        "The physical target is the saved mathematical model; the source raster is only a visual reference. The scale of 0.1 mm per working unit is a user assignment.\n"
     )
     if task["task"] == "import":
         instruction = (
-            "Her iki yöntemde de dosya önceden hazırlanmış olmalı. Dosya seçimini başlatmadan sayacı başlatın; doğru ölçekte geometri görününce durdurun. "
-            "Üretilen CAD için paketteki dosyayı, mevcut yöntem için kendi iş akışınızda aynı hedefe göre hazırladığınız dosyayı kullanın. Hazırlama süresi bu aktarım deneyine dahil değildir; toplam iş akışı hızlanması çıkarılamaz."
+            "In both methods the file must be prepared in advance. Start the timer before starting file selection; stop it when the geometry appears at the correct scale. "
+            "For generated CAD use the file in the pack; for the existing method use the file you prepared for the same target in your own workflow. Preparation time is not included in this transfer trial; no total workflow speed-up can be inferred."
         )
     elif task["task"] == "profile":
-        instruction = "Yeni, düzenlenmemiş içe alınmış geometriden başlayın. Sayacı profil oluşturma öncesinde başlatın; +Z yönünde 5 mm ekstrüzyon tamamlandığında durdurun. Delikleri koruyun. Birleştirme/onarma ve sketch hazırlığını düzeltme olarak sayın."
+        instruction = "Start from freshly imported, unedited geometry. Start the timer before creating the profile; stop it when the 5 mm extrusion in +Z is complete. Keep the holes. Count joining/repair and sketch preparation as repairs."
     else:
         instruction = (
-            "Yeni, düzenlenmemiş içe alınmış geometriden başlayın. Sayacı düzenleme öncesinde başlatın, hedefi doğrulayınca durdurun. "
+            "Start from freshly imported, unedited geometry. Start the timer before editing and stop it once the target is verified. "
             + case["edit_target"]["instruction"]
         )
     return (
         prefix
         + common
         + instruction
-        + "\nÖlçüleri CAD içinde doğrulayın; bilinmeyen kalite kutularını başarıya çevirmeyin. Çıktı dosyasını kanıt olarak kaydedin."
+        + "\nVerify dimensions inside the CAD program; do not turn unknown quality boxes into successes. Save the output file as evidence."
     )
 
 
 def _guide(plan: dict[str, Any]) -> str:
-    """Görevleri ve hedef katsayılarını bağlantılı, çevrimdışı HTML kılavuzunda sunar."""
+    """Presents tasks and target coefficients in a linked, offline HTML guide."""
     parts = [
-        "<p>Bu dosya bir görev planıdır. Gerçek kullanıcı veya AutoCAD/SolidWorks sonucu içermez. İlk aşama 18 içe alma görevidir; profil ve düzenleme ile toplam 54 planlı görev bulunur. Her programı ayrı oturumda deneyebilirsiniz.</p>",
-        "<p>FreeCAD: STEP, AutoCAD: DXF, SolidWorks: STEP ilk deneme rotasıdır; alternatif üç biçim her örnekte bulunur. Gerçek ürün/sürüm desteğini ayrıca kontrol edin. STEP/IGES düzlemsel yüz, DXF eğri nesneleridir; ölçü/kısıt geçmişi beklenmez.</p>",
-        "<p>Certified Vectorization → Araştırma · üç CAD pilotu → Hazırlık ve görevler → Görev planı aç. Görevi seçip pilot formuna aktarın. Gerçek sürüm, katılımcı kodu, mevcut yöntem ve onayı operatör girer. Varsayılan eğitim modudur. Başarısızlıkları da kaydedin.</p>",
+        "<p>This file is a task plan. It contains no real user or AutoCAD/SolidWorks results. The first stage is 18 import tasks; with profile and edit tasks there are 54 planned tasks in total. You can try each program in a separate session.</p>",
+        "<p>FreeCAD: STEP, AutoCAD: DXF, SolidWorks: STEP is the first-trial route; all three formats are included for every case as alternatives. Check actual product/version support separately. STEP/IGES carry planar faces, DXF carries curve entities; no dimension/constraint history is expected.</p>",
+        "<p>Certified Vectorization → Research · three-CAD pilot → Preparation and tasks → Open task plan. Select a task and transfer it to the pilot form. The operator enters the actual version, participant code, existing method and consent. Training mode is the default. Record failures too.</p>",
     ]
     for case in plan["cases"].values():
         esc = html.escape
         parts.append(
-            f"<h2>{esc(case['label'])}</h2><img alt='Kaynak raster' src='{case['source_png']}' width='260'> <img alt='Kayıtlı model' src='{case['model_png']}' width='320'>"
+            f"<h2>{esc(case['label'])}</h2><img alt='Source raster' src='{case['source_png']}' width='260'> <img alt='Saved model' src='{case['model_png']}' width='320'>"
         )
         parts.append(
-            f"<p><a href='{case['parameters']}'>Fiziksel hedef katsayıları, aralıklar ve ölçüm kapsamı</a> · <a href='{case['equations']}'>Denklemler (çalışma birimi)</a> · <a href='{case['project']}'>Yeniden uydurmasız proje</a></p>"
+            f"<p><a href='{case['parameters']}'>Physical target coefficients, intervals and measurement scope</a> · <a href='{case['equations']}'>Equations (working units)</a> · <a href='{case['project']}'>Project (no refitting)</a></p>"
         )
         parts.append(
             "<p>"
@@ -243,7 +248,7 @@ def _guide(plan: dict[str, Any]) -> str:
         parts.append(
             f"<h3>{task['order']}. {html.escape(task['id'])}</h3><pre>{html.escape(task_instructions(plan, task))}</pre>"
         )
-    return html_page("Üç CAD programında ilk deneme", "\n".join(parts))
+    return html_page("First trial in three CAD programs", "\n".join(parts))
 
 
 def build_pack(
@@ -253,17 +258,17 @@ def build_pack(
     cancel: Event | None = None,
     progress: Callable[[str], None] | None = None,
 ) -> Path:
-    """Kayıtlı üç örneği yeniden uydurmadan aktarır, doğrular ve yeni klasörde yayımlar.
+    """Exports the three saved cases without refitting, validates them and publishes to a new folder.
 
-    Native CAD okuyucuları her dosyayı tekrar açar. İşlem ara adımlarda iptal
-    edilebilir; çalışan çekirdek işlemi kesilmez. Başarısız/iptal paket yayımlanmaz.
-    Önceki paketler ve insan pilot kayıtları değiştirilmez.
+    Native CAD readers reopen every file. The operation can be cancelled between
+    steps; a running kernel operation is not interrupted. Failed/cancelled packs are not published.
+    Previous packs and human pilot records are not modified.
     """
     projects, output = Path(projects), Path(output)
     for key in CASES:
         if not (projects / key / "model.json").is_file():
             raise ValueError(
-                f"Örnek projesi eksik: {key}/model.json. cad_product_validation klasörünü seçin."
+                f"Missing case project: {key}/model.json. Select the cad_product_validation folder."
             )
     output.mkdir(parents=True, exist_ok=True)
     target = output / ("ilk-cad-denemesi-" + uuid4().hex[:12])
@@ -286,7 +291,7 @@ def build_pack(
             _check_cancel(cancel)
             if progress:
                 progress(
-                    f"Görev paketi: {label}; kayıtlı model ve üç gerçek CAD dosyası hazırlanıyor."
+                    f"Task pack: {label}; preparing the saved model and three real CAD files."
                 )
             result = load_project(projects / key / "model.json")
             directory = root / key
@@ -295,7 +300,7 @@ def build_pack(
             image = source_image(result)
             if image is None:
                 raise ValueError(
-                    f"{label}: gömülü veya hash'i doğrulanan kaynak görsel bulunamadı."
+                    f"{label}: no embedded or hash-verified source image found."
                 )
             image.save(directory / "source.png")
             with Image.open(directory / "source.png") as check:
@@ -357,10 +362,10 @@ def build_pack(
 
 
 def load_pack(path: str | Path) -> dict[str, Any]:
-    """Şema, dosya kapsamı ve hash'leri denetler; taşınan paket kaynak görsel aramaz."""
+    """Checks the schema, file coverage and hashes; a moved pack does not look for the source image."""
     path = Path(path)
     if path.stat().st_size > 2_000_000:
-        raise ValueError("Görev planı 2 MB sınırını aşıyor.")
+        raise ValueError("Task plan exceeds the 2 MB limit.")
     try:
         plan = json.loads(path.read_text(encoding="utf8"))
         if (
@@ -374,13 +379,13 @@ def load_pack(path: str | Path) -> dict[str, Any]:
             or plan["kind"] != "cad_pilot_plan"
             or plan["observation_count"] != 0
         ):
-            raise ValueError("Desteklenen boş gözlemli görev planı değil.")
+            raise ValueError("Not a supported task plan with zero observations.")
         if (
             set(plan["cases"]) != set(CASES)
             or not 1 <= len(plan["assets"]) <= 256
             or "index.html" not in plan["assets"]
         ):
-            raise ValueError("Görev planının örnek/dosya kapsamı geçersiz.")
+            raise ValueError("Invalid case/file coverage in the task plan.")
         total = 0
         for relative, expected in plan["assets"].items():
             asset = asset_path(path, relative)
@@ -393,23 +398,23 @@ def load_pack(path: str | Path) -> dict[str, Any]:
                 or asset.stat().st_size != expected["bytes"]
                 or _digest(asset) != expected["sha256"]
             ):
-                raise ValueError(f"Görev dosyası değişmiş veya eksik: {relative}")
+                raise ValueError(f"Task file changed or missing: {relative}")
             total += expected["bytes"]
             if total > 250_000_000:
-                raise ValueError("Görev dosyaları toplam 250 MB sınırını aşıyor.")
+                raise ValueError("Task files exceed the 250 MB total limit.")
         for case in plan["cases"].values():
             if set(case) != CASE_FIELDS:
-                raise ValueError("Görev örneğinde eksik/bilinmeyen alan var.")
+                raise ValueError("Task case has missing/unknown fields.")
             referenced = [
                 case[k] for k in ("project", "parameters", "source_png", "model_png", "equations")
             ]
             if set(case["cad"]) != {"step", "iges", "dxf"}:
-                raise ValueError("Üç CAD biçimi görev planında bulunmalıdır.")
+                raise ValueError("The task plan must contain all three CAD formats.")
             referenced += list(case["cad"].values()) + [
                 v + ".cad.json" for v in case["cad"].values()
             ]
             if any(v not in plan["assets"] for v in referenced):
-                raise ValueError("Görev dosyası hash envanterinde bulunamadı.")
+                raise ValueError("Task file not found in the hash inventory.")
             data, rings = inspect_cad(asset_path(path, case["cad"]["step"]))
             points = np.vstack(list(rings.values()))
             if (
@@ -419,19 +424,20 @@ def load_pack(path: str | Path) -> dict[str, Any]:
                 or case["hole_count"] != data["topology"]["hole_count"]
                 or case["bounding_min_mm"] != points.min(axis=0).tolist()
                 or case["bounding_max_mm"] != points.max(axis=0).tolist()
-                or case["edit_target"] != _edit_target(data["native_curves"])
+                or _without_text(case["edit_target"])
+                != _without_text(_edit_target(data["native_curves"]))
                 or case["physical_error_summary"] != data["physical_error_summary"]
                 or not isinstance(case["label"], str)
                 or not 1 <= len(case["label"]) <= 100
             ):
-                raise ValueError("Görev hedefi CAD eşleme kaydıyla uyuşmuyor.")
+                raise ValueError("Task target does not match the CAD mapping record.")
             parameters = json.loads(asset_path(path, case["parameters"]).read_text(encoding="utf8"))
             if (
                 parameters["unit"] != "mm"
                 or parameters["scale"] != 0.1
                 or parameters["native_curves"] != data["native_curves"]
             ):
-                raise ValueError("Fiziksel hedef katsayıları CAD geometrisiyle uyuşmuyor.")
+                raise ValueError("Physical target coefficients do not match the CAD geometry.")
             for kind, relative in case["cad"].items():
                 other, _ = inspect_cad(asset_path(path, relative))
                 if (
@@ -441,10 +447,10 @@ def load_pack(path: str | Path) -> dict[str, Any]:
                     or other["native_curves"] != data["native_curves"]
                     or other["selected_model"] != data["selected_model"]
                 ):
-                    raise ValueError("Üç CAD biçimi aynı matematiksel hedefi taşımıyor.")
+                    raise ValueError("The three CAD formats do not carry the same mathematical target.")
         expected = planned_tasks(plan["cases"])
         if plan["tasks"] != expected or any(set(t) != TASK_FIELDS for t in plan["tasks"]):
-            raise ValueError("Görev sırası veya ortak hedefler şema 1.0 ile uyuşmuyor.")
+            raise ValueError("Task order or shared targets do not match schema 1.0.")
         return plan
     except (
         KeyError,
@@ -454,4 +460,4 @@ def load_pack(path: str | Path) -> dict[str, Any]:
         RecursionError,
         json.JSONDecodeError,
     ) as error:
-        raise ValueError("Görev planı JSON'u eksik veya bozuk.") from error
+        raise ValueError("Task plan JSON is incomplete or corrupt.") from error

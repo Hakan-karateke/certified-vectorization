@@ -1,0 +1,154 @@
+[
+ {
+  "id": "piston_face",
+  "added_pixels": 127,
+  "ink_pixels_before": 24008,
+  "rings_after": 307,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "packing_ring",
+  "added_pixels": 8,
+  "ink_pixels_before": 13965,
+  "rings_after": 73,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "piston_section",
+  "added_pixels": 29,
+  "ink_pixels_before": 25942,
+  "rings_after": 347,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "spool",
+  "added_pixels": 0,
+  "ink_pixels_before": 6009,
+  "rings_after": 112,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "valve_stem_head",
+  "added_pixels": 3,
+  "ink_pixels_before": 6108,
+  "rings_after": 75,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "short_rocker_arm",
+  "added_pixels": 5,
+  "ink_pixels_before": 5081,
+  "rings_after": 82,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "long_rocker_arm",
+  "added_pixels": 4,
+  "ink_pixels_before": 4106,
+  "rings_after": 37,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "valve_stem_link",
+  "added_pixels": 3,
+  "ink_pixels_before": 4500,
+  "rings_after": 56,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "plunger_end_view",
+  "added_pixels": 4,
+  "ink_pixels_before": 18219,
+  "rings_after": 34,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "plunger_section",
+  "added_pixels": 3,
+  "ink_pixels_before": 63916,
+  "rings_after": 429,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "cylinder_head",
+  "added_pixels": 51,
+  "ink_pixels_before": 10934,
+  "rings_after": 63,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "cylinder_head_section",
+  "added_pixels": 186,
+  "ink_pixels_before": 5214,
+  "rings_after": 115,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "valve_port_face",
+  "added_pixels": 1,
+  "ink_pixels_before": 13818,
+  "rings_after": 70,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "bolted_flange",
+  "added_pixels": 13,
+  "ink_pixels_before": 6235,
+  "rings_after": 57,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "small_flange",
+  "added_pixels": 0,
+  "ink_pixels_before": 1605,
+  "rings_after": 13,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "gland",
+  "added_pixels": 0,
+  "ink_pixels_before": 1869,
+  "rings_after": 13,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "steam_cylinder_end",
+  "added_pixels": 723,
+  "ink_pixels_before": 15591,
+  "rings_after": 331,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "crank_and_eccentric_1",
+  "added_pixels": 6,
+  "ink_pixels_before": 10939,
+  "rings_after": 71,
+  "contacts_after": 0,
+  "pinches_after": 0
+ },
+ {
+  "id": "crank_and_eccentric_2",
+  "added_pixels": 0,
+  "ink_pixels_before": 9501,
+  "rings_after": 31,
+  "contacts_after": 0,
+  "pinches_after": 0
+ }
+]

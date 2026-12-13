@@ -707,21 +707,21 @@
       }
     ],
     "equations": [
-      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[479.0, 875.0]; B=[726.75, 804.0]; s=-0.17626965539339773; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; yön 0 -> 1",
-      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(726.75, 804), (804.10646420278931, 746.08192068950609), (804.45966251136883, 649.03460862925931), (800, 558.5); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(800, 558.5)+(t-(0))/(1)*(0, -318.74999999999989); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(800, 239.75000000000011)+(t-(0))/(1)*(-0.093749999999886313, -39.750000000000114); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(799.90625000000011, 200)+(t-(0))/(1)*(-39.843750000000114, 0); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(760.0625, 200)+(t-(0))/(1)*(-79.6875, 0); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(680.375, 200)+(t-(0))/(1)*(-159.375, 0); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(521, 200)+(t-(0))/(1)*(-318.75, 0); 0<=t<=1; yön 0 -> 1",
-      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A,P,B=[[202.25, 200.0], [197.69620674504236, 205.45730976279572], [200.0, 217.671875]]; w=0.71694618124159215; V=w*P; 0<=t<=1; yön 0 -> 1",
-      "r(t)=(200, 217.671875)+(t-(0))/(1)*(0, 19.921875); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(200, 237.59375)+(t-(0))/(1)*(0, 39.84375); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(200, 277.4375)+(t-(0))/(1)*(0, 79.687499999999773); 0<=t<=1; yön 0 -> 1",
-      "r(t)=(200, 357.12499999999977)+(t-(0))/(1)*(0, 159.375); 0<=t<=1; yön 0 -> 1",
-      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(200, 516.49999999999977), (203.42692128865482, 609.32629180852337), (181.08965148437886, 714.61491075567767), (252, 783.25); 0<=t<=1; yön 0 -> 1",
-      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(252, 783.25), (312.14116493200152, 846.671121361372), (395.65893201875906, 868.8689799496542), (479, 875); 0<=t<=1; yön 0 -> 1"
+      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A=[479.0, 875.0]; B=[726.75, 804.0]; s=-0.17626965539339773; J=(-(B_y-A_y),B_x-A_x); w=(1-s²)/(1+s²); V=w(A+B)/2-s*J/(1+s²); 0<=t<=1; direction 0 -> 1",
+      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(726.75, 804), (804.10646420278931, 746.08192068950609), (804.45966251136883, 649.03460862925931), (800, 558.5); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(800, 558.5)+(t-(0))/(1)*(0, -318.74999999999989); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(800, 239.75000000000011)+(t-(0))/(1)*(-0.093749999999886313, -39.750000000000114); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(799.90625000000011, 200)+(t-(0))/(1)*(-39.843750000000114, 0); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(760.0625, 200)+(t-(0))/(1)*(-79.6875, 0); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(680.375, 200)+(t-(0))/(1)*(-159.375, 0); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(521, 200)+(t-(0))/(1)*(-318.75, 0); 0<=t<=1; direction 0 -> 1",
+      "r(t)=((1-u)² A+2u(1-u)V+u² B)/((1-u)²+2w*u(1-u)+u²); u=(t-a)/(b-a); A,P,B=[[202.25, 200.0], [197.69620674504236, 205.45730976279572], [200.0, 217.671875]]; w=0.71694618124159215; V=w*P; 0<=t<=1; direction 0 -> 1",
+      "r(t)=(200, 217.671875)+(t-(0))/(1)*(0, 19.921875); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(200, 237.59375)+(t-(0))/(1)*(0, 39.84375); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(200, 277.4375)+(t-(0))/(1)*(0, 79.687499999999773); 0<=t<=1; direction 0 -> 1",
+      "r(t)=(200, 357.12499999999977)+(t-(0))/(1)*(0, 159.375); 0<=t<=1; direction 0 -> 1",
+      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(200, 516.49999999999977), (203.42692128865482, 609.32629180852337), (181.08965148437886, 714.61491075567767), (252, 783.25); 0<=t<=1; direction 0 -> 1",
+      "r(t)=sum[k=0..3] binom(3,k)(1-u)^(3-k)u^k P_k; u=(t-a)/(b-a); P=(252, 783.25), (312.14116493200152, 846.671121361372), (395.65893201875906, 868.8689799496542), (479, 875); 0<=t<=1; direction 0 -> 1"
     ],
     "complexity": {
       "score_bits": 7384,
@@ -732,10 +732,10 @@
       "control_points": 18,
       "knots": 0,
       "max_degree": 3,
-      "degree_note": "Çember/elips: örtük derece; Fourier: 0 polinom dışı anlamındadır, harmonik sayısı katsayılardan bilinir; diğerleri: parametrik polinom derecesi.",
+      "degree_note": "Circle/ellipse: implicit degree; Fourier: 0 means non-polynomial, harmonic count is known from the coefficients; others: parametric polynomial degree.",
       "interval_constraints": 15,
       "encoding": "fixed64_v1",
-      "parameter_count_note": "Paylaşılan uç/periodiklik kısıtları düşülmemiş üst sayım."
+      "parameter_count_note": "Upper count without subtracting shared-endpoint/periodicity constraints."
     },
     "metrics": {
       "sampled_hausdorff": 1.9387424317197588,
@@ -837,7 +837,7 @@
       0,
       1000
     ],
-    "coordinate_convention": "x sağa, y yukarı; piksel (r,c) = [c,c+1] × [999-r,1000-r]",
+    "coordinate_convention": "x right, y up; pixel (r,c) = [c,c+1] × [999-r,1000-r]",
     "foreground_pixels": 378006,
     "resampling": "threshold_then_nearest",
     "threshold_method": "global_inclusive",
@@ -1471,7 +1471,7 @@
     "reference_closure_roundoff": 0.0,
     "verified_numerical_certificate": false,
     "analytic_isotopy_proven_for_cad_file": false,
-    "scope": "CAD okuyucusundan tekrar alınan geometri; float64 kontrollü poligonlar. Kaynak model sertifikasından ayrıdır."
+    "scope": "Geometry re-read from the CAD reader; float64 controlled polygons. Separate from the source model certificate."
   },
   "physical_error_summary": {
     "unit": "mm",

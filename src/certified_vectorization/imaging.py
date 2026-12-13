@@ -1,4 +1,4 @@
-"""Görseli sabit boyutlu bir ikili piksel düzlemine dönüştürür."""
+"""Converts an image into a fixed-size binary pixel plane."""
 
 from pathlib import Path
 from typing import Any, BinaryIO
@@ -13,33 +13,33 @@ CANVAS_SIZE = 1000
 def normalize_image(
     path: str | Path | BinaryIO, threshold: int, padding: int, working_size: int | None = None
 ) -> tuple[NDArray[np.bool_], dict[str, Any]]:
-    """Siyah şekli beyaz kare bir çalışma düzlemine yerleştirir.
+    """Places the black shape onto a white square working plane.
 
-    working_size verilmezse (varsayılan) görsel yeniden örneklenmez: düzlemin
-    kenarı max(genişlik, yükseklik) + 2·padding pikseldir, ölçek tam 1'dir ve bir
-    çalışma birimi bir kaynak pikselidir. working_size verilirse (eski davranış,
-    örneğin 1000) şekil en-boy oranı korunarak o kenara ölçeklenir; bu durumda
-    garantiler yeniden örneklenmiş ikili görsele aittir.
+    If working_size is not given (default) the image is not resampled: the plane
+    side is max(width, height) + 2·padding pixels, the scale is exactly 1 and one
+    working unit is one source pixel. If working_size is given (legacy behaviour,
+    e.g. 1000) the shape is scaled to that side preserving aspect ratio; in that case
+    the guarantees refer to the resampled binary image.
 
     Args:
-        path: Pillow'un açabildiği bir raster görselin dosya yolu.
-        threshold: 0..254 gri eşik; eşit veya düşük değerler şekle dahildir.
-        padding: Her kenarda bırakılacak en az piksel boşluğu.
+        path: File path of a raster image that Pillow can open.
+        threshold: 0..254 gray threshold; equal or lower values belong to the shape.
+        padding: Minimum pixel margin to leave on each side.
 
     Returns:
-        True değerleri siyah pikseller olan maske ve dönüşüm metaverisi.
+        A mask whose True values are black pixels, and transform metadata.
 
     Raises:
-        ValueError: Görsel animasyonluysa veya eşikleme sonucunda şekil kalmazsa.
-        OSError: Dosya okunamazsa veya desteklenmeyen biçimdeyse.
+        ValueError: If the image is animated or no shape remains after thresholding.
+        OSError: If the file cannot be read or has an unsupported format.
     """
     with Image.open(path) as source:
         if getattr(source, "n_frames", 1) != 1:
-            raise ValueError("Tek kareli bir görsel kullanın; animasyon desteklenmiyor.")
+            raise ValueError("Use a single-frame image; animation is not supported.")
         raw_size = list(source.size)
         exif_orientation = int(source.getexif().get(274, 1))
         oriented = ImageOps.exif_transpose(source).convert("RGBA")
-        # Saydam bölgeler siyaha dönüşmesin; önce beyaz zeminle birleştirilir.
+        # Transparent regions must not turn black; first composite onto a white background.
         white = Image.new("RGBA", oriented.size, "white")
         gray = Image.alpha_composite(white, oriented).convert("L")
         width, height = gray.size
@@ -48,7 +48,7 @@ def normalize_image(
             side = int(working_size)
             scale = (side - 2 * padding) / max(width, height)
             new_size = (max(1, round(width * scale)), max(1, round(height * scale)))
-            # Önce ikili sınıflandırma, ardından nearest: yeni gri tonlar üretilmez.
+            # Binary classification first, then nearest: no new gray levels are produced.
             resized = binary.resize(new_size, Image.Resampling.NEAREST)
         else:
             side = max(width, height) + 2 * padding
@@ -59,7 +59,7 @@ def normalize_image(
         canvas.paste(resized, offset)
         mask = np.asarray(canvas) == 0
     if not mask.any():
-        raise ValueError("Eşikleme ve ölçekleme sonrası siyah piksel bulunamadı.")
+        raise ValueError("No black pixels found after thresholding and scaling.")
     metadata = {
         "raw_source_size": raw_size,
         "exif_orientation": exif_orientation,
@@ -71,7 +71,7 @@ def normalize_image(
         "scale_y": new_size[1] / height,
         "offset_top_left": list(offset),
         "coordinate_domain": [0, side],
-        "coordinate_convention": f"x sağa, y yukarı; piksel (r,c) = [c,c+1] × [{side - 1}-r,{side}-r]",
+        "coordinate_convention": f"x right, y up; pixel (r,c) = [c,c+1] × [{side - 1}-r,{side}-r]",
         "foreground_pixels": int(mask.sum()),
         "resampling": "threshold_then_nearest" if working_size else "none",
         "threshold_method": "global_inclusive",
